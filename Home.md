@@ -37,5 +37,4 @@ Not completed
 3. Pull request for code not yet merged upstream i.e. tilelink,fpga related,documentation with microarchitecture diagrams
 4. Get changes in riscv-fesvr upstream
 5. Support for Open Soc Debug because otherwise its difficult to debug target especially if its running on fpga  
-
-Detailed description about the key learnings and challenges would be available here https://codelec.github.io/  
+ 

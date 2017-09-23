@@ -21,23 +21,21 @@ and line 32:
 
 An object of type Config is defined, so the implicit can now find this WithZynqAdapter object and match to it.  Inside this object, the case ExtMem is also defined.  It's given concrete values.  Now, when a class is declared whose constructor takes an implicit parameter, and that parameter's type matches to "Config" and that class declaration has "WithZyncAdapter" in its scope, then any objects created from that class will receive a WithZyncAdapter object, and can use "ExtMem" to extract "MasterConfig(base= 0x10000000L, size= 0x10000000L, beatBytes= 4, idBits= 4)" from that parameter.
 
+### Example
 As an example, consider the mem to tile link file:
-https://github.com/librecores/riscv-sodor/blob/fpga/src/fpgatop/memtotl.scala#L24
+https://github.com/librecores/riscv-sodor/blob/fpga/src/fpgatop/memtotl.scala#L32
 
-it has "(implicit conf: SodorConfiguration, p: Parameters)"
+it defines a class whose objects take implicit parameters: "(implicit conf: SodorConfiguration, p: Parameters)"
 
-
-line  -- define class, include an implicit, called "p" of type Parameters, which carries a case object with Parameters interface
+then on line 52:
 https://github.com/librecores/riscv-sodor/blob/fpga/src/fpgatop/memtotl.scala#L52
-use p(ExtMem) to extract the value needed -- p(ExtMem) extracts the object ExtMem, and then access its fields
+
+it extracts values via: "p(ExtMem).base.U"
+
+where p picked up the object definition:
+  "case ExtMem => MasterConfig(base= 0x10000000L, size= 0x10000000L, beatBytes= 4, idBits= 4)"
+
+===========================
 
 ExtMem base address was changed between [past](https://github.com/librecores/riscv-sodor/blob/ba2a84e0ae995147dd2749fde350471454474a43/src/fpgatop/top.scala#L30) and [present](https://github.com/librecores/riscv-sodor/blob/fpga/src/fpgatop/top.scala#L32) 
 
-
-Then, to get the value out of the 
-so, p(ExtMem) performs lookup, to return MasterConfig.. then use .Foo to get Foo value out of MasterConfig
-
-Use to pass external mem values -- pass parameter -- ExtMem
-
-hand parameters
-https://github.com/librecores/riscv-sodor/blob/fpga/src/fpgatop/top.scala#L41

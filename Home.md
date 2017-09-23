@@ -1,7 +1,5 @@
 Welcome to the riscv-sodor wiki!
 
-[[Parameterization]]
-
 ### Code
 Currently there are two development branches and my commits to either of them
 - [master](https://github.com/librecores/riscv-sodor/commits/master?author=codelec)
@@ -38,3 +36,5 @@ Not completed
 4. Get changes in riscv-fesvr upstream
 5. Support for Open Soc Debug because otherwise its difficult to debug target especially if its running on fpga  
  
+### Learning the Chisel Code
+[[Parameterization]]

@@ -4,7 +4,7 @@ Chisel was created by UC Berkeley as the language for their Rocket Chip project.
 
 The promise of Chisel is that it is quick and easy to make changes.  It is object oriented, so it eliminates low level "plumbing".  For example, in verilog, when a bus is changed, then you have to go through and change the interfaces of all the elements that are connected to the bus.  Much less so in Chisel. 
 
-##Clues about Chisel
+## Clues about Chisel
 One thing to be aware of early on is that Chisel is embedded into Scala, which is an object oriented programming language, and also a functional programming language.  As such, scala has things like inheritance and type inference (todo: insert link to quick expl page on type inference), so you can write a library element, like a multiplier, and not even define many details, like the width or type of bus -- scala will figure that out by the context in which the multiplier is used!
 
 As such, Chisel often uses scala code to determine particular numeric values that appear in the circuit code.  This will become clear in the two example pages [Introduction examples](https://bitbucket.org/intensivate/developer_resources/wiki/introductionPages/Starting%20Examples%20of%20usage%20of%20Chisel) and [Advanced examples](https://bitbucket.org/intensivate/developer_resources/wiki/introductionPages/Advanced%20Examples), where individual examples are pulled from Rocket code and analyzed.  You'll see how the scala code fills in values into the circuit-related chisel constructs. (todo: make that learning journey page, with those examples Aug 5, 2017)

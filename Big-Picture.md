@@ -13,12 +13,12 @@ Chisel code is compiled and run the way an object oriented program is, except th
 
 Chisel is used to create individual blocks of a chip.  Normally Chisel code only covers a single clock domain.  If there are multiple clock domains, then they are glued together in the EDA tools (Synopsys, Cadence, etc).  Also, Chisel has an escape mechanism, called a Black Box, to handle circuits that don't fit Chisel well, or to integrate third party IP.
 
-##Issues with Chisel##
+### Issues with Chisel
 Several issues exist with Chisel.  The first is that it takes time to learn.  It is a different approach to creating circuits.  The Chisel code often just describes the function, with no hint as to what the circuit will look like.  Hence, it feels uncomfortable at first to circuit people who are used to Verilog.  We want control!  
 
 That is the second issue, is that feeling of not having control over the circuit that is generated.  In many places, Chisel does a poor job of translating the function into an efficient circuit.  For example, Chisel does not have tri-state values, so there are no busses in Chisel!  We have to use an escape mechanism, called a "black box" to handle this.  The Chisel literally has a blackbox construct (ToDo: insert link here Aug 5, 2017), which connects the Chisel code to Verilog code.  So any place that we want precise control over the circuit, we carve that functionality out of Chisel and insert a black box, then write that piece in Verilog.
 
-##Good things about Chisel##
+### Good things about Chisel
 On the positive side, after learning about scala and learning how it interacts with Chisel, then Chisel has proven to be highly efficient to use.  Changes can be made very quickly.  That has high value later in the design process, in two places.  First, we don't need to write a separate performance simulator.  Instead, it is nearly as quick to modify the Chisel as it is to modify a C++ architectural simulator.  Then, we simply generate an FPGA version of the chisel code, and use that to perform our performance measurements regarding architectural parameters. 
 
  Second, once we start using the EDA tools to generate physical layout we discover what parts of the circuit  are too slow, and places where we need to move functionality from one pipe stage to a different one.  Chisel makes it faster to make these changes.

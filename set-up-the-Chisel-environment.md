@@ -10,8 +10,11 @@ Chisel is an open-source hardware construction language developed at UC Berkeley
 
 Testing Your System
 Please make sure you have the VM installed before you execute the below commands
+
 `$ cd chisel-tutorial/hello
+
 $ make`
+
 This will generate and test a simple block `(Hello)` that always outputs the number 42. You should see `[success]` on the last line of output (from sbt) and `PASSED` on the line before indicating the block passed the testcase. If you are doing this for the first time, sbt will automatically download the appropriate versions of Chisel and Scala and cache them `(usually in ~/.ivy2)`.
 
 ### Manual Execution

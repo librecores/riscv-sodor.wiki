@@ -24,6 +24,7 @@ Once you have Scala working in that web environment, then if you are feeling con
 ### Chisel Bootcamp
 This bootcamp is an alternative that covers multiple aspects: introduction to Scala, basics of Chisel2, generating verilog, making a test harness, and so on: [bootcamp](https://bytebucket.org/intensivate/developer_resources/wiki/docs/bootcamp-20121026.pdf?token=465301eb0a6ac0f168aa5fb88a169c0eacc01318&rev=28c8a1d8563ec7bb5d435ffcc59eb058837b0d28)
 --------------------------------------------------------------------------------------------------------------------------
+
 ### ToDo:
 rearrange the rest of these links and text according to the above structure. Pick out the best links for getting a quick idea of Chisel syntax. Don't want hands on here yet. Just reference material on syntax -- the cheat sheet -- the white paper about Chisel
 --------------------------------------------------------------------------------------------------------------------------

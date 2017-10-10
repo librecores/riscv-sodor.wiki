@@ -54,4 +54,4 @@ You can conditionally update a value without an explicit mux by using when `(con
 
 `> run Counter --backend c --targetDir ../emulator --compile --test --genHarness`
 
-You're now ready to go down the [[list of recommended problems]]
+You're now ready to go down the [list of recommended problems](https://github.com/librecores/riscv-sodor/wiki/Chisel-hands-on).

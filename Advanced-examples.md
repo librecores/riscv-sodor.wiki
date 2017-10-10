@@ -24,10 +24,12 @@ Once you have Scala working in that web environment, then if you are feeling con
 ### Chisel Bootcamp
 
 This bootcamp is an alternative that covers multiple aspects: introduction to Scala, basics of Chisel2, generating verilog, making a test harness, and so on: [bootcamp](https://bytebucket.org/intensivate/developer_resources/wiki/docs/bootcamp-20121026.pdf?token=465301eb0a6ac0f168aa5fb88a169c0eacc01318&rev=28c8a1d8563ec7bb5d435ffcc59eb058837b0d28)
+
 --------------------------------------------------------------------------------------------------------------------------
 ### ToDo:
 
 rearrange the rest of these links and text according to the above structure. Pick out the best links for getting a quick idea of Chisel syntax. Don't want hands on here yet. Just reference material on syntax -- the cheat sheet -- the white paper about Chisel
+
 --------------------------------------------------------------------------------------------------------------------------
 ### Extra Information
 1. There is a lot of content about Chisel available on the internet as well. Most of the information is captured in a [stackoverflow question](https://stackoverflow.com/questions/39265641/is-there-a-consolidated-list-of-documentation-about-chisel), the same is replicated here -
@@ -41,7 +43,9 @@ rearrange the rest of these links and text according to the above structure. Pic
 5. This page has a list of repositories, including chisel example code, a skeleton for new projects, tutorials, documentation (see below): https://github.com/ucb-bar
 6. The Chisel user group: https://groups.google.com/forum/#!forum/chisel-users
 =====================================================
+
 Some items extracted from the above ucb-bar page:
+
 1. A skeleton for "clean" new Chisel projects: https://github.com/ucb-bar/pwm-chisel-example
 2. Teaching processors (Simple RISC-V processors, as examples to learn Chisel): https://github.com/ucb-bar/riscv-sodor
 3. wiki for teaching processors: https://github.com/ucb-bar/riscv-sodor/wiki

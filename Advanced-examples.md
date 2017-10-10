@@ -19,16 +19,19 @@ We have also provided some examples of more complex circuits > (chisel-tutorial/
 
 To know more about Chisel and get an in-depth analysis, you could quickly go through the [[Chisel Tutorial page]].
 
-## ================== Disorganized Collection of more stuff ==================
+## Disorganized Collection of more stuff 
 Once you have Scala working in that web environment, then if you are feeling confident, perhaps [[set up the Chisel environment]] (but don't do the examples yet!), and then do some of the scala tutorial examples inside Chisel tutorial environment (For example, just copy Mux2 to a new file, then add the Sala code to the file.
 
 ### Chisel Bootcamp
+
 This bootcamp is an alternative that covers multiple aspects: introduction to Scala, basics of Chisel2, generating verilog, making a test harness, and so on: [bootcamp](https://bytebucket.org/intensivate/developer_resources/wiki/docs/bootcamp-20121026.pdf?token=465301eb0a6ac0f168aa5fb88a169c0eacc01318&rev=28c8a1d8563ec7bb5d435ffcc59eb058837b0d28)
 --------------------------------------------------------------------------------------------------------------------------
 ### ToDo:
+
 rearrange the rest of these links and text according to the above structure. Pick out the best links for getting a quick idea of Chisel syntax. Don't want hands on here yet. Just reference material on syntax -- the cheat sheet -- the white paper about Chisel
 --------------------------------------------------------------------------------------------------------------------------
 ### Extra Information
+
 There is a lot of content about Chisel available on the internet as well. Most of the information is captured in a [stackoverflow question](https://stackoverflow.com/questions/39265641/is-there-a-consolidated-list-of-documentation-about-chisel), the same is replicated here -
 A Chisel 2 documentation page, including tutorial, manual, and cheat-sheet: https://chisel.eecs.berkeley.edu/documentation.html
 Chisel 3 wiki: https://github.com/ucb-bar/chisel3/wiki

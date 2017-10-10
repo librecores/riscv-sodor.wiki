@@ -12,8 +12,11 @@ Maybe give some more information about how chisel code is almost 95% constructor
 
 ## More Complex Chisel
 We have also provided some examples of more complex circuits > (chisel-tutorial/examples). You should take a look at the source and test them out:
+
 `$ cd examples`
+
 `$ make`
+
 To know more about Chisel and get an in-depth analysis, you could quickly go through the [[Chisel Tutorial page]].
 
 ## ================== Disorganized Collection of more stuff ==================

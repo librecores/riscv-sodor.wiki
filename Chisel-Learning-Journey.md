@@ -1,6 +1,6 @@
 ## Learning Journey ##
 
-After the environment is set up, there is a learning journey.  The chip is implemented in a new hardware design language called Chisel, so most people who are part of chip development will need to know Chisel.  The steps below should be done in-order.  Please be critical about this learning journey.  We are early in the process and need your reactions in order to make it better.
+Sodor is implemented in a new hardware design language called Chisel, and so is Rocket Chip.  The steps below walk you through steps of learning Chisel, starting with simple basics and building upon those, until all the techniques used in Sodor code are covered.  The steps should be done in-order.  Please be critical about this learning journey.  We are early in the process and need your reactions in order to make it better.  Share your experiences and suggestions for improvement here: [[]]
 
 1. [[Big Picture]]
 Start here, to clue in to why Chisel, the philosophy of Chisel, how Chisel relates to Verilog. 

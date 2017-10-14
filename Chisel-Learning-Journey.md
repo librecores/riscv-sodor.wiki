@@ -18,4 +18,4 @@ This page shows snippets of Chisel code, and breaks down the snippet, explaining
 
 --------------------------------------------------------------------------------------------------------------------------
 
-ToDos:
+[[suggestions for improvement to Learning Journey]]

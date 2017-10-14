@@ -1,3 +1,8 @@
+Now that the basics are covered, we take examples directly from Sodor code, and explain them, here.  This is a live wiki, continually expanding.  If you come across an example that you would like to be added, we have a process worked out for making that happen:
+
+1. Use this web interface to browse to the line that you want to ask about.
+2.
+
 Advanced examples of chisel usage taken from Sodor code, and even from Rocket code
 
 [[Black Box Example]]

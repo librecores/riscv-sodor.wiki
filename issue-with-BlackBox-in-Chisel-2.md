@@ -24,4 +24,4 @@ Scala/Chisel is a complex language and it may contain a lot of stuff that is hid
 
 "RocketCoreTracer" extends "DebugModuleModule" implementation, you may find its implementation in "debug_module.scala".
 
-With this extention, the "RocketCoreTracer" inheirent other output ports from "DebugModuleModule". You may notice "io.net <> bbox_port.io.chisel" line in RocketCoreTracer implementation.
+With this extention, the "RocketCoreTracer" inherits output ports from "DebugModuleModule". Note the line "io.net <> bbox_port.io.chisel" line in RocketCoreTracer.

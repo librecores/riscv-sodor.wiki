@@ -25,3 +25,5 @@ Scala/Chisel is a complex language and it may contain a lot of stuff that is hid
 "RocketCoreTracer" extends "DebugModuleModule" implementation, you may find its implementation in "debug_module.scala".
 
 With this extention, the "RocketCoreTracer" inherits output ports from "DebugModuleModule". Note the line "io.net <> bbox_port.io.chisel" line in RocketCoreTracer.
+
+Although Rocket and LowRISC use Chisel 2.0, LowRISC uses Verilator, which will convert the verilog files listed in this Makefile into C++, and integrate it to replace the blackbox.

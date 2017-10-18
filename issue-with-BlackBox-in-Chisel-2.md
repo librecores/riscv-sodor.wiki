@@ -13,4 +13,15 @@ One suggestion: Put the verilog code inside the blackbox.  Chisel2 allows that b
 
 Here is link, in the Chisel 3 documentation, that talks about in-line Verilog (but it is really about in-line in Chisel 2): https://github.com/freechipsproject/chisel3/wiki/BlackBoxes#blackboxes-with-in-line-verilog
 
-But this method also seems to have problems..
+To make this work, you need to import black box modules.
+
+in lowrisc code, there are 2 blackbox modules.
+1. osd_ctm - instantiated inside RocketCoreTracer
+2. osd_stm - instantiated inside RocketSoftwareTracer
+Both these RocketCoreTracer and RocketSoftwareTracer, inside an inherited file. One thing to note is that both these modules (RocketCoreTracer and RocketSoftwareTracer) don't have any outputs, they only have inputs. Having a module which has only inputs doesn't make sense in the simulation.
+
+Scala/Chisel is a comples language and it may contain a lot of stuff that is hidden. We are not favor of this type of prgramming, but this is how it is implemented.
+
+"RocketCoreTracer" extends "DebugModuleModule" implementation, you may find its implementation in "debug_module.scala".
+
+With this extention, the "RocketCoreTracer" inheirent other output ports from "DebugModuleModule". You may notice "io.net <> bbox_port.io.chisel" line in RocketCoreTracer implementation.

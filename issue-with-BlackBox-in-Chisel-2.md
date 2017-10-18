@@ -20,7 +20,7 @@ in lowrisc code, there are 2 blackbox modules.
 2. osd_stm - instantiated inside RocketSoftwareTracer
 Both these RocketCoreTracer and RocketSoftwareTracer, inside an inherited file. One thing to note is that both these modules (RocketCoreTracer and RocketSoftwareTracer) don't have any outputs, they only have inputs. Having a module which has only inputs doesn't make sense in the simulation.
 
-Scala/Chisel is a comples language and it may contain a lot of stuff that is hidden. We are not favor of this type of prgramming, but this is how it is implemented.
+Scala/Chisel is a complex language and it may contain a lot of stuff that is hidden. We are not favor of this type of prgramming, but this is how it is implemented.
 
 "RocketCoreTracer" extends "DebugModuleModule" implementation, you may find its implementation in "debug_module.scala".
 

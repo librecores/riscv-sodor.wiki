@@ -10,3 +10,6 @@ We also looked into porting c++ code in to Scala but it looks like we would have
 Grey boxing is not an option -- it doesn't actually test the integration or the Verilog internals.
 
 One suggestion: Put the verilog code inside the blackbox.  Chisel2 allows that but chisel3 doesn't.  In other words, inside the Chisel2 file, add Verilog code.  So the Verilog appears in the middle of the Chisel code.
+
+Here is link, in the Chisel 3 documentation, that talks about in-line Verilog (but it is really about in-line in Chisel 2): https://github.com/freechipsproject/chisel3/wiki/BlackBoxes#blackboxes-with-in-line-verilog
+

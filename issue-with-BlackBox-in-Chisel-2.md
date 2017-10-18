@@ -8,3 +8,5 @@ What we tried is to use Verilator by hand to generate C++ from the Verilog code.
 We also looked into porting c++ code in to Scala but it looks like we would have to port the c++ model of our verilog RTL through JNI (Java Native Interface) in order to run the simulation.
 
 Grey boxing is not an option -- it doesn't actually test the integration or the Verilog internals.
+
+One suggestion: Put the verilog code inside the blackbox.  Chisel2 allows that but chisel3 doesn't.  In other words, inside the Chisel2 file, add Verilog code.  So the Verilog appears in the middle of the Chisel code.

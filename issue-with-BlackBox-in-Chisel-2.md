@@ -13,3 +13,4 @@ One suggestion: Put the verilog code inside the blackbox.  Chisel2 allows that b
 
 Here is link, in the Chisel 3 documentation, that talks about in-line Verilog (but it is really about in-line in Chisel 2): https://github.com/freechipsproject/chisel3/wiki/BlackBoxes#blackboxes-with-in-line-verilog
 
+But this method also seems to have problems..

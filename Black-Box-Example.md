@@ -2,6 +2,8 @@
 
 A Black Box is a bridge between Chisel code and Verilog or SystemVerilog.  Black boxing is used when some IP is written in Verilog or SystemVerilog would like to include in the Chisel Design.
 
+There is an [[issue with BlackBox in Chisel 2]].
+
 ## You will find more details about BlackBox in the next resources:
 
 ### ((Chisel 2.00))

@@ -1,7 +1,10 @@
-the issue with the Blackboxing in Chisel2 is simulation with the C backend.
-Generating RTL works fine.
-The problem in simulation is that the the testing system doesn't know the functionality of the blackbox. In Chisel3 we can point the Verilog source and ask Verilator to generate the C++ code to use this in testing purpose but in Chisel2 I think we can not do it.
-So I looked in to mingle with the generating c++ code but it seems everytime we invoke sbt it regenerate the c++ code so all manual modification get lost. 
-Then I looked into porting c++ code in to Scala and it seems its doable but not easy. We can port the c++ model of our verilog RTL through JNI (Java Native Interface) and run the simulation.
-The easiest solution I see is the GrayBox-ing instead of BlackBox-ing. If you consider this approach and dump it please let me know. We can implement the same functionality in Scala and Verilog RTL, We can run the backend c simulation using the scala model. Then we can get the converted RTL from scala model (Golden) and verify it against the Verilog RTL that we want to Synthesize. We can easily do this in Synosys VCS and check the functional coverage to make sure everything is correct.
-This is pretty much similar to custom digital circuit verification where we have a golden RTL which has the functionality and the spice netlist schematic which we are going to implement at the end.
+
+The issue with the Blackboxing in Chisel2 is simulation with the C backend.
+
+In Chisel3 we can point Chisel to the Verilog source and it has Verilator generate the C++ code and integrates it automatically. In Chisel2, it doesn't use Verilator. Instead, Chisel 2 backend generates C++ directly from the Chisel code. So Chisel 2 doesn't generate C++ behavior for the Verilog that's inside the BlackBox.
+
+What we tried is to use Verilator by hand to generate C++ from the Verilog code. But we haven't figured out how to integrate that C++ with the C++ that Chisel 2 generates. The issue is that every time we invoke sbt it regenerates the c++ code so all manual modifications get lost.
+
+We also looked into porting c++ code in to Scala but it looks like we would have to port the c++ model of our verilog RTL through JNI (Java Native Interface) in order to run the simulation.
+
+Grey boxing is not an option -- it doesn't actually test the integration or the Verilog internals.

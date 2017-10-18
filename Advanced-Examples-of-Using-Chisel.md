@@ -14,6 +14,7 @@ Now that the basics are covered, we take examples directly from Sodor code, and 
 These examples have been taken from Sodor code, and from Rocket Chip code
 
 [[Black Box Example]]
+[[Parameterization]] as used in Sodor and Rocket Chip
 
 
 ## Chisel documents

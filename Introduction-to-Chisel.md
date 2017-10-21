@@ -24,6 +24,8 @@ The real learning will happen in the [Hands On](https://github.com/librecores/ri
 
 ## Documents that introduce Scala 
 
+* [Chisel 3 wiki's Scala page](https://github.com/freechipsproject/chisel3/wiki/Scala-Things-You-Should-Know)
+
 * [intro slides](https://www.slideshare.net/al3x/why-scala-presentation?next_slideshow=1) Just flip through these, maybe 5 to 10 minutes -- you'll see terms used when talking about Scala, and you'll see language constructs.  This just exposes you to the words and syntax that the other documents talk about.
 
 * [Scala Hands On](http://www.scala-lang.org/docu/files/ScalaTutorial.pdf) Spend maybe 30min on this.  

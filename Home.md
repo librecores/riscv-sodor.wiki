@@ -30,4 +30,3 @@ to get support for not supported features:
 ### Learning the Chisel Code
 [[Chisel Learning Journey]]
 
-[[Parameterization]]

@@ -6,7 +6,6 @@ Currently there are two development branches
 Apart from the above main repository changes have also been to made to the following forked repositories
 to get support for not supported features:
 - [riscv-fesvr](https://github.com/codelec/riscv-fesvr)
-- [glip](https://github.com/codelec/glip)
 
 ### Current Feature Set
 - priv1.10

@@ -19,6 +19,8 @@ These examples have been taken from Sodor code, and from Rocket Chip code
 
 [cake pattern](https://github.com/cnrv/rocket-chip-read/blob/master/other/cake_pattern.md)
 
+[Outside site with helpful info about Rocket code](https://github.com/cnrv/rocket-chip-read)
+
 ## Chisel documents
 As promised, here are those Chisel documents again. They should make more sense now that you've done some hands-on Chisel coding:
 1. [Chisel 2012 DAC Paper](https://bytebucket.org/intensivate/developer_resources/wiki/docs/chisel-dac2012.pdf?token=8db2611587b9516a6e6e665b261f07014bcfbb65&rev=3276fb9be43e8fdcf0bba9239ecb7300beacffad) Still just skim this, but now some of the code in it should look familiar. The examples on this page will walk through the coding examples in the paper.

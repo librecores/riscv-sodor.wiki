@@ -17,6 +17,7 @@ These examples have been taken from Sodor code, and from Rocket Chip code
 
 [[Parameterization]] as used in Sodor and Rocket Chip
 
+[cake pattern](https://github.com/cnrv/rocket-chip-read/blob/master/other/cake_pattern.md)
 
 ## Chisel documents
 As promised, here are those Chisel documents again. They should make more sense now that you've done some hands-on Chisel coding:

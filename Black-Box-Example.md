@@ -17,6 +17,8 @@ There is an [[issue with BlackBox in Chisel 2]].
 
 ### Chisel 3 ((Try to mimic it to Chisel 2.0))
 5) Here is my question on Stackoverflow: [How can I make a blackbox in Chiesl 2.0](https://stackoverflow.com/questions/46131235/how-can-i-make-a-blackbox-in-chisel-2-0/46160719#46160719)
+
+[Chisel 3 BlackBox working example](https://github.com/chick/chisel-experiments/blob/master/src/main/scala/essam/Black.scala)
 --------------------------------------------------------------------------------------------------------------------------
 The codes that I wrote, but it imports Chisel 3.0 but the difference is when we want to perform test harness. It is different and as Armia said "Scripts involves heavily in this process"
 

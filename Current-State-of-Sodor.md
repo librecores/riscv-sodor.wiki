@@ -25,4 +25,5 @@ to get support for not supported features:
 6. Support for Open Soc Debug because otherwise its difficult to debug target especially if its running on fpga 
 
 [[random thoughts on things to make 1-stage code more accessible]] 
+
 [[brainstorming on progression in difficulty of sodor code]]

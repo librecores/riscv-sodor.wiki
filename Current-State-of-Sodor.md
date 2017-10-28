@@ -22,4 +22,6 @@ to get support for not supported features:
 3. Documentation along with comments to source
 4. Pull request for code not yet merged upstream i.e. tilelink,fpga related,documentation with microarchitecture diagrams
 5. Get changes in riscv-fesvr upstream
-6. Support for Open Soc Debug because otherwise its difficult to debug target especially if its running on fpga  
+6. Support for Open Soc Debug because otherwise its difficult to debug target especially if its running on fpga 
+
+[[random thoughts on things to make 1-stage code more accessible]] 

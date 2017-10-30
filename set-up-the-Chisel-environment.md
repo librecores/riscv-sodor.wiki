@@ -4,7 +4,7 @@ Chisel is an open-source hardware construction language developed at UC Berkeley
 
 ### Getting the Repo
 
-`$ git clone git@bitbucket.org:intensivate/developer_resources.git`
+`$ git clone git@bitbucket.org:intensivate/collateral.git`
 
 ### Executing Chisel
 

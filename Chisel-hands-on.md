@@ -22,4 +22,3 @@ If you get stuck while solving them, answers to the other problems have been inc
 * Memo (using memory elements)
 * Mul (lookup table)
 
-[This describes the tutorial problems in more depth]()

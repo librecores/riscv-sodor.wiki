@@ -3,6 +3,8 @@ Please edit this page, to add suggestions for improving the Chisel Learning Jour
 
 For example, sharing your experiences is helpful, it points us in the direction to add useful additional content.
 
+[[your experiences page]] -- please write down your experiences on this page.  We will go through and improve the wiki based on your experiences.
+
 ======== idea for curator ====
 
 I'm thinking we need to figure out a good process -- it looks like many people are interested, so having someone to sort of provide some care and organization may go a long way.

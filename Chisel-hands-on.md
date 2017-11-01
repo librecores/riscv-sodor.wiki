@@ -2,7 +2,7 @@
 
 This page is intended to give you hands on examples of writing chisel, generating a simulator to see it run, and so forth.
 
-First, [set up the chisel environment](https://github.com/librecores/riscv-sodor/wiki/set-up-the-Chisel-environment) -- it walks you through the steps of cloning this repository, setting up the tools, and running your first chisel code.
+First, [set up the chisel environment](https://github.com/librecores/riscv-sodor/wiki/set-up-the-Chisel-environment) -- it walks you through the steps of cloning the tutorial repository, setting up the tools, and running your first chisel code.
 
 ### Recommended Chisel Problems
 

@@ -43,6 +43,4 @@ The following two documents would give some introduction about Chisel and it's u
 
 ## Introductory Examples of Chisel Code 
 
-Now you are ready for the (ToDo: [Fill in this page](https://github.com/librecores/riscv-sodor/wiki/Introduction-examples) ) 
-
-(in meantime, while waiting for that page, this is the [next step in the learning Journey](https://github.com/librecores/riscv-sodor/wiki/Chisel-hands-on)
+Now you are ready for the [next step in the learning Journey](https://github.com/librecores/riscv-sodor/wiki/Chisel-hands-on)

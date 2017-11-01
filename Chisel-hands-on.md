@@ -22,3 +22,4 @@ If you get stuck while solving them, answers to the other problems have been inc
 * Memo (using memory elements)
 * Mul (lookup table)
 
+(ToDo: [Fill in this page](https://github.com/librecores/riscv-sodor/wiki/Introduction-examples) with better tutorial/introductory examples)

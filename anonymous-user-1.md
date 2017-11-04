@@ -53,6 +53,6 @@ And, for parameterized cores such as rocket/boom, a descriptions of parameters a
 
 I'm very new to here, as well as RISCV ISA/chisel, so I might be asking some obvious questions or different conventions for you, but I think the list/descriptions of them in the code is good for everyone, especially for starters, to get familiar with the codes very quickly.
 
-Also, there is some description as to which pipestage these variables are used, it would be very useful, especially for long pipestage cores.
+Also, if there is some description as to which pipestage these variables are used, it would be very useful, especially for long pipestage cores.
 
 Initial coding examples/problems were rather straightforward as we know what they do does and how to code to match expected behaviors, but when reading thru sodor(, rocket and boom as well) codes, I find them hard to figure out without these object's descriptions...and how/why they interact with other code blocks.

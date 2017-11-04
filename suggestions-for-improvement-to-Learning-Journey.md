@@ -5,15 +5,21 @@ For example, sharing your experiences is helpful, it points us in the direction 
 
 [[your experiences page]] -- please write down your experiences on this page.  We will go through and improve the wiki based on your experiences.
 
-======== idea for curator ====
+# idea for curator
 
 I'm thinking we need to figure out a good process -- it looks like many people are interested, so having someone to sort of provide some care and organization may go a long way.
 I think people want to contribute, they just need some kind of organization around things.
 Any thoughts?
 We could, for example, provide someone who kind of curates the Chisel Learning process..  works with people who express interest -- acts as point person -- solicits input directly -- copies from discussions into the wiki -- organizes the wiki pages and edits them to make them flow
 
-== idea for mentorship program ==
+# idea for mentorship program
+
 A mentorship program (or pair programming) will help a lot.  Basic skills such as navigating intellij, understanding sbt, github, quickly writing unit tests to viewing waves, etc. aren't being sufficiently emphasized.
 
-== Big picture and Mechanics ==
+# Big picture and Mechanics 
+
 Need things like how to use the repository, what is SBT, how to create a new test harness, how to view waveforms, and quick, simple, way to get environment generated within which to do the hands-on 
+
+# StackOverflow
+
+Another resource is stackoverflow.  The idea there is to post they question, add "chisel" and "riscv" tags, and the post a link to the question on here.  This keeps it all organized, and it expands the number of people available to answer questions.

@@ -43,7 +43,7 @@ in csr.scala, there are a lot more; if I don't figure out that easy, I have to t
 
 ## parameters take 1
 
-Hi, I'm Shigeki, and I've been looking into rv32_1stage codes, and the very first question I came up with, is the following:
+Hi, I've been looking into rv32_1stage codes, and the very first question I came up with, is the following:
 
   Q)There are just so many parameters in the codes... Is there a "single" table of entire parameters for the chip, with the descriptions, and in which file they're defined?
 

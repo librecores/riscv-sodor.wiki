@@ -43,7 +43,13 @@ in csr.scala, there are a lot more; if I don't figure out that easy, I have to t
 
 ## parameters take 1
 
-Hi, I'm Shigeki, and actually my question Sean posted yesterday about the descriptions of parameters for sodor, should rather be val variables(am I using this terminology right...?) defined in the codes. And, for parameterized cores such as rocket/boom, a descriptions of parameters as well. I can figure out some obvious ones, but others are not.
+Hi, I'm Shigeki, and I've been looking into rv32_1stage codes, and the very first question I came up with, is the following:
+
+  Q)There are just so many parameters in the codes... Is there a "single" table of entire parameters for the chip, with the descriptions, and in which file they're defined?
+
+  I mean also val variables (am I using this terminology right...?) defined in the codes. 
+
+And, for parameterized cores such as rocket/boom, a descriptions of parameters as well. I can figure out some obvious ones, but others are not.
 
 I'm very new to here, as well as RISCV ISA/chisel, so I might be asking some obvious questions or different conventions for you, but I think the list/descriptions of them in the code is good for everyone, especially for starters, to get familiar with the codes very quickly.
 

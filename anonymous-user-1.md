@@ -1,4 +1,6 @@
 
+## hands on example comments
+
 1. Adder
     This was straight question but I was also thinking about the handling "carry" as well, and trying to figure out how to make this work. It turned out we don't have to consider about it for this problem, it might be nice to mention to ignore carry for this problem, and if user wants, providing some more problem with carry component would be helpful.
 
@@ -23,7 +25,8 @@
 8. Mul
     At first I had no idea how to create table; and ArrayBuffer is one dimension list. When I figured out how to put each data, then I had the next problem; how to look up. For this part I had no idea how to do it, so I searched on the net...but didn't find one; so I looked at the solution code, but at first I did not figure out why row/col(whichever the reference is) input has to be shifted. This was because I did not know when data is shifted to left, the data width will be increased to as many as shifted amount. Once I figure out that, I fully understood how it's done. I think this shifting code is not something physical design engineers might not immediately understood... as I thought the data width will not change at first.
 
-=============
+## higher level
+
 I think my question would be the following two categories I can think right now:
 1) Chisel/scala syntax/coding style questions
 2) RISC-V architecture related questions within codes
@@ -33,3 +36,15 @@ The first thing I was trying to figure out is, what codes are located where...an
 
 At 10,000 feet view, I would like to understand code block partitions, and within each block, what it does roughly, along with variable descriptions, then deep dive into the code as an ideal procedure I would do...without it, I think it will be harder to jump onto them, especially for beginners
 
+## parameter system questions
+
+the very first one, would be: nxprlen, nxpr, neprbits, rvc, vm, usingUser(all in common/configurations.scala) for example; I can 'guess' what they might be but it's far better if there's comments in the code...or, as I asked, a document...
+in csr.scala, there are a lot more; if I don't figure out that easy, I have to trace codes and dig into them one by one to find out a)what they are, b)for what and how they're used, and c)where they're referenced
+
+## parameters take 1
+
+Hi, I'm Shigeki, and actually my question Sean posted yesterday about the descriptions of parameters for sodor, should rather be val variables(am I using this terminology right...?) defined in the codes. And, for parameterized cores such as rocket/boom, a descriptions of parameters as well. I can figure out some obvious ones, but others are not.
+
+I'm very new to here, as well as RISCV ISA/chisel, so I might be asking some obvious questions or different conventions for you, but I think the list/descriptions of them in the code is good for everyone, especially for starters, to get familiar with the codes very quickly.
+
+Initial coding examples/problems were rather straightforward as we know what they do does and how to code to match expected behaviors, but when reading thru sodor(, rocket and boom as well) codes, I find them hard to figure out without these object's descriptions...and how/why they interact with other code blocks.

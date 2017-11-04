@@ -9,7 +9,7 @@ If you come across an example that you would like to be added, do this to add it
 3. use the mouse to expand the "..." and choose "copy permalink".
 4. go to https://stackoverflow.com/ and click "ask question" then type title that gives a hint about the code
 5. In the body, say a bit about the context and paste the permalink.
-6. stackoverflow gives you a way to add tags to questions.  This is very important.  At the bottom of the quesiton, in the entry box, type "chisel" to add it, and then "riscv" to add that tag too.
+6. It is very important to add the right tags to the questions.  At the bottom of the quesiton, in the entry box, type "chisel" to add it, and then "riscv" to add that tag too.
 7. someone who monitors those tags will post an answer.  And someone who supports this wiki will turn that answer into a new wiki page.  If you like, edit the [[suggestions for improvement to Learning Journey]] page, to alert that the question has been asked -- paste a link to the stackoverflow question.
 
 

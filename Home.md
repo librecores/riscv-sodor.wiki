@@ -6,7 +6,7 @@ Welcome to the riscv-sodor wiki!
 ### Status of Sodor
 [[Current State of Sodor]]
 
-Please note, Sodor has two main branches, that are kept in sync:  
+Sodor has two main branches, that are kept in sync:  
 * "master" branch contains the simplest code
 *  "comments" branch mirrors master, and adds verbose comments to the code.
 

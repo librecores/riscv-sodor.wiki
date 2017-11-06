@@ -5,6 +5,9 @@ For example, sharing your experiences is helpful, it points us in the direction 
 
 [[your experiences page]] -- please write down your experiences on this page.  We will go through and improve the wiki based on your experiences.
 
+There is a weekly hangout meeting to discuss this wiki, and improvements to it.  It happens on Saturday at 9:30AM California time. Here's is link to the hangout: https://hangouts.google.com/?action=group&key=qOKQrvMjplnJAC133&pli=1
+
+
 ## idea for curator
 
 I'm thinking we need to figure out a good process -- it looks like many people are interested, so having someone to sort of provide some care and organization may go a long way.

@@ -13,3 +13,5 @@ Sodor has two main branches, that are kept in sync:
 Sodor also has advanced branches:
 * "fpga" adds all the features needed to bring Sodor up in an FPGA and interact via serial link to host
 * "devel" is used for development, such as pulling the latest rocket-chip features into Sodor
+
+Note: On switching from one branch to another please use `git submodule update --recursive`

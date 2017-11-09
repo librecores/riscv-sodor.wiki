@@ -32,27 +32,21 @@ I think my question would be the following two categories I can think right now:
 2) RISC-V architecture related questions within codes
 I suppose I can ask on stackoverflow and hangout for answers right?
 
-The first thing I was trying to figure out is, what codes are located where...and rv32_1stage one is rather simple... but probably as things get more complex, probably I may run into some tough time what the code structure would be... so if there's some explanations for that, it would be great
+The first thing I was trying to figure out is, what codes are located where. rv32_1stage one is rather simple.
 
-At 10,000 feet view, I would like to understand code block partitions, and within each block, what it does roughly, along with variable descriptions, then deep dive into the code as an ideal procedure I would do...without it, I think it will be harder to jump onto them, especially for beginners
+I would like to understand code block partitions, and within each block, what it does roughly, along with variable descriptions, then deep dive into the code as an ideal procedure 
 
 ## parameter system questions
 
-the very first one, would be: nxprlen, nxpr, neprbits, rvc, vm, usingUser(all in common/configurations.scala) for example; I can 'guess' what they might be but it's far better if there's comments in the code...or, as I asked, a document...
+the very first one, would be: nxprlen, nxpr, neprbits, rvc, vm, usingUser(all in common/configurations.scala) for example; I can 'guess' what they might be but it's far better if there's comments in the code
 in csr.scala, there are a lot more; if I don't figure out that easy, I have to trace codes and dig into them one by one to find out a)what they are, b)for what and how they're used, and c)where they're referenced
 
 ## parameters take 1
 
-Hi, I've been looking into rv32_1stage codes, and the very first question I came up with, is the following:
+I've been looking into rv32_1stage codes, and the very first question I came up with, is the following:
+Is there a "single" table of entire parameters for the chip, with the descriptions, and in which file they're defined?
+I mean also val variables (am I using this terminology right...?) defined in the codes. 
 
-  Q)There are just so many parameters in the codes... Is there a "single" table of entire parameters for the chip, with the descriptions, and in which file they're defined?
-
-  I mean also val variables (am I using this terminology right...?) defined in the codes. 
-
-And, for parameterized cores such as rocket/boom, a descriptions of parameters as well. I can figure out some obvious ones, but others are not.
-
-I'm very new to here, as well as RISCV ISA/chisel, so I might be asking some obvious questions or different conventions for you, but I think the list/descriptions of them in the code is good for everyone, especially for starters, to get familiar with the codes very quickly.
-
-Also, if there is some description as to which pipestage these variables are used, it would be very useful, especially for long pipestage cores.
+If there is some description as to which pipestage these variables are used, it would be very useful, especially for long pipestage cores.
 
 Initial coding examples/problems were rather straightforward as we know what they do does and how to code to match expected behaviors, but when reading thru sodor(, rocket and boom as well) codes, I find them hard to figure out without these object's descriptions...and how/why they interact with other code blocks.

@@ -17,6 +17,8 @@ If you come across an example that you would like to be added, do this to add it
 
 These examples have been taken from Sodor code, and from Rocket Chip code
 
+[[map function]]  val misa = BigInt(0) | isa_string.map(x => 1 << (x - 'A')).reduce(_|_) 
+
 [[Black Box Example]]
 
 [[Parameterization]] as used in Sodor and Rocket Chip

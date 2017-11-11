@@ -5,9 +5,10 @@ Q: In the following code; what does the 2nd term(beyond .map operator) on the le
 
 A: The map applies the same operation to every element.  The reduce then applies an operator to all pairs of outputs from the map.  So, this statement does the following:
 
-Take the string "iMAFDC" -- so, isa_string has this value.  Now, the map operator applies to each individual position of the string.  
+Take the string "IMAFDC" -- so, isa_string has this value.  Now, the map operator applies to each individual position of the string.  
 
-`i - 'A'`  followed by left shift
+`I - 'A'`  followed by left shift
+
 `M - 'A'`  followed by left shift
 
 and so on.  So there is a separate value generated for each position in the string.

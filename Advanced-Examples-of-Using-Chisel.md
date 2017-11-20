@@ -15,7 +15,7 @@ If you come across an example that you would like to ask about, do this:
    3. if stackoverflow, go to https://stackoverflow.com/ and click "ask question" then type title that gives a hint about the code
       1. In the body, say a bit about the context and paste the permalink.
       2. It is very important to add the right tags to the questions.  At the bottom of the quesiton, in the entry box, type "chisel" to add it, and then "riscv" to add that tag too.
-      3. someone who monitors those tags will post an answer.  And someone who supports this wiki will turn that answer into a new wiki page.  If you like, edit the [[suggestions for improvement to Learning Journey]] page, to alert that the question has been asked -- paste a link to the stackoverflow question.
+      3. someone who monitors those tags will post an answer.  Alert us that the question has been asked, by pasting a link to the question on the [[suggestions for improvement to Learning Journey]] page.  Someone who supports this wiki will turn that answer into a new wiki page.
 
 
 ## Advanced examples of chisel usage

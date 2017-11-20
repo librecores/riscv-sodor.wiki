@@ -9,10 +9,13 @@ If you come across an example that you would like to be added, do this to add it
 1. Use the web interface to browse the code, to the line that you want to ask about.
 2. move the mouse to the left, and click on the line number.  This will make a "..." appear.
 3. use the mouse to expand the "..." and choose "copy permalink".
-4. go to https://stackoverflow.com/ and click "ask question" then type title that gives a hint about the code
-5. In the body, say a bit about the context and paste the permalink.
-6. It is very important to add the right tags to the questions.  At the bottom of the quesiton, in the entry box, type "chisel" to add it, and then "riscv" to add that tag too.
-7. someone who monitors those tags will post an answer.  And someone who supports this wiki will turn that answer into a new wiki page.  If you like, edit the [[suggestions for improvement to Learning Journey]] page, to alert that the question has been asked -- paste a link to the stackoverflow question.
+4. Decide whether you want to ask on the Hangout, or Stackoverflow, or just paste to the Suggestions page.
+   1. if hangout, go to link above, and ask -- paste the permalink and maybe a snippet of the code if it's simple code
+   2. If suggestions page, make a page for yourself (can make it "anonymous X" or use your name)  then paste question to the new page
+   3. if stackoverflow, go to https://stackoverflow.com/ and click "ask question" then type title that gives a hint about the code
+      1. In the body, say a bit about the context and paste the permalink.
+      2. It is very important to add the right tags to the questions.  At the bottom of the quesiton, in the entry box, type "chisel" to add it, and then "riscv" to add that tag too.
+      3. someone who monitors those tags will post an answer.  And someone who supports this wiki will turn that answer into a new wiki page.  If you like, edit the [[suggestions for improvement to Learning Journey]] page, to alert that the question has been asked -- paste a link to the stackoverflow question.
 
 
 ## Advanced examples of chisel usage

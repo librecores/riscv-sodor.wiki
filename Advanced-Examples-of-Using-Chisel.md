@@ -4,7 +4,7 @@ Now that the basics are covered, we take examples directly from Sodor code, and 
 
 There is a Hangout dedicated to this learning journey.  Each Saturday we make a point of being live, to ask and answer Chisel questions.  https://hangouts.google.com/?action=group&key=qOKQrvMjplnJAC133&pli=1
 
-If you come across an example that you would like to be added, do this to add it:
+If you come across an example that you would like to ask about, do this:
 
 1. Use the web interface to browse the code, to the line that you want to ask about.
 2. move the mouse to the left, and click on the line number.  This will make a "..." appear.

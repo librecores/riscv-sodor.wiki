@@ -1,9 +1,12 @@
-### Chisel Learning Journey
+# [Chisel Learning Journey](Home)
 
-* [[Big Picture]]
-* [[Introduction-to-Chisel]]
-* [[Chisel-hands-on]]
-* [[Advanced-Examples-of-Using-Chisel]]
+# [[Big Picture]]
+
+# [[Basics]]
+## [[Introduction-to-Chisel]]
+## [[Chisel-hands-on]]
+
+# [[Advanced-Examples-of-Using-Chisel]]
 * [[How to define functions?]]
 
 ### Sodor

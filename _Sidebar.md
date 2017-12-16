@@ -1,7 +1,8 @@
 ### Chisel Learning Journey
 
-* [Linux Installation Guide](https://github.com/SerpentAI/Serpent/wiki/Linux-Installation-Guide)
-* [Windows Installation Guide](https://github.com/SerpentAI/SerpentAI/wiki/Windows-Installation-Guide)
-* [macOS Installation Guide](https://github.com/SerpentAI/SerpentAI/wiki/macOS-Installation-Guide)
+* [Big Picture](https://github.com/librecores/riscv-sodor/wiki/Big-Picture)
+* [Introduction-to-Chisel](https://github.com/librecores/riscv-sodor/wiki/Introduction-to-Chisel)
+* [Chisel-hands-on](https://github.com/librecores/riscv-sodor/wiki/Chisel-hands-on)
 
 ### Sodor
+[[Current State of Sodor]]

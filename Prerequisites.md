@@ -24,5 +24,5 @@ When adding a reference here, please try not to be redundant - i.e. if answer is
 
 At the moment what follows will be just a list of questions-and-answers on Scala programming principles and syntax, that result from the [weekly Hangout sessions](https://hangouts.google.com/?action=group&key=qOKQrvMjplnJAC133&pli=1) and turn out to be a (very often) source of confusion when just starting with Chisel.
 
-1. [[How to define functions?]]
-1. [[How to use OVERRIDE modifier?]]
+1. [How to define functions?](how-to-define-functions)
+1. [How to use OVERRIDE modifier?](how-to-use-override-modifier)

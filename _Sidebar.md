@@ -25,7 +25,7 @@
 * [[How to reuse Module interfaces?]]
 
 
-#### [Chisel Advanced Examples](Advanced Examples of Using Chisel)
+#### [Chisel Advanced Examples](Advanced-Examples-of-Using-Chisel)
 * [[Black Box Example]]
 * [[issue with BlackBox in Chisel 2]]
 * [[efficient circuits generated from Chisel]]

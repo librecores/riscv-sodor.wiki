@@ -20,7 +20,7 @@
 * [[Chisel hands on]]
 * [[list of recommended problems]]
 
-[//]: # Specific examples
+[//]: # "Specific examples"
 * [[How to interpret Interfaces of the Standard Library (Queue, Decoupled, etc)?]]
 * [[How to reuse Module interfaces?]]
 

@@ -8,17 +8,24 @@
 * [Programming Paradigm](Prerequisites#programming-paradigm)
 * [Scala Examples](Prerequisites#scala-code-examples-to-improve-understanding-of-chisel-code)
 
-#### Basics
-* [[Introduction-to-Chisel]]
+#### Chisel Environment
 * [[set up the Chisel environment]]
+* [[References]]
+
+#### [[Chisel Introductory Examples]]
+* [[Introduction-to-Chisel]]
 * [[Introduction examples]]
 * [[Chisel Tutorial page]]
+
 * [[Chisel hands on]]
-* [[How to interpret Interfaces of the Standard Library (Queue, Decoupled, etc)?]]
-* [[How to reuse Module interfaces?]]
 * [[list of recommended problems]]
 
-#### [[Advanced Examples of Using Chisel]]
+[//]: # Specific examples
+* [[How to interpret Interfaces of the Standard Library (Queue, Decoupled, etc)?]]
+* [[How to reuse Module interfaces?]]
+
+
+#### [Chisel Advanced Examples](Advanced Examples of Using Chisel)
 * [[Black Box Example]]
 * [[issue with BlackBox in Chisel 2]]
 * [[efficient circuits generated from Chisel]]

@@ -4,10 +4,9 @@
 #### [[Big Picture]]
 
 #### [Prerequisites](Prerequisites)
-* [Object Oriented Paradigm](challenges-of-Object-Oriented-style)
+* [Scala Language](#scala-language)
+* [Programming Paradigm](#programming-paradigm)
 * [Scala Examples](#scala-code-examples-to-improve-understanding-of-chisel-code)
-1. [[How to define functions?]]
-1. [[How to use OVERRIDE modifier?]]
 
 #### Basics
 * [[Introduction-to-Chisel]]

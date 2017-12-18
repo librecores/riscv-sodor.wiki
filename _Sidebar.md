@@ -3,9 +3,9 @@
 
 #### [[Big Picture]]
 
-#### Prerequisites
+#### [Prerequisites](Prerequisites)
 * [Object Oriented Paradigm](challenges-of-Object-Oriented-style)
-* [[Scala Topics]]
+* [Scala Examples](#scala-examples)
 1. [[How to define functions?]]
 1. [[How to use OVERRIDE modifier?]]
 

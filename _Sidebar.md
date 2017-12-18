@@ -4,7 +4,7 @@
 #### [[Big Picture]]
 
 #### [Prerequisites](Prerequisites)
-* [Scala Language](#scala-language)
+* [Scala Language](Prerequisites#scala-language)
 * [Programming Paradigm](#programming-paradigm)
 * [Scala Examples](#scala-code-examples-to-improve-understanding-of-chisel-code)
 

@@ -5,8 +5,8 @@
 
 #### [Prerequisites](Prerequisites)
 * [Scala Language](Prerequisites#scala-language)
-* [Programming Paradigm](#programming-paradigm)
-* [Scala Examples](#scala-code-examples-to-improve-understanding-of-chisel-code)
+* [Programming Paradigm](Prerequisites#programming-paradigm)
+* [Scala Examples](Prerequisites#scala-code-examples-to-improve-understanding-of-chisel-code)
 
 #### Basics
 * [[Introduction-to-Chisel]]

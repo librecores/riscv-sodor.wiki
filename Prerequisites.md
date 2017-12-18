@@ -20,7 +20,7 @@ When adding a reference here, please try not to be redundant - i.e. if answer is
 
 1. [Challenges of Object Oriented Style](challenges-of-Object-Oriented-style)
 
-### [Scala code examples to improve understanding of Chisel code](#scala-examples)
+### Scala code examples to improve understanding of Chisel code
 
 At the moment what follows will be just a list of questions-and-answers on Scala programming principles and syntax, that result from the [weekly Hangout sessions](https://hangouts.google.com/?action=group&key=qOKQrvMjplnJAC133&pli=1) and turn out to be a (very often) source of confusion when just starting with Chisel.
 

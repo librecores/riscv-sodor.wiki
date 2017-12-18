@@ -5,7 +5,7 @@
 
 #### [Prerequisites](Prerequisites)
 * [Object Oriented Paradigm](challenges-of-Object-Oriented-style)
-* [Scala Examples](#scala-examples)
+* [Scala Examples](#scala-code-examples-to-improve-understanding-of-chisel-code)
 1. [[How to define functions?]]
 1. [[How to use OVERRIDE modifier?]]
 

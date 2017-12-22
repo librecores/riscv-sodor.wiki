@@ -10,6 +10,7 @@
   * [[Setting up Chisel]]
   * [[Documentation]]
 * [[Chisel Introductory Examples]]
+  * [[Comparison to Verilog]]
   * [[Examples Line-by-Line]]
   * [[Do-It-Yourself Examples]]
 * [[Coding Style]]

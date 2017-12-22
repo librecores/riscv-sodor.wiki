@@ -8,14 +8,14 @@ For example, sharing your experiences is helpful, it points us in the direction 
 
 There is a weekly Hangout meeting to discuss this Wiki and improvements to it. It happens on Saturday at 9:30 AM PST and to take part, please click [here](https://hangouts.google.com/?action=group&key=qOKQrvMjplnJAC133&pli=1)
 
-## Idea for Mentorship Program
+### Idea for Mentorship Program
 
 A mentorship program (or pair programming) will help a lot.  Basic skills such as navigating IntelliJ, understanding sbt, github, quickly writing unit tests to viewing waves, etc. aren't being sufficiently emphasized.
 
-## Big picture and Mechanics 
+### Big picture and Mechanics 
 
 Need things like how to use the repository, what is SBT, how to create a new test harness, how to view waveforms, and quick, simple, way to get environment generated within which to do the hands-on 
 
-## StackOverflow
+### StackOverflow
 
 Another resource is stackoverflow.  The idea there is to post they question, add "chisel" and "riscv" tags, and the post a link to the question on here.  This keeps it all organized, and it expands the number of people available to answer questions.

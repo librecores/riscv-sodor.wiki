@@ -12,4 +12,4 @@ One of the many ways to do perform these steps is given in [this](https://www.yo
 
 ### Chisel
 
-Once the OS is up and running, please continue on to [setting up Chisel](Setting up Chisel). Also, note the [documentation](Documentation) collection.
+Once the OS is up and running, please continue on to [setting up Chisel](Setting-up-Chisel). Also, note the [documentation](Documentation) collection.

@@ -1,6 +1,7 @@
 * [Chisel Learning Journey](Home)
   * [Contribute](Suggestions-for-improvement-to-Chisel-Learning-Journey)
 * [[Big Picture]]
+* [[User Experiences]]
 * [Prerequisites](Prerequisites)
   * [Scala Language](Prerequisites#scala-language)
   * [Programming Paradigm](Prerequisites#programming-paradigm)
@@ -22,7 +23,6 @@
   * [[issue with BlackBox in Chisel 2]]
   * [[efficient circuits generated from Chisel]]
   * [[Parameterization]]
-* [[User Experiences]]
 * Sodor
   * [[Current State of Sodor]]
   * [Directory Structure](directory_structure)

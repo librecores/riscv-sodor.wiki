@@ -7,7 +7,7 @@
   * [Programming Paradigm](Prerequisites#programming-paradigm)
   * [Scala Examples](Prerequisites#scala-code-examples-to-improve-understanding-of-chisel-code)
 * [[Chisel Environment]]
-  * [[set up the Chisel environment]]
+  * [[Setting up Chisel]]
   * [[References]]
 * [[Chisel Introductory Examples]]
   * [[Introduction-to-Chisel]]

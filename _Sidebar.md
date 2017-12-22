@@ -1,5 +1,5 @@
 #### [Chisel Learning Journey](Home)
-* [[suggestions for improvement to Learning Journey]]
+* [Contribute](Suggestions-for-improvement-to-Learning-Journey)
 
 #### [[Big Picture]]
 

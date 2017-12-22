@@ -1,23 +1,39 @@
 Chisel is an open-source hardware construction language developed at UC Berkeley that supports advanced hardware design using highly parameterized generators and layered domain-specific hardware languages.
 
+This tutorial is loosely based on the [Chisel3 tutorial](https://github.com/ucb-bar/chisel-tutorial) created by the same crew responsible for Chisel itself.
+
+### Getting the Dependencies
+
+Once you have [set the virtual machine](Chisel-Environment), please make sure to install [Scala Build Tool](http://www.scala-sbt.org/release/docs/Setup.html) (aka, sbt) and [git](https://git-scm.com/).
+
 ### Getting the Repo
 
-`$ git clone git@bitbucket.org:intensivate/collateral.git`
+Here are the steps to obtain the current release of the tutorial:
+
+```
+$ git clone https://github.com/ucb-bar/chisel-tutorial.git
+$ cd chisel-tutorial
+$ git fetch origin
+$ git checkout release
+```
 
 ### Executing Chisel
 
-Testing Your System
-Please make sure you have the VM installed before you execute the below commands
+#### Testing Your System
+
+Once the sbt has been successfully installed and tutorial repository obtained, please change directory:
 
 `$ cd chisel-tutorial/hello`
+
+and run:
 
 `$ make`
 
 This will generate and test a simple block `(Hello)` that always outputs the number 42. You should see `[success]` on the last line of output (from sbt) and `PASSED` on the line before indicating the block passed the testcase. If you are doing this for the first time, sbt will automatically download the appropriate versions of Chisel and Scala and cache them `(usually in ~/.ivy2)`.
 
-### Manual Execution
+#### Manual Execution
 
-The make file above automatically invokes sbt and uses Chisel's C backend to generate a C emulator and run the testcase. Now do the steps mannually:
+The `Makefile` above automatically invokes `sbt` and uses Chisel's C backend to generate a C emulator and run the testcase. Now do the steps mannually:
 
 `$ sbt "run Hello --backend c --compile --test --genHarness"`
 

@@ -33,9 +33,6 @@
 
 #### [[User Experiences]]
 
-* [[Sean Halle]]
-* [[anonymous user 1]]
-
 #### Sodor
 * [[Current State of Sodor]]
 * [Directory Structure](directory_structure)

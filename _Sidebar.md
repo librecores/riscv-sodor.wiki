@@ -10,11 +10,8 @@
   * [[Setting up Chisel]]
   * [[Documentation]]
 * [[Chisel Introductory Examples]]
-  * [[Introduction-to-Chisel]]
-  * [[Introduction examples]]
-  * [[Chisel Tutorial page]]
-  * [[Chisel hands on]]
-  * [[list of recommended problems]]
+  * [[Examples Line-by-Line]]
+  * [[Do-It-Yourself Examples]]
 * [[Coding Style]]
   * [How to interpret Interfaces of the Standard Library (Queue, Decoupled, etc)?](How-to-interpret-Interfaces-of-the-Standard-Library)
   * [How to reuse Module interfaces?](How-to-reuse-Module-interfaces)

@@ -8,7 +8,7 @@
   * [Scala Examples](Prerequisites#scala-code-examples-to-improve-understanding-of-chisel-code)
 * [[Chisel Environment]]
   * [[Setting up Chisel]]
-  * [[References]]
+  * [[Documentation]]
 * [[Chisel Introductory Examples]]
   * [[Introduction-to-Chisel]]
   * [[Introduction examples]]

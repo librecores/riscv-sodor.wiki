@@ -8,9 +8,12 @@ When adding a reference here, please try not to be redundant - i.e. if answer is
 
 [Scala](http://scala-lang.org/) is a modern multi-paradigm programming language designed to express common programming patterns in a concise, elegant, and type-safe way. The most important resources to start learning Scala as well as look for specific answers are listed in this section:
 
+1. [A very general introduction to scala](https://www.slideshare.net/al3x/why-scala-presentation/10)
 1. [Scala things you should know](https://github.com/freechipsproject/chisel3/wiki/Scala-Things-You-Should-Know), an article by the creators of Chisel
 1. [Scala syntax cheat-sheet](http://docs.scala-lang.org/cheatsheets/index.html)
 1. [Scala language official home page](http://scala-lang.org/)
+1. [Scala tutorial](https://www.tutorialspoint.com/scala/index.htm) with the possibility of running the Scala code you enter right there
+1. [Scala Hands On](http://www.scala-lang.org/docu/files/ScalaTutorial.pdf) (intended for java programmers)
 1. [Programming in Scala](https://www.artima.com/pins1ed/), 1st Ed. - a book by Martin Odersky, creator of Scala
 1. [Functional Programming Principles in Scala](https://www.coursera.org/learn/progfun1/home/welcome) - a MOOC by Martin Odersky, creator of Scala
 

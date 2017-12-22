@@ -1,14 +1,14 @@
 * [Chisel Learning Journey](Home)
- [Contribute](Suggestions-for-improvement-to-Chisel-Learning-Journey)
+  1. [Contribute](Suggestions-for-improvement-to-Chisel-Learning-Journey)
 * [[Big Picture]]
 * [Prerequisites](Prerequisites)
   1. [Scala Language](Prerequisites#scala-language)
-    1. [Programming Paradigm](Prerequisites#programming-paradigm)
-1. [Scala Examples](Prerequisites#scala-code-examples-to-improve-understanding-of-chisel-code)
+  1. [Programming Paradigm](Prerequisites#programming-paradigm)
+  1. [Scala Examples](Prerequisites#scala-code-examples-to-improve-understanding-of-chisel-code)
 
-#### [[Chisel Environment]]
-* [[set up the Chisel environment]]
-* [[References]]
+* [[Chisel Environment]]
+    * [[set up the Chisel environment]]
+  * [[References]]
 
 #### [[Chisel Introductory Examples]]
 * [[Introduction-to-Chisel]]

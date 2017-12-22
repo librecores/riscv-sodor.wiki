@@ -18,6 +18,8 @@ Step by step examples of writing and running Chisel code.  Contains a set of pro
 1. [[Advanced Examples of Using Chisel]]
 This page shows snippets of Chisel code, and breaks down the snippet, explaining each part of the line of code in detail, with links to documentation on the constructs used and the language features invoked.
 
+5. [[Comprehensive list]] of all known Chisel and Rocket Chip documentation
+
 --------------------------------------------------------------------------------------------------------------------------
 
 [[suggestions for improvement to Learning Journey]]

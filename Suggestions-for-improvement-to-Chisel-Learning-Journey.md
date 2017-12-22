@@ -1,24 +1,16 @@
+Please feel free to edit this page, to add suggestions for improving the Chisel Learning Journey.
 
-Please edit this page, to add suggestions for improving the Chisel Learning Journey.
+### User Experiences
 
-For example, sharing your experiences is helpful, it points us in the direction to add useful additional content.
+For example, sharing your experiences is helpful, it points us in the direction to add useful additional content. Kindly do that by visiting the [[User Experiences]] page, where you can write down your personal experiences and subjective points of view by creating and editing a new page, as explained there. We will go through and improve the wiki based on those experiences.
 
-[[your experiences page]] -- please write down your experiences on this page.  We will go through and improve the wiki based on your experiences.
+### Weekly Meeting about Improving This Wiki
 
-## Weekly Meeting about improving this wiki
-There is a weekly hangout meeting to discuss this wiki, and improvements to it.  It happens on Saturday at 9:30AM California time. Here's is link to the hangout: https://hangouts.google.com/?action=group&key=qOKQrvMjplnJAC133&pli=1
+There is a weekly Hangout meeting to discuss this Wiki and improvements to it. It happens on Saturday at 9:30 AM PST and to take part, please click [here](https://hangouts.google.com/?action=group&key=qOKQrvMjplnJAC133&pli=1)
 
+## Idea for Mentorship Program
 
-## idea for curator
-
-I'm thinking we need to figure out a good process -- it looks like many people are interested, so having someone to sort of provide some care and organization may go a long way.
-I think people want to contribute, they just need some kind of organization around things.
-Any thoughts?
-We could, for example, provide someone who kind of curates the Chisel Learning process..  works with people who express interest -- acts as point person -- solicits input directly -- copies from discussions into the wiki -- organizes the wiki pages and edits them to make them flow
-
-## idea for mentorship program
-
-A mentorship program (or pair programming) will help a lot.  Basic skills such as navigating intellij, understanding sbt, github, quickly writing unit tests to viewing waves, etc. aren't being sufficiently emphasized.
+A mentorship program (or pair programming) will help a lot.  Basic skills such as navigating IntelliJ, understanding sbt, github, quickly writing unit tests to viewing waves, etc. aren't being sufficiently emphasized.
 
 ## Big picture and Mechanics 
 

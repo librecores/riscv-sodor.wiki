@@ -8,3 +8,13 @@ The following two documents would give some introduction about Chisel and it's u
 1. [Chisel Repository](https://github.com/freechipsproject/chisel3#ubuntu-like-linux) Home of Chisel3, but also a great resource, as the Wiki of this repository is also a [User Guide to Chisel](https://github.com/freechipsproject/chisel3/wiki/Short-Users-Guide-to-Chisel)
 1. [Chisel cheat-sheet](https://bytebucket.org/intensivate/developer_resources/wiki/docs/chisel-cheatsheet.pdf?token=2b8bf6e4daeeaf58de92e2eebc3a639f2ea9a863&rev=28c8a1d8563ec7bb5d435ffcc59eb058837b0d28) Just spend 10 to 20 minutes on this, just to see what's there. You may use this while doing the hands on problems.
 1. [Chisel3 vs Chisel2](https://github.com/freechipsproject/chisel3/wiki/Chisel3-vs-Chisel2) Once you get into more depth, this will also become an important issue. For now, while still just starting, skip this.
+
+While the updates of this page are encouraged, please try not to repeat the content already provided by the above links.
+
+### Further Readings
+
+The following list is in development and you are invited to provide feedback on its items, but also feel free to propose other learning materials and sources of real-world Chisel code examples.
+1. [1st RISC-V Workshop Proceedings](https://riscv.org/2015/01/1st-risc-v-workshop-bootcamp/) A collection of videos and presentations on all topics starting from RISCV ISA, over Chisel all the way to the Rocket chip.
+1. [Generator Bootcamp](https://github.com/ucb-bar/generator-bootcamp) A collection of interactive notebooks.
+1. [Rocket Chip](https://github.com/freechipsproject/rocket-chip) Home of the first processor to be fully written in Chisel.
+1. [LowRISC](http://www.lowrisc.org/) A Rocket Chip fork more inclined towards FPGA.

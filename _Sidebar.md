@@ -31,7 +31,7 @@
 * [[efficient circuits generated from Chisel]]
 * [[Parameterization]]
 
-#### [User Experiences](your-experiences-page)
+#### [[User Experiences]]
 
 * [[Sean Halle]]
 * [[anonymous user 1]]

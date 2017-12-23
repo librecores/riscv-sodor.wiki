@@ -30,7 +30,23 @@ Once the dependencies have been successfully installed and the tutorial reposito
 $ sbt run
 ```
 
-That step is supposed to generate and test a simple block `(Hello)` that always outputs the number 42 (its value in hexadecimal being 0x2a). You should see `[success]` on the last line of output (from `sbt`) and `PASSED` on the line before indicating the block passed the testcase. Since this is the first time you are this, `sbt` will automatically download the appropriate versions of Chisel3 and Scala and cache them (usually in `~/.ivy2)`. That's why this first run might take a while.
+That step is supposed to generate and test a simple block `(Hello)` that always outputs the number 42 (its value in hexadecimal being 0x2a). You should see `[success]` on the last line of output (from `sbt`) and `PASSED` on the line before indicating the block passed the testcase, as follows:
+
+```
+[info] Running hello.Hello 
+[info] [0.011] Elaborating design...
+[info] [0.270] Done elaborating.
+Total FIRRTL Compile Time: 2238.9 ms
+Total FIRRTL Compile Time: 27.6 ms
+End of dependency graph
+Circuit state created
+[info] [0.010] SEED 1514026331022
+test Hello Success: 1 tests passed in 6 cycles taking 0.036811 seconds
+[info] [0.017] RAN 1 CYCLES PASSED
+[success] Total time: 90 s, completed Dec 23, 2017 11:52:15 AM
+```
+
+Since this is the first time you are this, `sbt` will automatically download the appropriate versions of Chisel3 and Scala and cache them (usually in `~/.ivy2)`. That's why this first run might take a while.
 
 ### Next Steps
 

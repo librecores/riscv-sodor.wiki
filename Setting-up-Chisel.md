@@ -1,14 +1,19 @@
 Chisel is an open-source hardware construction language developed at UC Berkeley that supports advanced hardware design using highly parameterized generators and layered domain-specific hardware languages.
 
-This tutorial is loosely based on the [Chisel3 tutorial](https://github.com/ucb-bar/chisel-tutorial) created by the same crew responsible for Chisel itself.
+### Dependencies Installation
 
-### Getting the Dependencies
+Please make sure to have installed the following:
+1. [Java](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+1. [Scala Build Tool](http://www.scala-sbt.org/)
+1. [Verilator](https://www.veripool.org/wiki/verilator)
 
-Once you have [set the virtual machine](Chisel-Environment), please make sure to install [Scala Build Tool](http://www.scala-sbt.org/release/docs/Setup.html) (aka, sbt) and [git](https://git-scm.com/).
+As the official release of Verilator is outdated at this moment, please also make sure to have installed tools needed for building from source, such as: `git`, `make`, `autoconf`, `g++`, `flex`, `bison`.
 
-### Getting the Repo
+Exact instructions to install Chisel3 are provided at the the [original repo](https://github.com/freechipsproject/chisel3#installation), so only comments concerning the selected OS will be provided here. On that very same page, please scroll to the installation instructions for [(Ubuntu-like) Linux](https://github.com/freechipsproject/chisel3#ubuntu-like-linux) and follow them. Don't get confused because those instructions mention Firrtl - as we are building from the release branch of Chisel3, the required `jar` is taken care of by `sbt`, so just ignore that part for now.
 
-Here are the steps to obtain the current release of the tutorial:
+### Chisel Tutorial Set-up
+
+The steps to obtain the current release of the tutorial are provided at the [Chisel3 Tutorial](https://github.com/ucb-bar/chisel-tutorial#getting-the-repo) repository and just briefly repeated here:
 
 ```
 $ git clone https://github.com/ucb-bar/chisel-tutorial.git
@@ -17,55 +22,16 @@ $ git fetch origin
 $ git checkout release
 ```
 
-### Executing Chisel
+### Testing Your System
 
-#### Testing Your System
+Once the dependencies have been successfully installed and the tutorial repository obtained, please test if everything is fine, running (remaining inside the directory `chisel-tutorial`):
 
-Once the sbt has been successfully installed and tutorial repository obtained, please change directory:
+```scala
+$ sbt run
+```
 
-`$ cd chisel-tutorial/hello`
+That step is supposed to generate and test a simple block `(Hello)` that always outputs the number 42 (its value in hexadecimal being 0x2a). You should see `[success]` on the last line of output (from `sbt`) and `PASSED` on the line before indicating the block passed the testcase. Since this is the first time you are this, `sbt` will automatically download the appropriate versions of Chisel3 and Scala and cache them (usually in `~/.ivy2)`. That's why this first run might take a while.
 
-and run:
+### Next Steps
 
-`$ make`
-
-This will generate and test a simple block `(Hello)` that always outputs the number 42. You should see `[success]` on the last line of output (from sbt) and `PASSED` on the line before indicating the block passed the testcase. If you are doing this for the first time, sbt will automatically download the appropriate versions of Chisel and Scala and cache them `(usually in ~/.ivy2)`.
-
-#### Manual Execution
-
-The `Makefile` above automatically invokes `sbt` and uses Chisel's C backend to generate a C emulator and run the testcase. Now do the steps mannually:
-
-`$ sbt "run Hello --backend c --compile --test --genHarness"`
-
-To generate a waveform (Hello.vcd) of the testcase execution:
-
-`$ sbt "run Hello --backend c --compile --test --genHarness --vcd"`
-
-To generate Verilog instead of a C emulator:
-
-`$ sbt "run Hello --backend v --genHarness"`
-
-### Get started with Tutorial Exercises
-
-This tutorial contains a number of exercise problems. The wiki page lists the recommended ones. The rest are included in the repository only as helpful examples.
-
-The exercises are in (/problems) and each contains a comment that indicates where to complete its functionality. If you get stuck, you can compare your work with sample solutions contained in (/solutions).
-To get started:
-
-`$ cd problems
-$ sbt`
-
-(To speed things up, we will keep sbt running.)
-The Mux2 example should already work. Try
-
-`> run Mux2 --backend c --targetDir ../emulator --compile --test --genHarness`
-
-Now, you can instantiate a module with `val foo = Module(new Bar())`. modify Mux4 to do this then run:
-
-`> run Mux4 --backend c --targetDir ../emulator --compile --test --genHarness`
-
-You can conditionally update a value without an explicit mux by using when `(cond) { foo := bar }`
-
-`> run Counter --backend c --targetDir ../emulator --compile --test --genHarness`
-
-You're now ready to go down the [list of recommended problems](https://github.com/librecores/riscv-sodor/wiki/Chisel-hands-on).
+Please take a moment to comment the steps above if you've bumped into problems. Kindly use [[User Experiences]] section to let us know what went wrong so that we can improve the explanations. Of course, even if all the steps went fine and you would like to share a thought, please do. Finally, if you are happy with everything, please proceed to [[Chisel Introductory Examples]] or take a look at the comprehensive list of Chisel [[Documentation]].

@@ -35,7 +35,3 @@ it extracts values via: "p(ExtMem).base.U"
 where p picked up the object definition:
   "case ExtMem => MasterConfig(base= 0x10000000L, size= 0x10000000L, beatBytes= 4, idBits= 4)"
 
-===========================
-
-ExtMem base address was changed between [past](https://github.com/librecores/riscv-sodor/blob/ba2a84e0ae995147dd2749fde350471454474a43/src/fpgatop/top.scala#L30) and [present](https://github.com/librecores/riscv-sodor/blob/fpga/src/fpgatop/top.scala#L32) 
-

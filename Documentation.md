@@ -1,8 +1,12 @@
-If it turns out that you are having difficulties in comprehending descriptions and code snippets given in the documents listed here, it might be a good idea to go back and revisit the [[Prerequisites]] section, where Scala is introduced.
+# List of Chisel and Scala Documentation
 
-### Introducing Chisel Syntax
+This page is not meant to be a tutorial, but rather a reference page, with a comprehensive list of all known documentation for Chisel and Rocket Chip code, as well as selected reference on Scala.
 
-The following two documents would give some introduction about Chisel and it's usage. Please do not spend much time reading these documents as these are meant to just introduce you to Chisel and answer some of the early question you might get. Rather, use these as reference documents when doing the hands on examples.
+If you are having difficulties in comprehending code snippets, it might be due to Scala syntax, it may help to revisit the [[Prerequisites]] section, where Scala is introduced.
+
+### Chisel Syntax
+
+The following two documents would give some introduction about Chisel and it's usage.  It is better to follow the Learning Journey, rather than reading these documents.  They are meant to just introduce you to Chisel and answer some of the early question you might have, and to use these as reference documents.
 1. [Chisel 2012 DAC Paper](https://bytebucket.org/intensivate/developer_resources/wiki/docs/chisel-dac2012.pdf?token=8db2611587b9516a6e6e665b261f07014bcfbb65&rev=3276fb9be43e8fdcf0bba9239ecb7300beacffad) Just spend 20 to 30 minutes on this. Skim it. This gives you a preview of advanced concepts that Chisel has to offer. Don't try to understand any of the code. It is all too advanced for right now. We bring this paper back in the advanced examples, after you've completed the hands on.
 1. [Chisel Manual](https://chisel.eecs.berkeley.edu/2.2.0/chisel-manual.pdf) This document represents the most-up-to-date formal document on Chisel internals.
 1. [Chisel Repository](https://github.com/freechipsproject/chisel3#ubuntu-like-linux) Home of Chisel3, but also a great resource, as the Wiki of this repository is also a [User Guide to Chisel](https://github.com/freechipsproject/chisel3/wiki/Short-Users-Guide-to-Chisel)

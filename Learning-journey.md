@@ -4,4 +4,4 @@ Our target is people who have strong experience with Verilog or VHDL, but now wa
 
 Then, once they’ve gone through that, then the way opens up, as they progress to more advanced stuff.  Once they get to advanced, then Rocket comes into the picture, and various functional units, and advanced code concepts, and all that.
 
-The first step of the journey -- the Big Picture of Chisel:
+The first step of the journey -- the Chisel [[Big Picture]].

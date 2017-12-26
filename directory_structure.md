@@ -1,8 +1,8 @@
 doc - For documentation
 
-emulator - 
+emulator - C source code which are fed to verilator to generate emulator 
 
-install - 
+install - Compiled isa and benchmark tests 
 
 project - Contains Scala configuration files fed to Scala Build Tool 
 
@@ -10,12 +10,10 @@ sbt - sbt_launch.jar which is fed to java to launch sbt
 
 src - Scala Sources 
 
-vsrc - Verilog Sources 
+vsrc - Verilog Sources used for blackbox in chisel
 
-Makefile.in - 
-
-prefix.mk.in - 
+Makefile - To automate building the emulators 
 
 Two submodules 
-riscv-fesvr 
-riscv-tests 
+* riscv-fesvr 
+* riscv-tests 

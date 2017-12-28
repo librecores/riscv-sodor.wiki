@@ -1,2 +1,2 @@
 ![Overview](images/overview.png)
-[Click Here](https://www.draw.io/?title=overview.xml&url=https://raw.githubusercontent.com/librecores/riscv-sodor/master/doc/overview.xml#Uhttps://raw.githubusercontent.com/librecores/riscv-sodor/master/doc/overview.xml) to edit this image in browser
+[Click Here](https://www.draw.io/?title=overview.xml&url=https://raw.githubusercontent.com/librecores/riscv-sodor/master/doc/overview.xml) to edit this image in browser

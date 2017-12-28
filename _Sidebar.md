@@ -26,5 +26,12 @@
   * [Directory Structure](directory_structure)
   * [Overview](overview)
   * [FPGA](fpga)
+  * [[1stage]]
+  * [[2stage]]
+  * [[3stage]]
+  * [[5stage]]
+  * [[ucode]]
+  * [[zynqsimtop]]
+  * [3stage on PYNQ-Z1](fpga_pynq)
   * [[brainstorming on progression in difficulty of sodor code]]
   * [[random thoughts on things to make 1 stage code more accessible]]

@@ -1,2 +1,4 @@
 ![Overview](images/overview.png)
 [Click Here](https://www.draw.io/?title=overview.xml&url=https://raw.githubusercontent.com/librecores/riscv-sodor/master/doc/overview.xml) to edit this image in browser
+
+The above image shows the microarchitecture that applies to emulator binaries that are built from directories [emulator/rv32_1stage](https://github.com/librecores/riscv-sodor/tree/master/emulator/rv32_1stage) [emulator/rv32_2stage](https://github.com/librecores/riscv-sodor/tree/master/emulator/rv32_2stage) [emulator/rv32_3stage](https://github.com/librecores/riscv-sodor/tree/master/emulator/rv32_3stage) [emulator/rv32_5stage](https://github.com/librecores/riscv-sodor/tree/master/emulator/rv32_5stage) [emulator/rv32_ucode](https://github.com/librecores/riscv-sodor/tree/master/emulator/rv32_ucode)

@@ -24,5 +24,6 @@
 * Sodor
   * [[Current State of Sodor]]
   * [Directory Structure](directory_structure)
+  * [Overview](overview)
   * [[brainstorming on progression in difficulty of sodor code]]
   * [[random thoughts on things to make 1 stage code more accessible]]

@@ -25,5 +25,6 @@
   * [[Current State of Sodor]]
   * [Directory Structure](directory_structure)
   * [Overview](overview)
+  * [FPGA](fpga)
   * [[brainstorming on progression in difficulty of sodor code]]
   * [[random thoughts on things to make 1 stage code more accessible]]

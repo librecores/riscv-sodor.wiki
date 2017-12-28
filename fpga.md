@@ -1,0 +1,2 @@
+![FPGA](images/fpga.png)
+[Click Here](https://www.draw.io/?title=overview.xml&url=https://raw.githubusercontent.com/librecores/riscv-sodor/master/doc/fpga.xml) to edit this image in browser. Please submit a Pull Request if your modified xml represents more accurate information

@@ -25,4 +25,4 @@ Second, once we start using the EDA tools to generate physical layout we discove
 
 As far as how efficient Chisel is at generating quality circuits -- the jury is still out.  Some evidence suggests that final layout from Chisel generated Verilog may be inferior. But the Black Box allows inserting hand optimized Verilog code where needed, and head to head examples of Chisel based Rocket chips versus ARM chips are promising.  It is not clear how much of the advantage is due to superior RISC-V ISA, how much due to superior implementation, and how much is due to Chisel itself, but the results are clear that Chisel is able to generate competitive final chips.
 
-More depth on [[efficient circuits generated from Chisel]]
+More depth on [[efficient circuits generated from Chisel]], however, the next step of this Learning Journey is [[Setting up Chisel]].

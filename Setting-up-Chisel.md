@@ -1,4 +1,4 @@
-Chisel is an open-source hardware construction language developed at UC Berkeley that supports advanced hardware design using highly parameterized generators and layered domain-specific hardware languages.
+We suggest a recipe for preparing the [[Chisel Environment]], but if you are comfortable with working within your own terrain, please continue on.
 
 ### Dependencies Installation
 
@@ -50,4 +50,4 @@ Since this is the first time you are this, `sbt` will automatically download the
 
 ### Next Steps
 
-Please take a moment to comment the steps above if you've bumped into problems. Kindly use [[User Experiences]] section to let us know what went wrong so that we can improve the explanations. Of course, even if all the steps went fine and you would like to share a thought, please do. Finally, if you are happy with everything, please proceed to [[Chisel Introductory Examples]] or take a look at the comprehensive list of Chisel [[Documentation]].
+Please, proceed to the next step, the [[Chisel Introductory Examples]].

@@ -33,5 +33,6 @@
   * [[ucode]]
   * [[zynqsimtop]]
   * [3stage on PYNQ-Z1](fpga_pynq)
+  * [FEATURE PIPELINE](feature_pipeline)
   * [[brainstorming on progression in difficulty of sodor code]]
   * [[random thoughts on things to make 1 stage code more accessible]]

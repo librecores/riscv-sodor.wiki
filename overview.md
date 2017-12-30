@@ -12,3 +12,6 @@ In all the configurations, the binaries are loaded into the processor's memory u
 After the binary is loaded, a [write](https://github.com/codelec/riscv-fesvr/blob/master/fesvr/dtm.cc#L499) to 0x44(NON-STANDARD) is performed to pull sodor out of reset. 0x48(NON-STANDARD) is used to put sodor into reset. These are the only two non-standard address used from DMI address space in the current implementation of debug module in sodor.  
 
 For more details on debug standard [LINK](https://static.dev.sifive.com/riscv-debug-spec-0.13.f7f3277.pdf)
+
+DMI - Debug Module Interface 
+DTM - Debug Transport Module

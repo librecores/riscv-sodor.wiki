@@ -1,9 +1,9 @@
-1) fill in this page
-2) include examples that compare to verilog first
-3) then include examples that show what chisel has beyond verilog
-4) then examples that show scala intermixed intimately into chisel
-5) then examples of specific scala features, like type inference and inheritance
-6) pull pieces from the chisel docs that talk about comparison between Chisel and Verilog.
+
+2) examples that are bare basics, baby steps to get used to logistics (Verilog equivalent)
+3) Advanced Chisel stuff (conditionals, types, intialization)
+4) then examples that show scala intermixed intimately into chisel  (Scala arrays, functional operators)
+5) then examples of specific scala features, like type inference and inheritance, implicit parameters
+6) Things from Rocket code -- cake pattern, parameter system, map of RocketChip code 
 
 The big picture, ideal is to have a number of pages, the first gets the bare basics explained, with a hello world that the use writes.  Just the logistics of writing something and running it.  Then next page introduces base level concepts, such as Class, variables, wires, boolean logic.  Hands on exercises for those.  These concepts should be one-to-one with equivalent Verilog concepts, if at all possible.  The page should explain equivalences.
 

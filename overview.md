@@ -6,5 +6,7 @@ The above image shows the data/control flow that applies to emulator binaries th
 In all the configurations, the binaries are loaded into the processor's memory using the following sequence 
 
 * Configure system bus control and status (sbcs) register to set AUTOINCREMENT i.e. increment the address in sbaddress register on every access of sbdata0  
-* Write the desired address where the binary is to be loaded into sbaddress register of Debug Module 
-* Write data i.e. binary in 32-bit chunks to the sbdata0 register 
+* Write the address where the binary is to be loaded into sbaddress  
+* Write data i.e. binary in 32-bit chunks to the sbdata0 
+
+After the binary is loaded, a [write](https://github.com/codelec/riscv-fesvr/blob/master/fesvr/dtm.cc#L499) to 0x44(NON-STANDARD) is performed to pull sodor out of reset  

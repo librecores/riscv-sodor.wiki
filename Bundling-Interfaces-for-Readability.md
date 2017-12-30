@@ -42,6 +42,7 @@ A more concrete example, where module ports are divided in different `Bundle` cl
     }
 ...
 ```
+This introduction of `Bundle` hierarchy does not introduce additional complexity to the hardware implementation and can be used for improving code readability.
 
 Furthermore, in Chisel *bulk connect* can be used to connect two similar bundles together. This is achieved using the `<>` operator to connect the interfaces of opposite gender between sibling modules or interfaces of the same gender between parent/child modules.
 

@@ -10,3 +10,5 @@ In all the configurations, the binaries are loaded into the processor's memory u
 * Write data i.e. binary in 32-bit chunks to the sbdata0 
 
 After the binary is loaded, a [write](https://github.com/codelec/riscv-fesvr/blob/master/fesvr/dtm.cc#L499) to 0x44(NON-STANDARD) is performed to pull sodor out of reset  
+
+For more details on debug standard [LINK](https://static.dev.sifive.com/riscv-debug-spec-0.13.f7f3277.pdf)

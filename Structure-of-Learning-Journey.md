@@ -5,9 +5,11 @@ The big picture, ideal is to have a number of pages
 
 For this, copy the [Tutorial page](https://github.com/librecores/riscv-sodor/wiki/Chisel-Tutorial-page)  cut the copy down to just the first part of chapter 2.  Up to until 2.2.  Add Hello World example (should be already out there, or just copy existing tutorial and modify, just have the user insert their name into the code, compile it, and run it.  Time is most important here.)
 
-2) Then next page introduces base level concepts, such as Class, variables, wires, boolean logic.  Hands on exercises for those.  Use the rest of Chapter 2 for this page -- for each example inside the copied chapter 2 text, there are a number of examples like "2.2.1 The Scala Node: Declaring Wires" add to this the path to a file that contains the code being discussed.  Also, provide a hands-on problem that exercises the understanding of that example.  Find the closes existing problem in one of the existing bootcamps or sets of problems (don't try to roll your own hands-on example!)
+2) Then next page introduces base level concepts, such as Class, variables, wires, boolean logic.  Hands on exercises for those.  
 
-3)  Then the next page is about more complex stuff -- the hands-on tutorial examples page that we already have, just fill it in by copy-pasting examples from other places -- minimum time spent on this.
+Use the rest of Chapter 2 for this page -- for each example inside the copied chapter 2 text, there are a number of examples like "2.2.1 The Scala Node: Declaring Wires" add to this the path to a file that contains the code being discussed.  Also, provide a hands-on problem that exercises the understanding of that example.  Find the closes existing problem in one of the existing bootcamps or sets of problems (don't try to roll your own hands-on example!)
+
+3)  Then the next page is about more complex stuff -- the hands-on tutorial examples page that we already have, just fill it in by copy-pasting examples from other places -- minimum time spent on this.  Take from Chapter 4, take from other hands-on tutorials, and so on.  Done quickly.
 
 4) The next page is about inter-mixing scala with Chisel -- the idea that wires get assigned to variables and that, in turn, triggers constructor for what that wire is attached to -- doing scala arrays that are filled via functional programming constructs and end up causing a bunch of constructors to fire, and how that translates into a circuit.  
 

@@ -10,6 +10,6 @@ The OS of choice here is a Ubuntu derivate, [Mint 18](https://www.linuxmint.com/
 
 One of the many ways to do perform these steps is given in [this](https://www.youtube.com/watch?v=mvlMDAxgMsQ) video.
 
-### Chisel
+### Next Steps
 
-Once the OS is up and running, please continue on to [setting up Chisel](Setting-up-Chisel). Also, note the [documentation](Documentation) collection.
+Once the OS is up and running, please continue on to [setting up Chisel](Setting-up-Chisel).

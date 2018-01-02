@@ -12,7 +12,7 @@ Set up the virtual machine approach in the following way:
 
 The OS of choice here is an Ubuntu derivate, [Mint 18](https://www.linuxmint.com/download.php), which was chosen for its simplicity.  The standard Journey flow assumes the 64 bit version. If problems arise during the OS installation to the created virtual machine, check your host BIOS settings - you might have to enable virtualization there. One example, just to give the basic idea, is given [here](https://www.howtogeek.com/213795/how-to-enable-intel-vt-x-in-your-computers-bios-or-uefi-firmware/).
 
-See the ((detailed steps of setting up environment)) page for more detail.
+See the [detailed steps of setting up environment]() page for more detail.
 
 One of the many ways to perform these steps is given in [this](https://www.youtube.com/watch?v=mvlMDAxgMsQ) video.
 

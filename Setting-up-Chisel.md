@@ -1,26 +1,20 @@
-We suggest a recipe for preparing the [[Chisel Environment]], but if you are comfortable with working within your own terrain, please continue on.
+We suggest a recipe for preparing the [[Chisel Environment]], so please do that before executing the script provided below. 
 
-### Dependencies Installation
+### Dependencies and Tutorial Set-up
 
-Please make sure to have installed the following:
-1. [Java](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
-1. [Scala Build Tool](http://www.scala-sbt.org/)
-1. [Verilator](https://www.veripool.org/wiki/verilator)
+We provide a script that will automatically install all the dependencies and set the Chisel Tutorial up, thus putting you in the position to make the next step of the Chisel Learning Journey.  
 
-As the official release of Verilator is outdated at this moment, please also make sure to have installed tools needed for building from source, such as: `git`, `make`, `autoconf`, `g++`, `flex`, `bison`.
+The script has been tested within the suggested [[Chisel Environment]] and it _should_ work on any other Ubuntu-like OS. However, it is provided without a warranty and there will be no responsibility by the author nor the provider for any harm caused.
 
-Exact instructions to install Chisel3 are provided at the the [original repo](https://github.com/freechipsproject/chisel3#installation), so only comments concerning the selected OS will be provided here. On that very same page, please scroll to the installation instructions for [(Ubuntu-like) Linux](https://github.com/freechipsproject/chisel3#ubuntu-like-linux) and follow them. Don't get confused because those instructions mention Firrtl - as we are building from the release branch of Chisel3, the required `jar` is taken care of by `sbt`, so just ignore that part for now.
+Please download it [here](https://drive.google.com/file/d/1hEpyp4CMjd8YfAWYMhCOC_eXbJKrx_vw/view?usp=sharing), and run it as follows:
 
-### Chisel Tutorial Set-up
-
-The steps to obtain the current release of the tutorial are provided at the [Chisel3 Tutorial](https://github.com/ucb-bar/chisel-tutorial#getting-the-repo) repository and just briefly repeated here:
-
+```shell
+sudo ./setLearningJourney.sh
 ```
-$ git clone https://github.com/ucb-bar/chisel-tutorial.git
-$ cd chisel-tutorial
-$ git fetch origin
-$ git checkout release
-```
+
+When run, it will inform you about all the details what will it (try to) do on your system and you will have a chance to pull back before it performs any action.
+
+If you prefer not to run the script or you would like to follow the Chisel Learning Journey within a different environment, exact instructions to install Chisel3 are provided at the the [original repo](https://github.com/freechipsproject/chisel3#installation)<sup>[1](#myfootnote1)</sup>.
 
 ### Testing Your System
 
@@ -51,3 +45,5 @@ Since this is the first time you are this, `sbt` will automatically download the
 ### Next Steps
 
 Please, proceed to the next step, the [[Chisel Introductory Examples]].
+***
+<a name="footnote1">1</a>) Don't get confused because those instructions mention Firrtl - as you will be building from the release branch of Chisel3, the required `jar` is taken care of by `sbt`, so just ignore that part for now.

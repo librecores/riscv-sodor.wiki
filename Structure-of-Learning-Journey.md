@@ -3,7 +3,7 @@ The big picture, ideal is to have a number of pages
 
 1) , the first page gets the bare basics explained, with a hello world that the use writes.  Just the logistics of writing something and running it.  
 
-For this, copy the [Tutorial page](https://github.com/librecores/riscv-sodor/wiki/Chisel-Tutorial-page)  cut the copy down to just the first part of chapter 2
+For this, copy the [Tutorial page](https://github.com/librecores/riscv-sodor/wiki/Chisel-Tutorial-page)  cut the copy down to just the first part of chapter 2.  Up to until 2.2.  Add Hello World example (should be already out there, or just copy existing tutorial and modify, just have the user insert their name into the code, compile it, and run it.  Time is most important here.)
 
 2) Then next page introduces base level concepts, such as Class, variables, wires, boolean logic.  Hands on exercises for those.  Use the rest of Chapter 2 for this page -- for each example inside the copied chapter 2 text, there are a number of examples like "2.2.1 The Scala Node: Declaring Wires" add to this the path to a file that contains the code being discussed.  Also, provide a hands-on problem that exercises the understanding of that example.  Find the closes existing problem in one of the existing bootcamps or sets of problems (don't try to roll your own hands-on example!)
 

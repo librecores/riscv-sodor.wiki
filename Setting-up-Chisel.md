@@ -12,7 +12,7 @@ Please download it [here](https://drive.google.com/file/d/1hEpyp4CMjd8YfAWYMhCOC
 sudo ./setLearningJourney.sh
 ```
 
-When run, it will inform you about all the details what will it (try to) do on your system and you will have a chance to pull back before it performs any action.
+It will ask at each step before it performs an action.
 
 Once the script finishes, please set the permissions accordingly:
 

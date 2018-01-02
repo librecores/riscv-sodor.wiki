@@ -11,6 +11,8 @@ For this, copy the [Tutorial page](https://github.com/librecores/riscv-sodor/wik
 
 4) The next page is about inter-mixing scala with Chisel -- the idea that wires get assigned to variables and that, in turn, triggers constructor for what that wire is attached to -- doing scala arrays that are filled via functional programming constructs and end up causing a bunch of constructors to fire, and how that translates into a circuit.  
 
+This one is where we provide value-add.  We will need to put in some time, collaboratively, on this one.
+
 5) Then a page on more advanced Chisel stuff -- like operators on lists -- things that come up in Rocket and Sodor code.
 
 6) then page on to the complicated scala things needed to understand Rocket code, like implicit parameters, the cake pattern, and similar stuff

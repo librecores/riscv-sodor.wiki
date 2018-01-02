@@ -7,7 +7,7 @@ For this, copy the [Tutorial page](https://github.com/librecores/riscv-sodor/wik
 
 2) Then next page introduces base level concepts, such as Class, variables, wires, boolean logic.  Hands on exercises for those.  Use the rest of Chapter 2 for this page -- for each example inside the copied chapter 2 text, there are a number of examples like "2.2.1 The Scala Node: Declaring Wires" add to this the path to a file that contains the code being discussed.  Also, provide a hands-on problem that exercises the understanding of that example.  Find the closes existing problem in one of the existing bootcamps or sets of problems (don't try to roll your own hands-on example!)
 
-3)  Then the next page is about more complex stuff -- 
+3)  Then the next page is about more complex stuff -- the hands-on tutorial examples page that we already have, just fill it in by copy-pasting examples from other places -- minimum time spent on this.
 
 4) The next page is about inter-mixing scala with Chisel -- the idea that wires get assigned to variables and that, in turn, triggers constructor for what that wire is attached to -- doing scala arrays that are filled via functional programming constructs and end up causing a bunch of constructors to fire, and how that translates into a circuit.  
 

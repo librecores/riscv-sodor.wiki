@@ -93,6 +93,4 @@ Please note how multiplexer's ports are referenced from within the harness.
 
 ### Next Steps
 
-As an exercise, after reading this page, you are invited to go to the Chisel [[Documentation]] and [Scala Documentation](https://github.com/librecores/riscv-sodor/wiki/Prerequisites#scala-language) pages and check out links and documents provided there in order to look for terms used in this example: `Module`, `Bundle` and `val`, just to get a feeling of what can be found where. Any feedback you would like to share would be greatly appreciate, so please do visit the [[User Experiences]] page - let us know your experience and any advice on how to improve.
-
-Finally, please proceed to checkout further [examples, explained line-by-line](https://github.com/librecores/riscv-sodor/wiki/Examples-Line-by-Line).
+Please proceed to checkout further [examples, explained line-by-line](https://github.com/librecores/riscv-sodor/wiki/Examples-Line-by-Line).

@@ -18,4 +18,4 @@ Another of the many ways to perform these steps is given in [this](https://www.y
 
 ### Next Steps
 
-Once the OS is up and running, please continue on to [setting up Chisel](Setting-up-Chisel).
+Once the OS is up and running, go back and continue with the rest of [setting up Chisel](Setting-up-Chisel).

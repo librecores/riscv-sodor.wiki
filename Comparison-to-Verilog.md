@@ -1,4 +1,15 @@
-This is an incomplete, in-development table of (close to) one-to-one resemblance between Verilog and Chisel. Please do not spend to much time here, especially not in the first pass, rather use this table as a reference as you go along the Learning Journey.
+
+A few quick examples of Verilog code, and then the equivalent in Chisel.
+
+example of boolean logic, with named wires feeding values in and a named wire as output:
+
+example of a wire that feeds a value into a register, where register is triggered at every rising clock edge:
+
+example of a mux, with named wires feeding in, and a named wire accepting output:
+
+
+
+For reference, here is an incomplete, in-development table of (close to) one-to-one resemblance between Verilog and Chisel. Please do not spend to much time here, especially not in the first pass, rather use this table as a reference as you go along the Learning Journey.
 
 | Verilog | Example in Verilog | Chisel | Example in Chisel |
 |---|---|---|---|

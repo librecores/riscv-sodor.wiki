@@ -24,15 +24,17 @@ If you prefer not to run the script or you would like to follow the Chisel Learn
 
 **Note**: The script is still in development, so please do report back any bugs to the e-mail given in the header of the script.
 
-### Testing Your System
+### Hello World
 
-Once the dependencies have been successfully installed and the tutorial repository obtained, please test if everything is fine, running (remaining inside the directory `chisel-tutorial`):
+Now we see the first running example of Chisel :-) 
+
+inside the directory `chisel-tutorial`:
 
 ```scala
 $ sbt run
 ```
 
-That step is supposed to generate and test a simple block `(Hello)` that always outputs the number 42 (its value in hexadecimal being 0x2a). You should see `[success]` on the last line of output (from `sbt`) and `PASSED` on the line before indicating the block passed the testcase, as follows:
+It generates `(Hello)` that always outputs the number 42 (its value in hexadecimal being 0x2a). You should see `[success]` on the last line of output (from `sbt`) and `PASSED` on the line before indicating the block passed the testcase, as follows:
 
 ```
 [info] Running hello.Hello 
@@ -48,7 +50,7 @@ test Hello Success: 1 tests passed in 6 cycles taking 0.036811 seconds
 [success] Total time: 90 s, completed Dec 23, 2017 11:52:15 AM
 ```
 
-Since this is the first time you are this, `sbt` will automatically download the appropriate versions of Chisel3 and Scala and cache them (usually in `~/.ivy2)`. That's why this first run might take a while.
+Since this is the first time you ran this, `sbt` will automatically download the appropriate versions of Chisel3 and Scala and cache them (usually in `~/.ivy2)`. That's why this first run might take a while.
 
 ### Next Steps
 

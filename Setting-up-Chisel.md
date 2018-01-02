@@ -14,6 +14,12 @@ sudo ./setLearningJourney.sh
 
 When run, it will inform you about all the details what will it (try to) do on your system and you will have a chance to pull back before it performs any action.
 
+Once the script finishes, please set the permissions accordingly:
+
+```
+sudo chown -R <YOUR_USERNAME>:<YOUR_USERNAME> ~/LearningJourney
+```
+
 If you prefer not to run the script or you would like to follow the Chisel Learning Journey within a different environment, exact instructions to install Chisel3 are provided at the the [original repo](https://github.com/freechipsproject/chisel3#installation)<sup>[1](#footnote1)</sup>.
 
 **Note**: The script is still in development, so please do report back any bugs to the e-mail given in the header of the script.

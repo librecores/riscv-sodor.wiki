@@ -20,8 +20,6 @@ Once the script finishes, please set the permissions accordingly:
 sudo chown -R <YOUR_USERNAME>:<YOUR_USERNAME> ~/LearningJourney
 ```
 
-If you prefer not to run the script or you would like to follow the Chisel Learning Journey within a different environment, exact instructions to install Chisel3 are provided at the the [original repo](https://github.com/freechipsproject/chisel3#installation)<sup>[1](#footnote1)</sup>.
-
 **Note**: The script is still in development, so please do report back any bugs to the e-mail given in the header of the script.
 
 ### Hello World
@@ -56,4 +54,7 @@ Since this is the first time you ran this, `sbt` will automatically download the
 
 Please, proceed to the next step, the [[Chisel Introductory Examples]].
 ***
+
+If you prefer not to run the script or you would like to follow the Chisel Learning Journey within a different environment, exact instructions to install Chisel3 are provided at the the [original repo](https://github.com/freechipsproject/chisel3#installation)<sup>[1](#footnote1)</sup>.
+
 <a name="footnote1">1</a>) Don't get confused because those instructions mention Firrtl - as you will be building from the release branch of Chisel3, the required `jar` is taken care of by `sbt`, so just ignore that part for now.

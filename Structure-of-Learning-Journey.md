@@ -1,3 +1,18 @@
 
-The big picture, ideal is to have a number of pages, the first gets the bare basics explained, with a hello world that the use writes.  Just the logistics of writing something and running it.  Then next page introduces base level concepts, such as Class, variables, wires, boolean logic.  Hands on exercises for those.  Then the next page is about more complex stuff 
-The next page is about inter-mixing scala with Chisel -- the idea that wires get assigned to variables and that, in turn, triggers constructor for what that wire is attached to -- doing scala arrays that are filled via functional programming constructs and end up causing a bunch of constructors to fire, and how that translates into a circuit.  -- and then on to the complicated scala things needed to understand Rocket code, like implicit parameters, the cake pattern, and similar stuff -- then at the end, a collection of advanced examples that people have asked the Hangout about.
+The big picture, ideal is to have a number of pages 
+
+1) , the first page gets the bare basics explained, with a hello world that the use writes.  Just the logistics of writing something and running it.  
+
+For this, copy the [Tutorial page](https://github.com/librecores/riscv-sodor/wiki/Chisel-Tutorial-page)  cut the copy down to just the first part of chapter 2
+
+2) Then next page introduces base level concepts, such as Class, variables, wires, boolean logic.  Hands on exercises for those.  Use the rest of Chapter 2 for this page -- for each example inside the copied chapter 2 text, there are a number of examples like "2.2.1 The Scala Node: Declaring Wires" add to this the path to a file that contains the code being discussed.  Also, provide a hands-on problem that exercises the understanding of that example.  Find the closes existing problem in one of the existing bootcamps or sets of problems (don't try to roll your own hands-on example!)
+
+3)  Then the next page is about more complex stuff -- 
+
+4) The next page is about inter-mixing scala with Chisel -- the idea that wires get assigned to variables and that, in turn, triggers constructor for what that wire is attached to -- doing scala arrays that are filled via functional programming constructs and end up causing a bunch of constructors to fire, and how that translates into a circuit.  
+
+5) Then a page on more advanced Chisel stuff -- like operators on lists -- things that come up in Rocket and Sodor code.
+
+6) then page on to the complicated scala things needed to understand Rocket code, like implicit parameters, the cake pattern, and similar stuff
+
+7) at the end, a collection of advanced examples that people have asked the Hangout about (we have this page already, just clean up the extra stuff at the end -- move it to the reference page already created)

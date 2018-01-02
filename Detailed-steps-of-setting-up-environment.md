@@ -1,8 +1,7 @@
 ## Getting started
 
-This page must be followed by all who work on the project.  It describes getting VirtualBox, creating a VM, and installing the OS on it that all in the project share.
 
-Below are the steps of getting the hypervisor, and the OS image, and then creating a VM and installing the required tools inside that VM, and then testing that the tools work correctly.
+Below are the steps of getting the hypervisor, and the OS image, and then creating a VM and installing the required tools inside that VM.
 
 Get VirtualBox from here: 
 https://www.virtualbox.org/wiki/Downloads
@@ -29,21 +28,9 @@ In the window where the VM is running:
 
 Install the Guest Additions and git and add permissions for shared folder in the Linux Mint that is installed inside the VM:
 
-* Devices->"Insert Guest Additions CD"   for more see  https://www.virtualbox.org/manual/ch04.html
+* Devices->"Insert Guest Additions CD"   if issues, see  https://www.virtualbox.org/manual/ch04.html
 * $ sudo apt-get install git
 * $ sudo usermod -a -G vboxsf <your_username>
 
-Restart the VM then run the appropriate setup scripts.  
+Restart the VM (important!) then run the setup script.
 
-##Clone the repositories appropriate for your work##
-The repositories are clone by running the appropriate script.  The script puts the repo in a fixed location, which is important because bits of code depend on the directory structure being just the right way.  The script also sets environment variables and so on.  The first script to run is the generic one:
-
-```
-$ cd
-$ sh setup_basic.sh
-```
-After this, run the script or scripts that are appropriate to the work you are doing:
-
-* setup_intencore_caches.sh  if you're working on the caches
-* setup_intensys_emulation.sh if you're working on the emulation environment and/or verification
-* setup_project__st_chip.sh if you're assembling the full chip, or working with the EDA tools.  Note that if you previously cloned any other repository, you may need to delete "IntensivateRoot" folder that it created, then run this script after that (ask on Slack if things aren't working right).

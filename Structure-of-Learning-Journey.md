@@ -13,8 +13,14 @@ For this, copy the [Tutorial page](https://github.com/librecores/riscv-sodor/wik
 
 This one is where we provide value-add.  We will need to put in some time, collaboratively, on this one.
 
-5) Then a page on more advanced Chisel stuff -- like operators on lists -- things that come up in Rocket and Sodor code.
+5) Then a page on more advanced Chisel stuff -- like operators on lists -- things that come up in Rocket and Sodor code.  
 
-6) then page on to the complicated scala things needed to understand Rocket code, like implicit parameters, the cake pattern, and similar stuff
+This one we will need community help on.  Get skeletons of the preceeding pages up, then make this page.  Then put out a call on the Hangout for people to suggest things to go on this page.
+
+6) then page on to the complicated scala things needed to understand Rocket code, like implicit parameters, the cake pattern, and similar stuff.
+
+Same as previous page -- need community involvement.  Get the pages up, then ask for content for this page.
 
 7) at the end, a collection of advanced examples that people have asked the Hangout about (we have this page already, just clean up the extra stuff at the end -- move it to the reference page already created)
+
+This is catchall -- examples that aren't specifically supporting the previous two pages go here.

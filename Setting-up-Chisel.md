@@ -1,10 +1,10 @@
-We suggest a recipe for preparing the [[Chisel Environment]], so please do that before executing the script provided below. 
+Here is how to set up the OS environment [[Chisel Environment]], within which to run the setup script, below.  The setup script will install all the tools needed, and the clone the tutorial examples into the environment. 
 
 ### Dependencies and Tutorial Set-up
 
-We provide a script that will automatically install all the dependencies and set the Chisel Tutorial up, thus putting you in the position to make the next step of the Chisel Learning Journey.  
+We provide a script that installs the tools needed for the Journey, and clones example hands on exercises into it, setting up everything you need for the rest of the journey. 
 
-The script has been tested within the suggested [[Chisel Environment]] and it _should_ work on any other Ubuntu-like OS. However, it is provided without a warranty and there will be no responsibility by the author nor the provider for any harm caused.
+The script has been tested within the suggested [[Chisel Environment]] and it _should_ work on any other Ubuntu-like OS. (It is provided without a warranty with no responsibility by the author nor the provider for any harm caused.  The VM environment provides isolated environment.)
 
 Please download it [here](https://drive.google.com/file/d/1hEpyp4CMjd8YfAWYMhCOC_eXbJKrx_vw/view?usp=sharing), and run it as follows:
 

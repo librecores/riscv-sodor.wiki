@@ -9,10 +9,6 @@ Sodor also has advanced branches:
 Note: On switching from one branch to another please use `git submodule update --recursive`
 
 ### Code
-Currently there are two development branches
-- [master](https://github.com/librecores/riscv-sodor)
-- [fpga](https://github.com/librecores/riscv-sodor/tree/fpga)
-
 Apart from the above main repository changes have also been to made to the following forked repositories
 to get support for not supported features:
 - [riscv-fesvr](https://github.com/codelec/riscv-fesvr)

@@ -56,29 +56,38 @@ However, re-assigning that value to `io.out` would cause an error - because `in0
 
 Please take a minute to think and then write down the line that adds these two inputs and re-assigns the value obtained from that addition to the output and then continue to the next subsection.
 
-#### First glance at parameterization
-
 ### Solution
 
-The correct solution to this problem is, of course:
+The correct solution to this part of the problem is:
 
 ```scala
 io.out := io.in0 + io.in1
 ```
 
-1 -> w ...
-
 ### Testing
 
-In another window of your favorite text editor, please open `../../AdderTests.scala`. At a glance, everything is familiar, as it was already briefly covered - which is enough for now. Just take a moment to recognize `poke`, `step` and `expect`. Close this file and navigate to `$LJHOME/chisel-tutorial` and run the appropriate test as follows:
+In another window, please open `../../AdderTests.scala`. At a glance, everything is familiar, as it was already briefly covered - which is enough for now. Just take a moment to recognize `poke`, `step` and `expect`. Close this file and navigate to `$LJHOME/chisel-tutorial` and run the appropriate test as follows:
 
 ```
 ./run-problem.sh Adder
 ```
 and the standard output should provide:
 
-### Next Steps
+```
+...
+================================================================================
+Errors: 1: in the following tutorials
+Tutorial Adder: exception error: ConcreteUInt(12, 1) bad width 1 needs 4
+================================================================================
 
+Exception: sbt.TrapExitSecurityException thrown from the UncaughtExceptionHandler in thread "run-main-0"
+java.lang.RuntimeException: Nonzero exit code: 1
+	at scala.sys.package$.error(package.scala:27)
+[trace] Stack trace suppressed: run last test:runMain for the full output.
+[error] (test:runMain) Nonzero exit code: 1
+[error] Total time: 9 s, completed Jan 3, 2018 10:48:28 AM
+```
+However, the error you are seeing is due to the second line of the problem: _Adder width should be parametrized_ and we will take care of that in the [next step of the Learning Journey](Adder,-part-2)
 
 ***
 <a name="footnote1">1</a>) ...as long as the value is not assigned to be a register type - more details in a later section.

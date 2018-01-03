@@ -2,14 +2,14 @@ At this point, in order to provide a complete solution to the Adder problem, we 
 
 #### Bit Width Specification
 
-Reminding ourselves of the value definition:
+Reminding ourselves of the value definitions:
 ```scala
 val in0 = Input(UInt(1.W))
 val in1 = Input(UInt(1.W))
 val out = Output(UInt(1.W))
 
 ```
-we note the part not mentioned during previous explanations: `UInt(1.W)` - this is where the value **type** (UInt) and **bit width** (1.W) are determined. 
+we note the part not mentioned during previous explanations: `UInt(1.W)` - this is where the value **type** (`UInt`) and **bit width** (`1.W`) are determined. 
 
 If the bit width of a value wasn't explicitly specified, the Chisel compiler would have inferred the bit width based on the inputs that define the value.
 

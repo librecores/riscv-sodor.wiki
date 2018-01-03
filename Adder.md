@@ -21,14 +21,12 @@ class Adder(val w: Int) extends Module {
   io.out := 0.U
 }
 ```
-
-The lines defining the Scala class (which `extends Module`), creating and collecting the module interfaces within an instance of a `Bundle` and designating the interface directions, [have been explained](https://github.com/librecores/riscv-sodor/wiki/Chisel-Introductory-Examples#circuit-implementation).
-
-What has not been mentioned until now is the line:
+Until now, only the line:
 
 ```scala
 io.out := 0.U
 ```
+was not explained.
 
 To understand the operator `:=` for _re-assignment_ (in contrast to the operator `=` for _assignment_), let's take a look how **nodes** are dealt with in Chisel.
 
@@ -38,7 +36,7 @@ When a `val` is declared in Scala, it creates a **node** that represents the dat
 
 In order to tell the compiler to allocate the value for the first time, i.e. upon the definition, the `=` operator is used. On every subsequent **re-assignment** to the value, we must use the operator `:=`.
 
-An important fact to note here is that Chisel, unlike Verilog, is **compiled sequentially**. Therefore, re-assignment might be necessary in cases when a value or connection is unknown until later part of the Chisel code. The most obvious example of such necessity, is in the construction of the top level I/O for the module shown above; the value of `out` is not immediately known at the time of declaration and, thus, it must be re-assigned later in the code, i.e. in the line:
+Chisel, unlike Verilog, is **compiled sequentially**. Therefore, re-assignment might be necessary in cases when a value or connection is unknown until later part of the Chisel code. The most obvious example of such necessity, is in the construction of the top level I/O for the module shown above; the value of `out` is not immediately known at the time of declaration and, thus, it must be re-assigned later in the code, i.e. in the line:
 
 ```scala
 io.out := 0.U

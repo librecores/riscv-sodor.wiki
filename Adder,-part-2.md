@@ -53,6 +53,8 @@ Tutorials passing: 1
 [success] Total time: 17 s, completed Jan 3, 2018 11:28:51 AM
 ```
 
+If there are any issues reported instead, please provide feedback using either the [[User Experiences]] page or the [Hangout meeting](https://hangouts.google.com/?action=group&key=qOKQrvMjplnJAC133&pli=1).
+
 ### Next Steps
 
 Please, continue on to the next step of the Learning Journey, design of a [counter](Counter).

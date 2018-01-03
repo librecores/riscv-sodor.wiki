@@ -14,12 +14,6 @@ sudo ./setLearningJourney.sh
 
 It will ask at each step before it performs an action.
 
-Once the script finishes, please set the permissions accordingly:
-
-```
-sudo chown -R <YOUR_USERNAME>:<YOUR_USERNAME> ~/LearningJourney
-```
-
 **Note**: The script is still in development, so please do report back any bugs to the e-mail given in the header of the script.
 
 ### Hello World

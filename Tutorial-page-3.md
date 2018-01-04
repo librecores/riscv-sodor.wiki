@@ -1,0 +1,579 @@
+## Chapter 3
+
+### Basic Types and Operations
+
+### 3.1 Chisel Assignments and Reassignments
+
+When you first define a value in Chisel, we use the = operator in order to tell Chisel to allocate the value for the first time. On every subsequent reassignment to the value, we must use a := when reassigning the value.
+
+Since we are constructing a digital circuit, the notion of reassignment does not make much sense since connections between circuit nodes only need to be specified once. However, there are some cases when we will need to perform reassignment to a value in Chisel since it is compiled sequentially unlike Verilog. Thus it may be necessary to perform reassignment when a value or connection is not known until later in the Chisel source.
+
+A simple example of when reassignment is necessary is in the construction of the top level I/O for your module; the values of the output are not immediately known at the time of declaration.
+
+Consider the simple FullAdder circuit from previous tutorial that determines the sum sum and carry out cout given two values a and b, and a carry in cin.
+
+``` 
+class FullAdder extends Module { 
+  val io = new Bundle { 
+    // first definition of io values so use = 
+    val a    = UInt(INPUT, 1) 
+    val b    = UInt(INPUT, 1) 
+    val cin  = UInt(INPUT, 1) 
+    val sum  = UInt(OUTPUT, 1) 
+    val cout = UInt(OUTPUT, 1) 
+  } 
+  // Generate the sum 
+  val a_xor_b = io.a ^ io.b 
+  // Reassignment to io.sum so use := 
+  io.sum := a_xor_b ^ io.cin 
+  // Generate the carry 
+  val a_and_b = io.a & io.b 
+  val b_and_cin = io.b & io.cin 
+  val a_and_cin = io.a & io.cin 
+  // reassignment to io.cout so use := 
+  io.cout := a_and_b | b_and_cin | a_and_cin 
+}
+```
+ 
+In this example we make sure to use the := reassignment for the io.sum and io.cout output values because we only know what they’re values are later in the code and not at the time of construction of the io Bundle. All other values in this example use the = assignment operator since they need to be created.
+
+In general, the rule of thumb is to use the reassignment operator := if the value already has been assigned by the = operator, otherwise the = operator should be used. Note that if you do not use the = or := operators correctly you will get an error when you try and compile your design.
+
+### 3.2 The Chisel UInt Class
+
+In the previous examples we have been using the UInt type which is an unsigned integer as the type for all of our values. For many of the basic computations in Chisel the UInt class is sufficient.1 The following example shows some of the commonly used UInt operations in the context of a simple ALU2 :
+
+``` 
+class BasicALU extends Module { 
+  val io = new Bundle { 
+    val a      = UInt(INPUT, 4) 
+    val b      = UInt(INPUT, 4) 
+    val opcode = UInt(INPUT, 4) 
+    val output = UInt(OUTPUT, 4) 
+  } 
+  io.output := UInt(0) 
+  when (io.opcode === UInt(0)) { 
+    io.output := io.a                   // pass A 
+  } .elsewhen (io.opcode === UInt(1)) { 
+    io.output := io.b                   // pass B 
+  } .elsewhen (io.opcode === UInt(2)) { 
+    io.output := io.a + UInt(1)         // inc A by 1 
+  } .elsewhen (io.opcode === UInt(3)) { 
+    io.output := io.a - UInt(1)         // inc B by 1 
+  } .elsewhen (io.opcode === UInt(4)) { 
+    io.output := io.a + UInt(4)         // inc A by 4 
+  } .elsewhen (io.opcode === UInt(5)) { 
+    io.output := io.a - UInt(4)         // dec A by 4 
+  } .elsewhen (io.opcode === UInt(6)) { 
+    io.output := io.a + io.b            // add A and B 
+  } .elsewhen (io.opcode === UInt(7)) { 
+    io.output := io.a - io.b            // sub B from A 
+  } .elsewhen (io.opcode === UInt(8)) { 
+    io.output := (io.a < io.b)          // set on A < B 
+  } .otherwise { 
+    io.output := (io.a === io.b)        // set on A == B 
+  } 
+}
+```
+   
+You will notice that there are multiple reassignments to io.output inside a when block which indicates that the value of io.output can take many different values depending on the io.opcode in this example. Also notice that in order to specify constants to add to our operands, we must also specify them as a UInt type as UInt operations on different type operands is not allowed.
+
+``` 
+// Specify that 1 is a UInt type 
+io.output := io.a + UInt(1)
+```
+ 
+A list of commonly used UInt operations is given in the table below:
+
+| Operand | Operation   | Output Type   | 
+| ------  | ------------|:-------------:| 
+|+	      |Add	            |UInt|
+|-	      |Subtract	        |UInt|
+|*	      |Multiply	        |UInt|
+|/	      |UInt Divide	    |UInt|
+|˜        |Bitwise Negation	|UInt|
+|ˆ        |Bitwise XOR	    |UInt|
+|&	      |Bitwise AND	    |UInt|
+||	      |Bitwise OR	    |Bool|
+|===      |Equal	        |Bool|
+|!=	      |Not Equal	    |Bool|
+|>	      |Greater	        |Bool|
+|<	      |Less	            |Bool|
+|>=	      |Greater or Equal	|Bool|
+|<=	      |Less or Equal	|Bool|
+
+
+### 3.2.1 Bit Extraction
+
+The UInt class allows you to extract bits based on their index of their representation. Given an n bit wide value value we can extract the bits x through y (n > x > y >= 0) by simply doing the following:
+
+``` 
+// extracts the x through y bits of value 
+val x_to_y = value(x, y)
+```
+ 
+Note that the higher index is specified first in the argument list when extraction the bits. Also notice that the bits in the UInt are zero indexed so the highest bit that can be extracted from an n bit wide value is n-1.
+
+If you just want to extract a single bit from the value, say bit x we simply need to specify a single index instead as follows:
+
+``` 
+// extract the x-th bit from value 
+val x_of_value = value(x)
+```
+
+A more concrete example of bit extraction in action is shown below. In this example, based on the value of the offset, we would like to select a byte from a word which is a common operation when loading a byte from word addressed memories:
+
+``` 
+class ByteSelector extends Module { 
+  val io = new Bundle { 
+    val in     = UInt(INPUT, 32) 
+    val offset = UInt(INPUT, 2) 
+    val out    = UInt(OUTPUT, 8) 
+  } 
+  io.out := UInt(0, width = 8) 
+  when (io.offset === UInt(0)) { 
+    io.out := io.in(7,0) // pull out lowest byte 
+  } .elsewhen (io.offset === UInt(1)) { 
+    io.out := io.in(15,8) // pull out second byte 
+  } .elsewhen (io.offset === UInt(2)) { 
+    io.out := io.in(23,16) // pull out third byte 
+  } .otherwise { 
+    io.out := io.in(31,24) // pull out highest byte 
+  } 
+}
+``` 
+ 
+### 3.2.2 Bit Concatenation
+
+Chisel also allows you to easily concatenate bits together using Cat. Suppose you have a data bus that you would like to drive with two seperate words A and B. In order to concatenate these two values together we simply say:
+
+``` 
+val A = UInt(width = 32) 
+val B = UInt(width = 32) 
+val bus = Cat(A, B) // concatenate A and B
+``` 
+ 
+Again, the first argument to Cat will be placed in the high part while the second argument gets the low part of bus. Thus for this example bits 0 to 31 of bus correspond to B, while bits 32 to 63 correspond to A.
+
+### 3.2.3 LFSR16 Problem
+
+In this assignment, write the LFSR16 circuit:
+
+by filling in the following module:
+
+``` 
+class LFSR16 extends Module { 
+  val io = new Bundle { 
+    val inc = Bool(INPUT) 
+    val out = UInt(OUTPUT, 16) 
+  } 
+  // ... 
+  io.out := UInt(0) 
+}
+```
+ 
+found in $TUT_DIR/problems/LFSR16.scala. Make sure to define and initialize an internal register to one and update it when inc is asserted. Use bit concatentation and bit extraction in conjunction with the xor operator ^. Run
+
+``` 
+run LFSR16 --backend c --targetDir ../emulator --compile --test --genHarness
+```
+until your circuit passes the tests.
+
+### 3.2.4 UInt Operation Bit Inference
+
+Note that for some operations such as addition and multiplication, that number of resulting bits of the computation can be greater than the number of bits for the operands.
+
+Consider the following example where we multiply two 16 bit numbers A and B together. Note that the product of two 16 bit numbers is at worst 32 bits wide.
+
+``` 
+class HiLoMultiplier() extends Module { 
+  val io = new Bundle { 
+    val A  = UInt(INPUT, 16) 
+    val B  = UInt(INPUT, 16) 
+    val Hi = UInt(OUTPUT, 16) 
+    val Lo = UInt(OUTPUT, 16) 
+  } 
+  val mult = io.A * io.B 
+  io.Lo := mult(15, 0) 
+  io.Hi := mult(31, 16) 
+}
+``` 
+ 
+Notice that we never specify the width of the value mult anywhere in the Chisel source. Normally if we performed this in Verilog we would have had to specify the width beforehand. But a look at the generated Verilog for this example shows that Chisel correctly inferred the mult value to be 32 bits wide:
+
+``` 
+module HiLoMultiplier( 
+    input [15:0] io_A, 
+    input [15:0] io_B, 
+    output[15:0] io_Hi, 
+    output[15:0] io_Lo); 
+ 
+  wire[15:0] T0; 
+  wire[31:0] mult; // Chisel infers this to be 32 bits 
+  wire[15:0] T1; 
+ 
+  assign io_Lo = T0; 
+  assign T0 = mult[4'hf:1'h0]; 
+  assign mult = io_A * io_B; 
+  assign io_Hi = T1; 
+  assign T1 = mult[5'h1f:5'h10]; 
+endmodule
+``` 
+ 
+As we get to more complicate designs, it will become more clear that bit inference in Chisel is a very powerful feature that makes constructing hardware more efficient. A list of common bit inferences is shown below for commonly used operations:
+
+|Operation	|Result Bit Width|
+|-----------|----------------|
+|Z = X + Y	        |max(Width(X), Width(Y))|
+|Z = X - Y	        |max(Width(X), Width(Y))|
+|Z = X & Y	        |max(Width(X), Width(Y))|
+|Z = X | Y	        |max(Width(X), Width(Y))|
+|Z = X ^ Y	        |max(Width(X), Width(Y))|
+|Z = ~X	            |Width(X)|
+|Z = Mux(C, X, Y)	|max(Width(X), Width (Y))|
+|Z = X * Y	        |Width(X) + Width(Y)|
+|Z = X << n	        |Width(X) + n|
+|Z = X >> n	        |Width(X) - n|
+|Z = Cat(X, Y)	    |Width(X) + Width(Y)|
+|Z = Fill(n, x)	    |Width(X) + n|
+
+### 3.3 The Chisel Bool Class
+
+The Bool class in Chisel is used to represent the result of logical expressions and takes either the values true or false. These can be used in conditional statements such as when blocks.
+
+``` 
+val change = io.a === io.b // change gets Bool type 
+when (change) {            // exec if change is true 
+  ... 
+} .otherwise { 
+  ... 
+}
+``` 
+ 
+You can instantiate a Bool value like this:
+
+``` 
+val true_value  = Bool(true) 
+val false_value = Bool(false)
+``` 
+ 
+### 3.4 Casting Between Types
+
+When assigning values, it is required that you assign a value of the same type. For instance, if you try to assign a Bool type to an output value that is expecting a UInt type, you will get an error.
+
+``` 
+  ... 
+  val io  = new Bundle { 
+    val in  = UInt(INPUT, 2) 
+    val out = UInt(OUTPUT, 1) 
+  } 
+  // attempted Bool assignment to UInt 
+  io.out := (in === UInt(0)) 
+  ...
+```  
+ 
+The correct way to perform the intended operation is to cast the resulting Bool type to a UInt using the toUInt() cast. The correct Chisel code will look like:
+
+``` 
+  ... 
+  val io = new Bundle { 
+    val in  = UInt(INPUT, 2) 
+    val out = UInt(OUTPUT, 1) 
+  } 
+  io.out := (in === UInt(0)).toUInt() // UInt cast 
+  ...
+``` 
+ 
+Some of the common casts that you may use are:
+```
+toUInt()
+toSInt()
+toBool()
+```
+
+## Chapter 4
+
+### Instantiating Modules
+
+### 4.1 Module Instantiation
+
+Like other hardware description languages, Chisel allows fairly straightforward module instantiation to enable modularity and hierarchy. In Chisel, instantiating a Module class is the equivalent to instantiating a module in Verilog. To do this, we simply use a call to Module with module created with the Scala new keyword in order to indicate that we are instantiation a new module. We want to make sure we assign this to a value so that we can reference its input and outputs which we also need to connect.
+
+For example, suppose we would like to construct a 4-bit adder using multiple copies of the FullAdder module.
+
+```
+// A 4-bit adder with carry in and carry out 
+class Adder4 extends Module { 
+  val io = new Bundle { 
+    val A    = UInt(INPUT, 4) 
+    val B    = UInt(INPUT, 4) 
+    val Cin  = UInt(INPUT, 1) 
+    val Sum  = UInt(OUTPUT, 4) 
+    val Cout = UInt(OUTPUT, 1) 
+  } 
+  // Adder for bit 0 
+  val Adder0 = Module(new FullAdder()) 
+  Adder0.io.a   := io.A(0) 
+  Adder0.io.b   := io.B(0) 
+  Adder0.io.cin := io.Cin 
+  val s0 = Adder0.io.sum 
+  // Adder for bit 1 
+  val Adder1 = Module(new FullAdder()) 
+  Adder1.io.a   := io.A(1) 
+  Adder1.io.b   := io.B(1) 
+  Adder1.io.cin := Adder0.io.cout 
+  val s1 = Cat(Adder1.io.sum, s0) 
+  // Adder for bit 2 
+  val Adder2 = Module(new FullAdder()) 
+  Adder2.io.a   := io.A(2) 
+  Adder2.io.b   := io.B(2) 
+  Adder2.io.cin := Adder1.io.cout 
+  val s2 = Cat(Adder2.io.sum, s1) 
+  // Adder for bit 3 
+  val Adder3 = Module(new FullAdder()) 
+  Adder3.io.a   := io.A(3) 
+  Adder3.io.b   := io.B(3) 
+  Adder3.io.cin := Adder2.io.cout 
+  io.Sum  := Cat(Adder3.io.sum, s2).toUInt() 
+  io.Cout := Adder3.io.cout 
+}
+```
+
+In this example, notice how when referencing each module I/O we must first reference the io that contains the ports for the I/Os. Again, note how all assignments to the module I/Os use a reassignment operator :=. When instantiating modules, it is important to make sure that you connect all the input and output ports. If a port is not connected, the Chisel compiler may optimize away portions of your design that it find unecessary due to the unconnected ports and throw errors or warnings.
+
+### 4.2 The Vec Class
+
+The Vec class allows you to create an indexable vector in Chisel which can be filled with any expression that returns a chisel data type. The general syntax for a Vec declaration is given by:
+
+``` 
+val myVec = 
+  Vec.fill( <number of elements> ) { <data type> }
+```
+ 
+Where <number of elements> corresponds to how long the vector is and <data type> corresponds to what type of class the vector contains.
+
+For instance, if we wanted to instantiate a 10 entry vector of 5 bit UInt values, we would use:
+
+ 
+`val ufix5_vec10 := Vec.fill(10) { UInt(width = 5) }`
+ 
+If we want to define a vector of registers...
+
+ 
+`val reg_vec32 := Vec.fill(32){ Reg() }`
+ 
+In order to assign to a particular value of the Vec, we simply assign the target value to the vector at a specified index. For instance, if we wanted to assign a UInt value of zero to the first register in the above example, the assignment would look like:
+
+ 
+`reg_vec32(1) := UInt(0)`
+ 
+To access a particular element in the vector at some index, we specify the index of the vector. For example, to extract the 5th element of the register vector in the above example and assign it to some value reg5, the assignment would look like:
+
+ 
+`val reg5 = reg_vec(5)`
+   
+The syntax for the Vec class is slightly different when instantiating a vector of modules. When instantiating a vector of modules the data type that is specified in the braces is slightly different than the usualy primitive types. To specify a vector of modules, we use the io bundle when specifying the type of the vector. For example, in order to specify a Vec with 16 modules , say FullAdders in this case, we would use the following declaration:
+
+``` 
+val FullAdders = 
+  Vec.fill(16){ Module(new FullAdder()).io }
+```
+
+Notice we use the keyword new in the vector definition before the module name FullAdder. For how to actually access the io on the vector modules, refer to the next section.
+
+### 4.2.1 Vec Shift Reg Problem
+
+The next assignment is to construct a simple bit shift register. The following is a the template from $TUT_DIR/problems/VecShiftRegisterSimple.scala:
+
+``` 
+class VecShiftRegisterSimple extends Module { 
+  val io = new Bundle { 
+    val in  = UInt(INPUT,  8) 
+    val out = UInt(OUTPUT, 8) 
+  } 
+  val delays = Vec.fill(4){ Reg(UInt(width = 8)) } 
+  ... 
+  io.out := UInt(0) 
+}
+```
+
+where out is a four cycle delayed copy of values on in.
+
+### 4.3 Parametrization
+
+In the previous Adder example, we explicitly instantiated four different copies of a FullAdder and wired up the ports. But suppose we want to generalize this structure to an n-bit adder. Like Verilog, Chisel allows you to pass parameters to specify certain aspects of your design. In order to do this, we add a parameter in the Module declaration to our Chisel definition. For a carry ripple adder, we would like to parametrize the width to some integer value n as shown in the following example:
+
+ 
+``` 
+// A n-bit adder with carry in and carry out 
+class Adder(n: Int) extends Module { 
+  val io = new Bundle { 
+    val A    = UInt(INPUT, n) 
+    val B    = UInt(INPUT, n) 
+    val Cin  = UInt(INPUT, 1) 
+    val Sum  = UInt(OUTPUT, n) 
+    val Cout = UInt(OUTPUT, 1) 
+  } 
+  // create a vector of FullAdders 
+  val FAs = Vec.fill(n){ Module(new FullAdder()).io } 
+ 
+  // define carry and sum wires 
+  val carry = Vec.fill(n+1){ UInt(width = 1) } 
+  val sum   = Vec.fill(n){ Bool() } 
+ 
+  // first carry is the top level carry in 
+  carry(0) := io.Cin 
+ 
+  // wire up the ports of the full adders 
+  for(i <- 0 until n) { 
+     FAs(i).a   := io.A(i) 
+     FAs(i).b   := io.B(i) 
+     FAs(i).cin := carry(i) 
+     carry(i+1) := FAs(i).cout 
+     sum(i)     := FAs(i).sum.toBool() 
+  } 
+  io.Sum  := sum.toBits().toUInt() 
+  io.Cout := carry(n) 
+}
+```
+                                                                                         
+Note that in this example, we keep track of the sum output in a Vec of Bools. This is because Chisel does not support bit assignment directly. Thus in order to get the n-bit wide sum in the above example, we use an n-bit wide Vec of Bools and then cast it to a UInt(). Note that it must first be casted to the Bits() type before casting it to UInt().
+
+You will notice that modules are instantiated in a Vec class which allows us to iterate through each module when assigning the ports connections to each FullAdder. This is similar to the generate statement in Verilog. However, you will see in more advanced tutorials that Chisel can offer more powerful variations.
+
+Instantiating a parametrized module is very similar to instantiating an unparametrized module except that we must provide arguments for the parameter values. For instance, if we wanted to instantiate a 4-bit version of the Adder module we defined above, it would look like:
+
+ 
+`val adder4 = Module(new Adder(4))`
+ 
+We can also instantiate the Adder by explicitly specifying the value of it parameter n like the this:
+
+ 
+`val adder4 = Module(new Adder(n = 4))`
+ 
+Explicitly specifying the parameter is useful when you have a module with multiple parameters. Suppose you have a parametrized FIFO module with the following module definition:
+
+ 
+`class FIFO(width: Int, depth: Int) extends Module {...}`
+ 
+You can explicitly specify the parameter values in any order:
+
+``` 
+val fifo1 = Module(new FIFO(16, 32)) 
+val fifo2 = Module(new FIFO(width = 16, depth = 32)) 
+val fifo3 = Module(new FIFO(depth = 32, width = 16))
+```
+
+All of the above definitions pass the same parameters to the FIFO module. Notice that when you explicitly assign the parameter values, they can occur in any order you want such as the definition for fifo3.
+
+###4.4 Advanced Parametrization###
+
+Although parameters can be passed explicitly through a Module’s constructor, this technique does not scale when parameterizing large designs with many generic components. For a more detailed explanation of why a better parameterization method is needed, please see the Advanced Parameterization Manual. In addition, this manual explains heuristics for how to organize and parameterize large designs, which we highly recommend one reads prior to using this functionality in a design. The following, however, is a basic introduction.
+
+Every Module has its own params object, which acts as a dictionary. Querying this object is shown below.
+
+ 
+`val width = params[Int]('width')`
+   
+If params is queried and no parameter matches the query, Chisel throws a ParameterUndefinedException. Notice the query return type must be provided.
+
+When a parent Module creates a child Module, the parent’s params object is automatically cloned and passed to the child. In the following example, suppose the parent’s params object returns 10 when queried for width. Because the Parentparams object is automatically cloned for Child, the Child query also returns 10.
+
+``` 
+class Parent extends Module { 
+  val io = new Bundle { ... } 
+  val width = params[Int]('width') // returns 10 
+  // create child Module implicitly passing params 
+  val child = Module(new Child) 
+} 
+class Child extends Module { 
+  val io = new Bundle { ... } 
+  val width = params[Int]('width') // returns 10 
+}
+```
+
+Suppose a parent Module wants to override or add parameters to its child’s params object. This case requires adding a partial function (a Scala way of defining key-value mappings) to the Child Module constructor:
+
+``` 
+class Parent extends Module { 
+  val io = new Bundle { ... } 
+  val width = params[Int]('width') // returns 10 
+  val n = params[Int]('n') // returns 20 
+  // Partial function is added to Module constructor 
+  val child = Module(new Child,{'n' => 40}) 
+} 
+class Child extends Module { 
+  val io = new Bundle { ... } 
+  val width = params[Int]('width') // returns 10 
+  val n = params[Int]('n') // returns 40 
+}
+```
+ 
+An example which is impossible to do with simple parameterization, but simple with the advanced parameterization, is when using a generic Mesh generator with a custom MyRouter Module. The existing source code might look like:
+
+``` 
+class Mesh(routerConstructor: () => Router, n:Int) extends Module { 
+  val io = new Bundle { ... } 
+  val routers = Vec.fill(n){Module(routerConstructor())} 
+  hookUpRouters(routers) 
+}
+``` 
+ 
+However, our custom MyRouter Module requires a parameter, RoutingFunction that we want to sweep for a design space evaluation. Using the simple parameterization method would require a change to the Mesh Module’s constructor to include RoutingFunction.
+
+Alternatively, one can use the params object to implicitly pass the RoutingFunction:
+
+``` 
+class MyRouter extends Module { 
+  val io = new Bundle { ... } 
+  val myRoutingFunction = params[RoutingFunction]('r') 
+  ... 
+} 
+class Top extends Module { 
+  val io = new Bundle { ... } 
+  val mesh = Module(new Mesh(() => new MyRouter),{'r' => new RoutingFunction}) 
+}
+``` 
+ 
+For more advanced uses, tips, and tricks, please see the Advanced Parameterization Manual, in the documentation section of the website or the doc/parameters directory of the git repo. This is an evolving area and the documentation may not be as up-to-date as the code.
+
+### 4.5 Built In Primitives
+
+Like other HDL, Chisel provides some very basic primitives. These are constructs that are built in to the Chisel compiler and come for free. The Reg, UInt, and Bundle classes are such primitives that has already been covered. Unlike Module instantiations, primitive do not require explicit connections of their io ports to use. Other useful primitive types include the Mem and Vec classes which will be discussed in a more advanced tutorial. In this tutorial we explore the use of the Mux primitive
+
+### 4.5.1 The Mux Class
+
+The Mux primitive is a two input multiplexer. In order to use the Mux we first need to define the expected syntax of the Mux class. As with any two input multiplexer, it takes three inputs and one output. Two of the inputs correspond to the data values A and B that we would like to select which can be any width and data type as long as they are the same. The third input select which is a Bool type determines which one to output. A select value of true will output the first value A, while a select value of false will pass B.
+
+ 
+`val out = Mux(select, A, B)`
+ 
+Thus if A=10, B=14, and select was true, the value of out would be assigned 10. Notice how using the Mux primitive type abstracts away the logic structures required if we had wanted to implement the multiplexer explicitly.
+
+### 4.5.2 Parameterized Width Adder Problem
+
+The next assignment is to construct an adder with a parameterized width and using the built in addition operator +. The following is a the template from $TUT_DIR/problems/Adder.scala:
+
+``` 
+class Adder(val w: Int) extends Module { 
+  val io = new Bundle { 
+    val in0 = UInt(INPUT,  1) 
+    val in1 = UInt(INPUT,  1) 
+    val out = UInt(OUTPUT, 1) 
+  } 
+  ... 
+  io.out := UInt(0) 
+}
+``` 
+   
+where out is sum of w width unsigned inputs in0 and in1. Notice how val is added to the width parameter value to allow the width to be accessible from the tester as a field of the adder module object. Run
+
+ 
+`run Adder --backend c --targetDir ../emulator --compile --test --genHarness`
+until your circuit passes the tests.
+
+### Next step
+
+[[Tutorial page 4]]
+***
+[[Tutorial Home]]

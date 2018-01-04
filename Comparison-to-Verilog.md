@@ -142,6 +142,8 @@ class Mux2 extends Module {
 }
 ```
 
+***
+
 #### Module Instantiation
 
 A 4-to-1 multiplexer can be created using three 2-to-1 multiplexers. In Verilog, modules are instantiated in the following way:
@@ -160,6 +162,7 @@ Chisel equivalent:
   m0.io.in0 := io.in0
   m0.io.in1 := io.in1
 ```
+***
 
 ### Next Steps
 

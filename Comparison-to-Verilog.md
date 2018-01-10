@@ -33,8 +33,8 @@ class Adder(...) extends Module {
 val io = IO(new Bundle {
   val a = Input(UInt(1.W))
   val b = Input(UInt(1.W))
-  val sum = Input(UInt(1.W))
-  val cout = Input(UInt(1.W))
+  val sum = Output(UInt(1.W))
+  val cout = Output(UInt(1.W))
 })
 ...
 }
@@ -126,7 +126,7 @@ Verilog code of a multiplexer with named wires feeding in and a named wire accep
 module mux2(in0, in1, sel, out);
 input in0, in1, sel;
 output out;
-assign out = in0 & sel | in1 & sel;
+assign out = in0 & ~sel | in1 & sel;
 endmodule
 ```
 Chisel equivalent:

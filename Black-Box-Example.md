@@ -4,6 +4,9 @@ A Black Box is a bridge between Chisel code and Verilog or SystemVerilog.  Black
 
 There is an [[issue with BlackBox in Chisel 2]].
 
+There is also source of the BlackBox construct is here:
+https://github.com/freechipsproject/chisel3/blob/master/chiselFrontend/src/main/scala/chisel3/core/BlackBox.scala#L12
+
 ## You will find more details about BlackBox in the next resources:
 
 ### ((Chisel 2.00))

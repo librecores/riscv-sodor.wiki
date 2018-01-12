@@ -1,10 +1,13 @@
 Sodor has two main branches, that are kept in sync:  
 *  `master` branch contains the simplest code
-*  `comments` branch mirrors master, and adds verbose comments to the code.
+*  `comments-dev` branch mirrors master, and adds verbose comments to the code.
 
 Sodor also has advanced branches:
-* `fpga` adds all the features needed to bring Sodor up in an FPGA and interact via serial link to host
-* `devel` is used for development, such as pulling the latest rocket-chip features into Sodor
+* `tilelink2_old_pynq` uses older tilelink2 implementation and contains other support files to run on PYNQ-Z1
+* `tilelink2_pynq` compatible with the latest tilelink api from freechipsproject/rocket-chip
+* `arty-dev` support for arty fpga
+
+Branches with `-dev` appended to them are in development and may not have everything working
 
 Note: On switching from one branch to another please use `git submodule update --recursive`
 

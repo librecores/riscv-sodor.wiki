@@ -4,11 +4,10 @@ Shows parameterization system used in Sodor:
 Sodor uses a global SodorConfiguration class to pass parameters around implicitly.
 
 For example:
-https://github.com/librecores/riscv-sodor/blob/fpga/src/fpgatop/top.scala
-line 25 creates a new "case class" called MasterConfig, and then adds cases to it.  One case is ExtMem.  The ExtMem object is extracted from the MasterConfig case class by the syntax: MasterConfig.ExtMem
+[top.scala](https://github.com/librecores/riscv-sodor/blob/83b21d49f7f6e147f951cf0cdcbb0b102b586b05/src/fpgatop/top.scala#L17) creates a new "case class" called MasterConfig, and then adds cases to it.  One case is ExtMem.  The ExtMem object is extracted from the MasterConfig case class by the syntax: MasterConfig.ExtMem
 
 MasterConfig is sent implicitly:
-https://github.com/librecores/riscv-sodor/blob/fpga/src/fpgatop/memtotl.scala#L24
+[memtotl.scala](https://github.com/librecores/riscv-sodor/blob/83b21d49f7f6e147f951cf0cdcbb0b102b586b05/src/fpgatop/memtotl.scala#L37)
 shows the definition of a class that has an implicit "conf" of type SodorConfiguration and an implicit "p" of type Parameters: "(implicit conf: SodorConfiguration, p: Parameters)"
 
 The "implicit" means you don't have to pass that parameter, instead the compiler searches the code, and assigns a value to the parameter that way.  It searches to find the first definition of an object with the same type as the parameter, and that's the one bound to the parameter.  "Implicit" means you pass the object just by defining the object someplace else in the code.

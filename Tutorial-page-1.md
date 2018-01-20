@@ -34,7 +34,7 @@ Now that you are more familiar with what your Chisel directory structure contain
 
 You will notice that file is already filled out for you to perform the well known GCD algorithm and should look like:
 
-``` 
+```scala
 package examples
  
 import Chisel._ 
@@ -63,7 +63,7 @@ Next we see the I/O specification for this component in the val io = new Bundle{
 
 The next section of code performs the actual GCD computation for the module. The register declarations for x and y tell Chisel to treat x and y as a register of type UInt().
 
-``` 
+```scala
 val x = Reg(UInt()) // declares x as UInt register 
 val y = Reg(UInt()) // declares y as UInt register
 ```
@@ -76,19 +76,19 @@ Finally we see the output assignments for the computation for io.z and io.v. One
 
 Now that we are familiar with the Chisel code for the GCD.scala file, let’s try to simulate it by generating the C++ models. Change directory into the Learning Journey home directory. To speed things up, we will keep sbt running. To get started:
 
-```
+```scala
     $ sbt
 ```
 
 And then, run the test as follows:
 
-```
+```scala
 > test:run-main examples.Launcher GCD
 ```
  
 This will fire off the Chisel emulator that will run the simulation for the component defined in GCD.scala. If the simulation succeeds, you should see some debug output followed by:
 
-``` 
+```scala
 test GCD Success: 3 tests passed in 29 cycles taking 0.151776 seconds
 [info] [0.123] RAN 24 CYCLES PASSED
 Tutorials passing: 1

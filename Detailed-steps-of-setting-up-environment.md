@@ -32,5 +32,8 @@ Install the Guest Additions and git and add permissions for shared folder in the
 * $ sudo apt-get install git
 * $ sudo usermod -a -G vboxsf <your_username>
 
-Restart the VM (important!) then run the setup script.
+Restart the VM (important!) then enable clipboard copy-paste:
+in the VM _manager_, click the settings button for the VM.  Under General, select Advanced tab, select bi-directional.
+
+Finally, run the setup script.
 

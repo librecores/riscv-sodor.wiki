@@ -1,7 +1,7 @@
 * [Chisel Learning Journey](Learning-journey)
   * [Suggestions](Suggestions-for-improvement-to-Chisel-Learning-Journey)
+  * [[User Experiences]]
 * [[Big Picture]]
-* [[User Experiences]]
 * [Prerequisites](Prerequisites)
   * [Scala Language](Prerequisites#scala-language)
   * [Programming Paradigm](Prerequisites#programming-paradigm)

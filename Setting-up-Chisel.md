@@ -2,14 +2,21 @@ Here is how to set up the OS environment [[Chisel Environment]], within which to
 
 ### Dependencies and Tutorial Set-up
 
-We provide a script that installs the tools needed for the Journey, and clones example hands on exercises into it, setting up everything you need for the rest of the journey. 
+We provide a script that installs the tools needed for the Journey, setting up everything you need for the rest of the journey. 
 
 The script has been tested within the suggested [[Chisel Environment]] and it _should_ work on any other Ubuntu-like OS. (It is provided without a warranty with no responsibility by the author nor the provider for any harm caused.  The VM environment provides isolated environment.)
 
-Please download it [here](https://drive.google.com/file/d/1hEpyp4CMjd8YfAWYMhCOC_eXbJKrx_vw/view?usp=sharing), and run it as follows:
+Please clone the following repositorium:
+
+```
+git clone https://github.com/apaj/learning-journey.git
+```
+
+Enter the downloaded directory and run the script as follows:
 
 ```shell
-sudo ./setLearningJourney.sh
+cd learning-journey
+sudo ./set-learning-journey.sh
 ```
 
 It will ask at each step before it performs an action.

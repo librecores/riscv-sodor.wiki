@@ -35,7 +35,7 @@ Now that you are more familiar with what your Chisel directory structure contain
 You will notice that file is already filled out for you to perform the well known GCD algorithm and should look like:
 
 ``` 
-package TutorialExamples
+package examples
  
 import Chisel._ 
  

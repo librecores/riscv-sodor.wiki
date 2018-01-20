@@ -1,4 +1,4 @@
-* [Chisel Learning Journey](Home)
+* [Chisel Learning Journey](Learning-journey)
   * [Suggestions](Suggestions-for-improvement-to-Chisel-Learning-Journey)
 * [[Big Picture]]
 * [[User Experiences]]

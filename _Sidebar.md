@@ -1,5 +1,5 @@
 * [Chisel Learning Journey](Home)
-  * [Contribute](Suggestions-for-improvement-to-Chisel-Learning-Journey)
+  * [Suggestions](Suggestions-for-improvement-to-Chisel-Learning-Journey)
 * [[Big Picture]]
 * [[User Experiences]]
 * [Prerequisites](Prerequisites)

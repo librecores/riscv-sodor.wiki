@@ -91,6 +91,8 @@ expect(...) # read the circuit output and compare to the correct result
 ```
 Please note how multiplexer's ports are referenced from within the harness.
 
-### Next Steps
+### Next Step
 
-Please proceed to the next step, i.e. [examples, provided by the tutorial](https://github.com/librecores/riscv-sodor/wiki/Tutorial-Page-1). If you come with a strong Verilog background, please check out the [[Comparison to Verilog]] table.
+[examples, provided by the tutorial](https://github.com/librecores/riscv-sodor/wiki/Tutorial-Page-1)
+
+If you come with a strong Verilog background, check out the [[Comparison to Verilog]] table.

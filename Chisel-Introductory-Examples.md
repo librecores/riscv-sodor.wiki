@@ -93,4 +93,4 @@ Please note how multiplexer's ports are referenced from within the harness.
 
 ### Next Steps
 
-Please proceed to the next step, i.e. [examples, explained line-by-line](https://github.com/librecores/riscv-sodor/wiki/Examples-Line-by-Line). If you come with a strong Verilog background, please check out the [[Comparison to Verilog]] table.
+Please proceed to the next step, i.e. [examples, provided by the tutorial](https://github.com/librecores/riscv-sodor/wiki/Tutorial-Page-1). If you come with a strong Verilog background, please check out the [[Comparison to Verilog]] table.

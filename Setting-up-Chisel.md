@@ -51,9 +51,10 @@ test Hello Success: 1 tests passed in 6 cycles taking 0.036811 seconds
 
 Since this is the first time you ran this, `sbt` will automatically download the appropriate versions of Chisel3 and Scala and cache them (usually in `~/.ivy2)`. That's why this first run might take a while.
 
-### Next Steps
+### Next Step
 
-Please, proceed to the next step, the [[Chisel Introductory Examples]].
+[[Chisel Introductory Examples]].
+
 ***
 
 If you prefer not to run the script or you would like to follow the Chisel Learning Journey within a different environment, exact instructions to install Chisel3 are provided at the the [original repo](https://github.com/freechipsproject/chisel3#installation)<sup>[1](#footnote1)</sup>.

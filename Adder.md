@@ -28,7 +28,7 @@ io.out := 0.U
 ```
 was not explained.
 
-To understand the operator `:=` for _re-assignment_ (in contrast to the operator `=` for _assignment_), let's take a look how **nodes** are dealt with in Chisel.
+The `:=` is equivalent to a wire.  This operator is the main way the circuits get constructed.  To understand the operator `:=`, let's take a look how **nodes** are dealt with in Chisel.
 
 #### Nodes in Chisel - `wire` and `val`
 

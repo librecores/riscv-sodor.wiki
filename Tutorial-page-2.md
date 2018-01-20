@@ -35,33 +35,40 @@ You will notice that in order to access the input values from the io bundle, you
 
 If you don’t explicitly specify the width of a value in Chisel, the Chisel compiler will infer the bit width for you based on the inputs that define the value. Notice in the FullAdder definition, the widths for a_xor_b, a_and_b, b_and_cin, and a_and_cin are never specified anywhere. However, based on how the input is computed, Chisel will correctly infer each of these values are one bit wide since each of their inputs are the results of bitwise operations applied to one bit operands.
 
+To generate Verilog code, move to the Learning Journey home directory and run:
+
+```
+test:runMain examples.Launcher FullAdder --backend-name=verilator
+```
+
+The Verilog is generated in `FullAdder.v` found in `./test_run_dir/FullAdder`.
+
 A quick inspection of the generated Verilog shows these values are indeed one bit wide:
 
 ``` 
-module FullAdder( 
-    input  io_a, 
-    input  io_b, 
-    input  io_cin, 
-    output io_sum, 
-    output io_cout); 
- 
-  wire T0; 
-  wire a_and_cin; 
-  wire T1; 
-  wire b_and_cin; 
-  wire a_and_b; 
-  wire T2; 
-  wire a_xor_b; 
- 
-  assign io_cout = T0; 
-  assign T0 = T1 | a_and_cin; 
-  assign a_and_cin = io_a & io_cin; 
-  assign T1 = a_and_b | b_and_cin; 
-  assign b_and_cin = io_b & io_cin; 
-  assign a_and_b = io_a & io_b; 
-  assign io_sum = T2; 
-  assign T2 = a_xor_b ^ io_cin; 
+module FullAdder(
+  input   io_a,
+  input   io_b,
+  input   io_cin,
+  output  io_sum,
+  output  io_cout
+);
+  wire  a_xor_b; 
+  wire  _T_7; 
+  wire  a_and_b; 
+  wire  b_and_cin; 
+  wire  a_and_cin; 
+  wire  _T_8; 
+  wire  _T_9; 
   assign a_xor_b = io_a ^ io_b; 
+  assign _T_7 = a_xor_b ^ io_cin; 
+  assign a_and_b = io_a & io_b;
+  assign b_and_cin = io_b & io_cin;
+  assign a_and_cin = io_a & io_cin;
+  assign _T_8 = a_and_b | b_and_cin;
+  assign _T_9 = _T_8 | a_and_cin;
+  assign io_sum = _T_7;
+  assign io_cout = _T_9;
 endmodule
 ```
  
@@ -91,30 +98,29 @@ class FullAdder extends Module {
 As a result, the Chisel compiler should infer each of the intermediate values a_xor_b, a_and_b, b_and_cin, and a_and_cin are two bits wide. An inspection of the Verilog code correctly shows that Chisel inferred each of the intermediate wires in the calculation to be 2 bits wide.
 
 ``` 
-module FullAdder( 
-    input [1:0] io_a, 
-    input [1:0] io_b, 
-    input [1:0] io_cin, 
-    output[1:0] io_sum, 
-    output[1:0] io_cout); 
- 
-  wire[1:0] T0; 
-  wire[1:0] a_and_cin; 
-  wire[1:0] T1; 
-  wire[1:0] b_and_cin; 
-  wire[1:0] a_and_b; 
-  wire[1:0] T2; 
-  wire[1:0] a_xor_b; 
- 
-  assign io_cout = T0; 
-  assign T0 = T1 | a_and_cin; 
-  assign a_and_cin = io_a & io_cin; 
-  assign T1 = a_and_b | b_and_cin; 
-  assign b_and_cin = io_b & io_cin; 
-  assign a_and_b = io_a & io_b; 
-  assign io_sum = T2; 
-  assign T2 = a_xor_b ^ io_cin; 
-  assign a_xor_b = io_a ^ io_b; 
+module FullAdder(
+  input  [1:0] io_a,
+  input  [1:0] io_b,
+  input  [1:0] io_cin,
+  output [1:0] io_sum,
+  output [1:0] io_cout
+);
+  wire [1:0] a_xor_b;
+  wire [1:0] _T_7;
+  wire [1:0] a_and_b;
+  wire [1:0] b_and_cin;
+  wire [1:0] a_and_cin;
+  wire [1:0] _T_8;
+  wire [1:0] _T_9;
+  assign a_xor_b = io_a ^ io_b;
+  assign _T_7 = a_xor_b ^ io_cin;
+  assign a_and_b = io_a & io_b;
+  assign b_and_cin = io_b & io_cin;
+  assign a_and_cin = io_a & io_cin;
+  assign _T_8 = a_and_b | b_and_cin;
+  assign _T_9 = _T_8 | a_and_cin;
+  assign io_sum = _T_7;
+  assign io_cout = _T_9;
 endmodule
 ```
  
@@ -169,22 +175,24 @@ class ShiftRegister extends Module {
 If we take a look at the generated Verilog, we will see that Chisel did indeed map our design to a shift register. One thing to notice is that the clock signal and reset signals are implicitly attached to our design.
 
 ``` 
-module ShiftRegister(input clk, input reset, 
-    input  io_in, 
-    output io_out); 
- 
-  reg[0:0] r3; 
-  reg[0:0] r2; 
-  reg[0:0] r1; 
-  reg[0:0] r0; 
- 
-  assign io_out = r3; 
-  always @(posedge clk) begin 
-    r3 <= r2; 
-    r2 <= r1; 
-    r1 <= r0; 
-    r0 <= io_in; 
-  end 
+module ShiftRegister(
+  input   clock,
+  input   reset,
+  input   io_in,
+  output  io_out
+);
+  reg  r0;
+  reg  r1;
+  reg  r2;
+  reg  r3;
+  assign io_out = r3;
+
+  always @(posedge clock) begin
+    r0 <= io_in;
+    r1 <= r0;
+    r2 <= r1;
+    r3 <= r2;
+  end
 endmodule
 ```
  
@@ -277,7 +285,7 @@ class ShiftRegister extends Module {
 
 The following exercises can be found in your $TUT_DIR/problems/ folder. You will find that some parts of the tutorial files have been completed for you and the section that you need to will need to complete is indicated in the file. The solutions to each of these exercises can be found in the $TUT_DIR/solutions/ folder.
 
-The first tutorial problem is to write write a sequential circuit that sums in values. You can find the template in $TUT_DIR/problems/Accumulator.scala including a stubbed out version of the circuit:
+The first tutorial problem is to write write a sequential circuit that sums in values. You can find the template in `$LJHOME/src/main/scala/problems/Accumulator.scala` including a stubbed out version of the circuit:
 
 ``` 
 class Accumulator extends Module { 
@@ -295,7 +303,7 @@ class Accumulator extends Module {
 and a complete tester that confirms that you have successfully designed the circuit. Run
 
  
-`run Accumulator --backend c --targetDir ../emulator --compile --test --genHarness`
+`test:run-main problems.Launcher Accumulator`
  
 until your circuit passes the tests.
 

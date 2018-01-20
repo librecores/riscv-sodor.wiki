@@ -6,7 +6,7 @@ Constructing combinational logic blocks in Chisel is fairly straightforward; whe
 
 Suppose we want to construct a single full adder. A full adder takes two inputs a and b, and a carry in cin and produces a sum and carry out cout. The Chisel source code for our full adder will look something like:
 
-``` 
+```scala
 class FullAdder extends Module { 
   val io = new Bundle { 
     val a    = UInt(INPUT, 1) 
@@ -37,7 +37,7 @@ If you don’t explicitly specify the width of a value in Chisel, the Chisel com
 
 To generate Verilog code, move to the Learning Journey home directory and run:
 
-```
+```scala
 test:runMain examples.Launcher FullAdder --backend-name=verilator
 ```
 
@@ -45,7 +45,7 @@ The Verilog is generated in `FullAdder.v` found in `./test_run_dir/FullAdder`.
 
 A quick inspection of the generated Verilog shows these values are indeed one bit wide:
 
-``` 
+```verilog
 module FullAdder(
   input   io_a,
   input   io_b,
@@ -75,7 +75,7 @@ endmodule
 Suppose we change the widths of the FullAdder to be 2 bits wide each instead such that the Chisel source now looks like:
 
  
-```
+```scala
 class FullAdder extends Module { 
   val io = new Bundle { 
     val a    = UInt(INPUT, 2) 
@@ -97,7 +97,7 @@ class FullAdder extends Module {
  
 As a result, the Chisel compiler should infer each of the intermediate values a_xor_b, a_and_b, b_and_cin, and a_and_cin are two bits wide. An inspection of the Verilog code correctly shows that Chisel inferred each of the intermediate wires in the calculation to be 2 bits wide.
 
-``` 
+```verilog
 module FullAdder(
   input  [1:0] io_a,
   input  [1:0] io_b,
@@ -132,7 +132,7 @@ In Chisel, when you instantiate a register there are several ways to specify the
 
 If you choose to pass a next value to the register on construction using the next named parameter, it will clock the new value every cycle unconditionally:
 
-``` 
+```scala
 // Clock the new register value on every cycle 
 val y = io.x 
 val z = Reg(next = y)
@@ -140,7 +140,7 @@ val z = Reg(next = y)
 
 If we only want to update if certain conditions are met we use a when block to indicate that the registers are only updated when the condition is satisfied:
 
-``` 
+```scala
 // Clock the new register value when the condition a > b 
 val x = Reg(UInt()) 
 when (a > b) { x := y } 
@@ -158,7 +158,7 @@ Suppose we want to construct a basic 4 bit shift register that takes a serial in
 
 If we instantiate and connect each of these 4 registers explicitly, our Chisel code will look something like:
 
-``` 
+```scala
 class ShiftRegister extends Module { 
   val io = new Bundle { 
     val in  = UInt(INPUT, 1) 
@@ -174,7 +174,7 @@ class ShiftRegister extends Module {
 
 If we take a look at the generated Verilog, we will see that Chisel did indeed map our design to a shift register. One thing to notice is that the clock signal and reset signals are implicitly attached to our design.
 
-``` 
+```scala
 module ShiftRegister(
   input   clock,
   input   reset,
@@ -200,7 +200,7 @@ endmodule
 
 As mentioned earlier, Chisel allows you to conditionally update a register (use an enable signal) using the when, .elsewhen, .otherwise block. Suppose we add an enable signal to our shift register, that allows us to control whether data is shift in and out on a given cycle depending on an enable input signal. The new shift register now looks like:
 
-``` 
+```scala
 class ShiftRegister extends Module { 
   val io = new Bundle { 
     val in     = UInt(INPUT, 1) 
@@ -229,7 +229,7 @@ Notice that it is not necessary to specify an .otherwise condition as Chisel wil
 
 Chisel allows you to specify a synchronous reset to a certain value by specifying an additional parameter when you first declare them. In our shift register, let’s add a reset capability that resets all the register values to zero synchronously. To do this we need to provide our register declarations a little more information using the init parameter with what value we want on a synchronous reset:
 
-``` 
+```scala
 class ShiftRegister extends Module { 
   val io = new Bundle { 
     val in     = UInt(INPUT, 1) 
@@ -255,7 +255,7 @@ Notice that reset value can actually be any value, simply replace the zeros and 
 
 Chisel also has an implict global reset signal that you can use in a when block. The reset signal is conveniently called reset and does not have to be declared. The shift register using this implict global reset now looks like:
 
-``` 
+```scala
 class ShiftRegister extends Module { 
   val io = new Bundle { 
     val in     = UInt(INPUT, 1) 
@@ -287,7 +287,7 @@ The following exercises can be found in your $TUT_DIR/problems/ folder. You will
 
 The first tutorial problem is to write write a sequential circuit that sums in values. You can find the template in `$LJHOME/src/main/scala/problems/Accumulator.scala` including a stubbed out version of the circuit:
 
-``` 
+```scala
 class Accumulator extends Module { 
   val io = new Bundle { 
     val in  = UInt(INPUT, 1) 
@@ -303,7 +303,9 @@ class Accumulator extends Module {
 and a complete tester that confirms that you have successfully designed the circuit. Run
 
  
-`test:run-main problems.Launcher Accumulator`
+```scala
+test:run-main problems.Launcher Accumulator
+```
  
 until your circuit passes the tests.
 

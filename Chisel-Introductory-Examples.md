@@ -44,11 +44,12 @@ class Mux2 extends Module {
 ...
 }
 ```
-Is a little bit different than you may have been expecting.  It's an object oriented class, which inherits from the class `Module`.  Every class has a constructor.  Other code will invoke the constructor, causing the constructor code to run, which builds an object.  In Chisel, the object is a circuit element.  That is how the circuit gets generated.  So, the constructor code is what specifies the behavior of the circuit elements.
+Is a little bit different than you may have been expecting.  It's an object oriented class!  But it's not normal. 
+ A class normally has variables and functions.  This one doesn't have any function.  But it does have a constructor.  Every class has a constructor.  The class defines the shape of an object, then you invoke the constructor for the class, and that builds an object.  A class is abstract, while an object is a concrete physical thing (which has the shape defined by the class).  In Chisel, a circuit element is an object.  So, constructing a circuit comes down to invoking constructors.  Hence, most classes in Chisel code don't have any functions, they only have constructors.  So, constructors end up calling other constructors, in a web that generates the whole circuit.  This is how the circuit gets generated.
 
 That's the fundamental mindset to have while writing and reading Chisel code, is that all the circuit behavior exists inside constructors.  It is then the pattern of invoking constructors that builds the circuit.  With other approaches, such as Verilog, the Verilog code explicitly wires up the circuit.  There are commands that say "connect this circuit element to that circuit element".  But in Chisel, this wiring is often implied.
 
-A  module is the basic unit of circuit element, and has inputs to the module and outputs from it.  It's equivalent to a `module` in Verilog.
+The module class is the basic unit of circuit element, and has inputs to the module and outputs from it.  It's equivalent to a `module` in Verilog.
 
 The next line:
 ```scala

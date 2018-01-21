@@ -44,7 +44,7 @@ class Mux2 extends Module {
 ...
 }
 ```
-Is a little bit different than you may have been expecting.  It's an object oriented class, which inherits from the class `Module`.  Every class has a constructor.  Other code will invoke the constructor, and that constructor builds an object.  That is how the circuit gets generated.  The constructor builds a circuit element.  So the constructor code specifies the behavior of that circuit element.
+Is a little bit different than you may have been expecting.  It's an object oriented class, which inherits from the class `Module`.  Every class has a constructor.  Other code will invoke the constructor, causing the constructor code to run, which builds an object.  In Chisel, the object is a circuit element.  That is how the circuit gets generated.  So, the constructor code is what specifies the behavior of the circuit elements.
 
 That's the fundamental mindset to have while writing and reading Chisel code, is that all the circuit behavior exists inside constructors.  It is then the pattern of invoking constructors that builds the circuit.  With other approaches, such as Verilog, the Verilog code explicitly wires up the circuit.  There are commands that say "connect this circuit element to that circuit element".  But in Chisel, this wiring is often implied.
 

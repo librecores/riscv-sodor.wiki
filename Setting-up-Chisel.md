@@ -33,7 +33,7 @@ inside the directory `chisel-tutorial`:
 $ sbt run
 ```
 
-It generates `(Hello)` that always outputs the number 42 (its value in hexadecimal being 0x2a). You should see `[success]` on the last line of output (from `sbt`) and `PASSED` on the line before indicating the block passed the testcase, as follows:
+It first downloads the appropriate versions of Chisel3 and Scala and caches them (usually in `~/.ivy2)`.  Then it generates `(Hello)` that always outputs the number 42 (its value in hexadecimal being 0x2a). You should see `[success]` on the last line of output (from `sbt`) and `PASSED` on the line before indicating the block passed the testcase, as follows:
 
 ```
 [info] Running hello.Hello 
@@ -48,8 +48,9 @@ test Hello Success: 1 tests passed in 6 cycles taking 0.036811 seconds
 [info] [0.017] RAN 1 CYCLES PASSED
 [success] Total time: 90 s, completed Dec 23, 2017 11:52:15 AM
 ```
+What this did was first run the Chisel program "Hello", which generated a circuit in Chisel's intermediate format, which is called FIRRTL (the Chisel code also printed "Hello" to let us know it ran).  Then this compiled the FIRRTL representation into Verilog format.  Then it ran the Verilator tool to compile the Verilog format into C++ format.  Then it ran the C++ code, which simulated a simple circuit, inside of a test harness, which verified that the output of the circuit was, indeed, 42, then the test harness indicated success.
 
-Since this is the first time you ran this, `sbt` will automatically download the appropriate versions of Chisel3 and Scala and cache them (usually in `~/.ivy2)`. That's why this first run might take a while.
+Congratulations, you've successfully run your first Chisel program, which generated Verilog code and simulated it with Verilator.
 
 ### Next Step
 

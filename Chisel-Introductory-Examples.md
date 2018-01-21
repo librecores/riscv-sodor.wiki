@@ -2,15 +2,15 @@ In this section first an important practice of maintaining the directory structu
 
 ### Directory Structure
 
-The Chisel tutorial is intended to be hands on experience, meaning that you are expected to go through a certain set of problems, solve them and then compare your implementation to the solution provided by the exercises' authors. Finally, of course, please, as we consider your input very valuable, please provide your thoughts on how to improve this Learning Journey using the [[User Experiences]] section.
+The learning journey now moves to hands on problems, which are in the repository that you cloned  (FYI, many are copied from Berkeley supplied tutorials).  We start with ultra simple and advance through the levels. This step of the journey is about learning the logistics of writing your own Chisel code and running it, then comparing your solution to that provided by the exercises' authors. (we consider your input very valuable, please provide your thoughts on how to improve this Learning Journey using the [[User Experiences]] section).
 
-The circuit problems are found in: `src/main/scala/problems` and corresponding automated tests (such an automated test framework is called a _harness_) in: `src/test/scala/problems`. Each of the exercises contains clearly marked places where its functionality (in case of circuits) and test cases (in case of harnesses) should be completed. Successful execution of the harness means a successful solution of the problem. The authors' solutions to the circuit problems are found in: `src/main/scala/solutions` and corresponding harnesses are found in: `src/test/scala/solutions`. You are welcome to take a peak if you find yourself taking to much time for a certain problem, but also, even if you do provide a correct solution, please do compare it to the provided solutions. The elegance of Chisel code will surely surprise you!
+The circuit problems are found in: `learning-journey/src/main/scala/problems` and corresponding automated tests (such an automated test framework is called a _harness_) in: `src/test/scala/problems`. Each of the exercises contains clearly marked places where its functionality (in case of circuits) and test cases (in case of harnesses) should be completed. Successful execution of the harness means a successful solution of the problem. The authors' solutions to the circuit problems are found in: `src/main/scala/solutions` and corresponding harnesses are found in: `src/test/scala/solutions`. The solutions can be helpful if you find yourself taking too much time for a certain problem.  They also provide a learning opportunity to see the coding style of the tutorial authors, especially for more advanced problems.  The elegance of Chisel code will surely surprise you!
 
-Finally, as implicitly already exposed, let us also directly note that this hierarchy in separation of circuits and tests represents the directory structure we would like to keep within this tutorial and all other, future projects.
+The separation of circuits and tests makes a good directory structure to keep within future projects.
 
-### An Actual Circuit Performance Test
+### First Real Chisel Circuit
 
-The first actual circuit to run tests on and describe in Chisel is a multiplexer with two data inputs and one control input, let's call it `Mux2`. It is already implemented, so let's try running it. First, start `sbt` and keep it running (this will speed up the following executions):
+The first step of learning the logistics of the hands on problems is to take a look at the Mux2 problem, a multiplexer with two data inputs and one control input. It is already implemented, so let's try running it. First, start `sbt` and keep it running (this will speed up the following executions):
 
 ```
 $ sbt
@@ -44,7 +44,11 @@ class Mux2 extends Module {
 ...
 }
 ```
-defines a `Module`, which represents an equivalent to the box that limits the circuit implementation from the rest of the universe, also a `module` in Verilog.
+Is a little bit different than you may have been expecting.  It's an object oriented class, which inherits from the class `Module`.  Every class has a constructor.  Other code will invoke the constructor, and that constructor builds an object.  That is how the circuit gets generated.  The constructor builds a circuit element.  So the constructor code specifies the behavior of that circuit element.
+
+That's the fundamental mindset to have while writing and reading Chisel code, is that all the circuit behavior exists inside constructors.  It is then the pattern of invoking constructors that builds the circuit.  With other approaches, such as Verilog, the Verilog code explicitly wires up the circuit.  There are commands that say "connect this circuit element to that circuit element".  But in Chisel, this wiring is often implied.
+
+A  module is the basic unit of circuit element, and has inputs to the module and outputs from it.  It's equivalent to a `module` in Verilog.
 
 The next line:
 ```scala
@@ -52,7 +56,7 @@ val io = IO(new Bundle {
 ...
 })
 ```
-is an instantiation of a `Bundle` class, which is used to make collection of values with named fields (similar to `struct` in other languages). In this specific case, it is used to create the interface, i.e. a collection of ports (pins, if you will) of the multiplexer circuit. Those are:
+Shows how inputs and outputs are defined for a Module.  Every module is required to have an IO bundle, which follows this pattern.  It isn't shown explicitly, but this line is part of the constructor of the Mux2 class.  When an object of the Mux2 class is created, then these `val`s are generated and the right hand side often explicitly creates object, or causes objects to be implicitly constructed.  Here, `new Bundle` invokes the constructor of the `Bundle` class, thereby creating a Bundle object.  A bundle is ultimately a collection of wires, but Chisel and Scala add power to this by allowing you to defer details util later.  You can say the shape of the bundle, and then use a bundle to connect a module, and then during the construction, Scala actually maps an abstract value in the bundle into exact wires.  Here, we're keeping things simple and defining explicit wires:
 
 ```scala
 val sel = Input(UInt(1.W)) # control input that selects which of the data inputs is wired to the output
@@ -61,7 +65,7 @@ val in1 = Input(UInt(1.W)) # second data input
 val out = Output(UInt(1.W) # output
 ```
 
-where `val` is a keyword of Scala, used to name variables that have values that **will not change**. The `Input` or `Output` designation is used to select the direction of the port and `UInt(1.W)` is the correct way to specify a one bit width value of the type `UInt`. More on types and widths later on, this is just a heads up and enough for now.
+where `val` is a keyword of Scala, used to name values that are immutable, so the value assigned to the name **cannot be changed**. The `Input` or `Output` designation is used to select the direction of the port and `UInt(1.W)` is the way to say a single wire. (`1.W` says width of 1 bit, `UInt` says unsigned integer). More on types and widths later on, this is just a heads up for now.
 
 Finally, after defining the input/output interface in the form of a `Bundle`, the internals of the multiplexer circuit are given as:
 
@@ -69,7 +73,7 @@ Finally, after defining the input/output interface in the form of a `Bundle`, th
 io.out := (io.sel & io.in1) | (~io.sel & io.in0)
 ```
 
-which is the standard way to implement combinational circuits - in this case, a multiplexer. Note how values from within the `io`, the interface collection, are referenced.
+The `.` notation is used to select wires out of the Bundle.  So "io.sel" pulls the "sel" wire out of the "io" bundle.  More importantly `:=` is an important Chisel feature.  It represents wiring things together.  Any place you see `:=` you know that circuit elements on the left hand side have been wired to circuit elements on the right hand side.  In this case, `:=` connects the output of the logic to the output wire leaving the module. (Also, the `:=` is the main way that constructors get implicitly invoked.)
 
 ### Test Harness
 
@@ -86,10 +90,10 @@ extends the base class used for creating tests of Chisel circuits. Then, wrapped
 
 ```scala
 poke(...) # bring 0 or 1 to each of the circuit inputs: sel, in0 and in1
-step(...) # advance the timeline
+step(...) # advance one tick of the main clock
 expect(...) # read the circuit output and compare to the correct result
 ```
-Please note how multiplexer's ports are referenced from within the harness.
+Please note how the ports of the multiplexer are referenced from within the harness.
 
 ### Next Step
 

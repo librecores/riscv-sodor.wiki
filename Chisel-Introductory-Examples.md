@@ -10,7 +10,7 @@ The separation of circuits and tests makes a good directory structure to keep wi
 
 ### First Real Chisel Circuit
 
-The first step of learning the logistics of the hands on problems is to take a look at the Mux2 problem, a multiplexer with two data inputs and one control input. It is already implemented, so let's try running it. First, start `sbt` and keep it running (this will speed up the following executions).  ([sbt](https://stackoverflow.com/questions/24586605/what-is-scala-build-tool-sbt-and-why-it-is-used) is a tool to build and run scala programs):
+The first step of learning the logistics of the hands on problems is to take a look at the Mux2 problem, a multiplexer with two data inputs and one control input. It is already implemented, so let's try running it. First, start `sbt` and keep it running (this will speed up the following executions).  ([sbt](https://stackoverflow.com/questions/24586605/what-is-scala-build-tool-sbt-and-why-it-is-used) is "Scala Built Tool", used to build and run scala programs):
 
 ```
 $ sbt

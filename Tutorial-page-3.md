@@ -201,22 +201,23 @@ class HiLoMultiplier() extends Module {
  
 Notice that we never specify the width of the value mult anywhere in the Chisel source. Normally if we performed this in Verilog we would have had to specify the width beforehand. But a look at the generated Verilog for this example shows that Chisel correctly inferred the mult value to be 32 bits wide:
 
-``` 
-module HiLoMultiplier( 
-    input [15:0] io_A, 
-    input [15:0] io_B, 
-    output[15:0] io_Hi, 
-    output[15:0] io_Lo); 
- 
-  wire[15:0] T0; 
-  wire[31:0] mult; // Chisel infers this to be 32 bits 
-  wire[15:0] T1; 
- 
-  assign io_Lo = T0; 
-  assign T0 = mult[4'hf:1'h0]; 
-  assign mult = io_A * io_B; 
-  assign io_Hi = T1; 
-  assign T1 = mult[5'h1f:5'h10]; 
+```verilog
+module HiLoMultiplier(
+  input         clock,
+  input         reset,
+  input  [15:0] io_A,
+  input  [15:0] io_B,
+  output [15:0] io_Hi,
+  output [15:0] io_Lo
+);
+  wire [31:0] mult; // Chisel infers this to be 32 bits
+  wire [15:0] _T_6;
+  wire [15:0] _T_7;
+  assign mult = io_A * io_B;
+  assign _T_6 = mult[15:0];
+  assign _T_7 = mult[31:16];
+  assign io_Hi = _T_7;
+  assign io_Lo = _T_6;
 endmodule
 ``` 
  

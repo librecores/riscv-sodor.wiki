@@ -1,4 +1,4 @@
-Now that the basics are covered, we take examples directly from Sodor code, and explain them, here.  This is a live wiki, continually expanding.  
+Now that the basics are covered, we take examples directly from Sodor and Rocket Chip code, and explain them, here.  This is a live wiki, continually expanding.  
 
 ## Asking a question
 

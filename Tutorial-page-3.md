@@ -403,7 +403,13 @@ class VecShiftRegisterSimple extends Module {
 }
 ```
 
-where out is a four cycle delayed copy of values on `in`.
+where out is a four cycle delayed copy of values on `in`. Implement the appropriate lines and run:
+
+```scala
+test:run-main problems.Launcher VecShiftRegisterSimple
+```
+
+until you get `SUCCESS`.
 
 ### 4.3 Parametrization
 

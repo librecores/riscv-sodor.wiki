@@ -3,11 +3,9 @@ Sodor has two main branches, that are kept in sync:
 *  `comments-dev` branch mirrors master, and adds verbose comments to the code.
 
 Sodor also has advanced branches:
-* `tilelink2_old_pynq` uses older tilelink2 implementation and contains other support files to run on PYNQ-Z1
-* `tilelink2_pynq` compatible with the latest tilelink api from freechipsproject/rocket-chip
-* `arty-dev` support for arty fpga
+* `tilelink2_fpga` compatible with the latest tilelink api from freechipsproject/rocket-chip and runs on both PYNQ-Z1 and Arty
 
-Branches with `-dev` appended to them are in development and may not have everything working
+Branches with `-dev` appended to them are in development and may not have its flagship feature working
 
 Note: On switching from one branch to another please use `git submodule update --recursive`
 
@@ -24,6 +22,7 @@ to get support for not supported features:
 - Port to FPGA
 - Microarchitecture diagrams
 - Communicate between sodor on [pynq-z1](https://reference.digilentinc.com/reference/programmable-logic/pynq-z1/reference-manual) and fesvr(x86) using xsdb 
+- Pass isa and bmarks on both pynq-z1 and arty(with uncertainty in pass rates only in arty)
 
 ### Future Work / To-Do
 [Feature Pipeline](feature_pipeline)

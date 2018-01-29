@@ -225,7 +225,7 @@ class ShiftRegister extends Module {
  
 Notice that it is not necessary to specify an .otherwise condition as Chisel will correctly infer that the old register value should be preserved otherwise.
 
-###2.3.3 Register Reset
+### 2.3.3 Register Reset
 
 Chisel allows you to specify a synchronous reset to a certain value by specifying an additional parameter when you first declare them. In our shift register, let’s add a reset capability that resets all the register values to zero synchronously. To do this we need to provide our register declarations a little more information using the init parameter with what value we want on a synchronous reset:
 
@@ -294,14 +294,13 @@ class Accumulator extends Module {
     val out = UInt(OUTPUT, 8) 
   } 
  
-  // flush this out ... 
+  // implement solution
  
   io.out := UInt(0) 
 }
 ```
    
-and a complete tester that confirms that you have successfully designed the circuit. Run
-
+and a complete tester that confirms that you have successfully designed the circuit. Run:
  
 ```scala
 test:run-main problems.Launcher Accumulator

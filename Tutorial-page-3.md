@@ -1,10 +1,8 @@
-## Chapter 3
-
-### Basic Types and Operations
+## 3. Basic Types and Operations
 
 ### 3.1 Chisel Assignments and Reassignments
 
-When you first define a value in Chisel, we use the = operator in order to tell Chisel to allocate the value for the first time. On every subsequent reassignment to the value, we must use a := when reassigning the value.
+When you first define a value in Chisel, we use the `=` operator in order to tell Chisel to allocate the value for the first time. On every subsequent reassignment to the value, we must use a `:=` when reassigning the value.
 
 Since we are constructing a digital circuit, the notion of reassignment does not make much sense since connections between circuit nodes only need to be specified once. However, there are some cases when we will need to perform reassignment to a value in Chisel since it is compiled sequentially unlike Verilog. Thus it may be necessary to perform reassignment when a value or connection is not known until later in the Chisel source.
 
@@ -94,7 +92,7 @@ A list of commonly used `UInt` operations is given in the table below:
 |˜        |Bitwise Negation	|UInt|
 |ˆ        |Bitwise XOR	    |UInt|
 |&	      |Bitwise AND	    |UInt|
-||	      |Bitwise OR	    |Bool|
+|\|	      |Bitwise OR	    |Bool|
 |===      |Equal	        |Bool|
 |!=	      |Not Equal	    |Bool|
 |>	      |Greater	        |Bool|
@@ -105,7 +103,7 @@ A list of commonly used `UInt` operations is given in the table below:
 
 ### 3.2.1 Bit Extraction
 
-The `UInt` class allows you to extract bits based on their index of their representation. Given an `n` bit wide value value we can extract the bits `x` through ~y (n > x > y >= 0)` by simply doing the following:
+The `UInt` class allows you to extract bits based on their index of their representation. Given an `n` bit wide value value we can extract the bits `x` through `y (n > x > y >= 0)` by simply doing the following:
 
 ```scala
 // extracts the x through y bits of value 
@@ -145,9 +143,23 @@ class ByteSelector extends Module {
  
 ### 3.2.2 Bit Concatenation
 
-Chisel also allows you to easily concatenate bits together using `Cat`. Suppose you have a data bus that you would like to drive with two seperate words `A` and `B`. In order to concatenate these two values together we simply say:
+Chisel also allows you to easily concatenate bits together using `Cat`. Since `Cat` is implemented in the utility package, external to Chisel core, to make it available to the source code, it is require to instruct the `Scala` compiler to import its definition:
 
 ```scala
+import chisel3.util.Cat
+```
+
+or, to import all the utility definitions:
+
+```scala
+import chisel3.util._
+```
+
+Once enabled, suppose you have a data bus that you would like to drive with two separate words `A` and `B`. In order to concatenate these two values together we simply say:
+
+```scala
+import chisel3.util.Cat
+
 val A = UInt(width = 32) 
 val B = UInt(width = 32) 
 val bus = Cat(A, B) // concatenate A and B
@@ -157,9 +169,7 @@ Again, the first argument to Cat will be placed in the high part while the secon
 
 ### 3.2.3 LFSR16 Problem
 
-In this assignment, write the `LFSR16` circuit:
-
-by filling in the following module:
+In this assignment, write the `LFSR16` circuit by filling in the following module:
 
 ```scala
 class LFSR16 extends Module { 
@@ -172,7 +182,7 @@ class LFSR16 extends Module {
 }
 ```
  
-found in `$TUT_DIR/problems/LFSR16.scala`. Make sure to define and initialize an internal register to one and update it when inc is asserted. Use bit concatentation and bit extraction in conjunction with the xor operator `^`. Run:
+found in `$LJHOME/src/main/scala/problems/LFSR16.scala`. Make sure to define and initialize an internal register to one and update it when `inc` is asserted. Use bit concatenation and bit extraction in conjunction with the xor operator `^`. Run:
 
 ```scala
 test:run-main problems.Launcher LFSR16
@@ -228,7 +238,7 @@ As we get to more complicate designs, it will become more clear that bit inferen
 |Z = X + Y	        |max(Width(X), Width(Y))|
 |Z = X - Y	        |max(Width(X), Width(Y))|
 |Z = X & Y	        |max(Width(X), Width(Y))|
-|Z = X | Y	        |max(Width(X), Width(Y))|
+|Z = X \| Y	        |max(Width(X), Width(Y))|
 |Z = X ^ Y	        |max(Width(X), Width(Y))|
 |Z = ~X	            |Width(X)|
 |Z = Mux(C, X, Y)	|max(Width(X), Width (Y))|
@@ -281,21 +291,19 @@ The correct way to perform the intended operation is to cast the resulting Bool 
     val in  = UInt(INPUT, 2) 
     val out = UInt(OUTPUT, 1) 
   } 
-  io.out := (in === UInt(0)).toUInt() // UInt cast 
+  io.out := (in === UInt(0)).asUInt() // UInt cast 
   ...
 ``` 
  
 Some of the common casts that you may use are:
 
 ```scala
-toUInt()
-toSInt()
-toBool()
+asUInt() 
+asSInt() # SInt cast
+asBool() # Bool cast
 ```
 
-## Chapter 4
-
-### Instantiating Modules
+## 4. Instantiating Modules
 
 ### 4.1 Module Instantiation
 
@@ -336,25 +344,25 @@ class Adder4 extends Module {
   Adder3.io.a   := io.A(3) 
   Adder3.io.b   := io.B(3) 
   Adder3.io.cin := Adder2.io.cout 
-  io.Sum  := Cat(Adder3.io.sum, s2).toUInt() 
+  io.Sum  := Cat(Adder3.io.sum, s2).asUInt() 
   io.Cout := Adder3.io.cout 
 }
 ```
 
-In this example, notice how when referencing each module I/O we must first reference the io that contains the ports for the I/Os. Again, note how all assignments to the module I/Os use a reassignment operator :=. When instantiating modules, it is important to make sure that you connect all the input and output ports. If a port is not connected, the Chisel compiler may optimize away portions of your design that it find unecessary due to the unconnected ports and throw errors or warnings.
+In this example, notice how when referencing each module I/O we must first reference the `io` that contains the ports for the I/Os. Again, note how all assignments to the module I/Os use a reassignment operator `:=`. When instantiating modules, it is important to make sure that you connect all the input and output ports. If a port is not connected, the Chisel compiler may optimize away portions of your design that it find unnecessary due to the unconnected ports and throw errors or warnings.
 
 ### 4.2 The Vec Class
 
-The Vec class allows you to create an indexable vector in Chisel which can be filled with any expression that returns a chisel data type. The general syntax for a Vec declaration is given by:
+The `Vec` class allows you to create an indexable vector in Chisel which can be filled with any expression that returns a chisel data type. The general syntax for a `Vec` declaration is given by:
 
 ```scala
 val myVec = 
   Vec.fill( <number of elements> ) { <data type> }
 ```
  
-Where <number of elements> corresponds to how long the vector is and <data type> corresponds to what type of class the vector contains.
+Where `<number of elements>` corresponds to how long the vector is and `<data type>` corresponds to what type of class the vector contains.
 
-For instance, if we wanted to instantiate a 10 entry vector of 5 bit UInt values, we would use:
+For instance, if we wanted to instantiate a 10 entry vector of 5 bit `UInt` values, we would use:
 
 ```scala
 val ufix5_vec10 := Vec.fill(10) { UInt(width = 5) }
@@ -366,7 +374,7 @@ If we want to define a vector of registers...
 val reg_vec32 := Vec.fill(32){ Reg() }
 ```
  
-In order to assign to a particular value of the Vec, we simply assign the target value to the vector at a specified index. For instance, if we wanted to assign a UInt value of zero to the first register in the above example, the assignment would look like:
+In order to assign to a particular value of the `Vec`, we simply assign the target value to the vector at a specified index. For instance, if we wanted to assign a `UInt` value of zero to the first register in the above example, the assignment would look like:
 
 ```scala
 reg_vec32(1) := UInt(0)
@@ -378,18 +386,19 @@ To access a particular element in the vector at some index, we specify the index
 val reg5 = reg_vec(5)
 ```
    
-The syntax for the Vec class is slightly different when instantiating a vector of modules. When instantiating a vector of modules the data type that is specified in the braces is slightly different than the usualy primitive types. To specify a vector of modules, we use the io bundle when specifying the type of the vector. For example, in order to specify a Vec with 16 modules , say FullAdders in this case, we would use the following declaration:
+The syntax for the `Vec` class is slightly different when instantiating a vector of modules<sup>[1](#myfootnote1)</sup>
+. When instantiating a vector of modules the data type that is specified in the braces is slightly different than the usually primitive types. To specify a vector of modules, we use the `io` bundle when specifying the type of the vector. For example, in order to specify a `Vec` with 16 modules, say FullAdders in this case, we would use the following declaration:
 
 ```scala
 val FullAdders = 
   Vec.fill(16){ Module(new FullAdder()).io }
 ```
 
-Notice we use the keyword new in the vector definition before the module name FullAdder. For how to actually access the io on the vector modules, refer to the next section.
+Notice we use the keyword new in the vector definition before the module name `FullAdder`. For how to actually access the `io` on the vector modules, refer to the next section.
 
 ### 4.2.1 Vec Shift Reg Problem
 
-The next assignment is to construct a simple bit shift register. The following is a the template from `$TUT_DIR/problems/VecShiftRegisterSimple.scala`:
+The next assignment is to construct a simple bit shift register. The following is a the template from `$LJHOME/src/main/scala/problems/VecShiftRegisterSimple.scala`:
 
 ```scala
 class VecShiftRegisterSimple extends Module { 
@@ -415,8 +424,8 @@ until you get `SUCCESS`.
 
 In the previous Adder example, we explicitly instantiated four different copies of a FullAdder and wired up the ports. But suppose we want to generalize this structure to an n-bit adder. Like Verilog, Chisel allows you to pass parameters to specify certain aspects of your design. In order to do this, we add a parameter in the Module declaration to our Chisel definition. For a carry ripple adder, we would like to parametrize the width to some integer value n as shown in the following example:
 
- 
 ```scala
+import chisel3.core.VecInit
 // A n-bit adder with carry in and carry out 
 class Adder(n: Int) extends Module { 
   val io = new Bundle { 
@@ -427,7 +436,7 @@ class Adder(n: Int) extends Module {
     val Cout = UInt(OUTPUT, 1) 
   } 
   // create a vector of FullAdders 
-  val FAs = Vec.fill(n){ Module(new FullAdder()).io } 
+    val FAs   = VecInit(Seq.fill(n)(Module(new FullAdder()).io))
  
   // define carry and sum wires 
   val carry = Vec.fill(n+1){ UInt(width = 1) } 
@@ -442,16 +451,28 @@ class Adder(n: Int) extends Module {
      FAs(i).b   := io.B(i) 
      FAs(i).cin := carry(i) 
      carry(i+1) := FAs(i).cout 
-     sum(i)     := FAs(i).sum.toBool() 
+     sum(i)     := FAs(i).sum.asBool() 
   } 
-  io.Sum  := sum.toBits().toUInt() 
+  io.Sum  := sum.asUInt() 
   io.Cout := carry(n) 
 }
 ```
                                                                                          
-Note that in this example, we keep track of the sum output in a Vec of Bools. This is because Chisel does not support bit assignment directly. Thus in order to get the n-bit wide sum in the above example, we use an n-bit wide Vec of Bools and then cast it to a UInt(). Note that it must first be casted to the Bits() type before casting it to UInt().
+Note that in this example, we keep track of the sum output in a `Vec` of `Bools`. This is because Chisel does not support bit assignment directly. Thus in order to get the n-bit wide sum in the above example, we use an n-bit wide `Vec` of `Bools` and then cast it to a `UInt()`.
 
-You will notice that modules are instantiated in a Vec class which allows us to iterate through each module when assigning the ports connections to each FullAdder. This is similar to the generate statement in Verilog. However, you will see in more advanced tutorials that Chisel can offer more powerful variations.
+You will notice that modules are instantiated in a `Vec` class which allows us to iterate through each module when assigning the ports connections to each `FullAdder`. This is similar to the generate statement in `Verilog`. However, you will see in more advanced tutorials that `Chisel` can offer more powerful variations. Also note that `VecInit` is implemented in the utility package, just like `Cat`. Therefore, line:
+
+```scala
+import chisel3.util.VecInit
+```
+
+or 
+
+```scala
+import chisel3.util._
+```
+
+is required to make this example run.
 
 Instantiating a parametrized module is very similar to instantiating an unparametrized module except that we must provide arguments for the parameter values. For instance, if we wanted to instantiate a 4-bit version of the Adder module we defined above, it would look like:
 
@@ -481,7 +502,7 @@ val fifo3 = Module(new FIFO(depth = 32, width = 16))
 
 All of the above definitions pass the same parameters to the FIFO module. Notice that when you explicitly assign the parameter values, they can occur in any order you want such as the definition for fifo3.
 
-###4.4 Advanced Parametrization###
+### 4.4 Advanced Parametrization
 
 Although parameters can be passed explicitly through a Module’s constructor, this technique does not scale when parameterizing large designs with many generic components. For a more detailed explanation of why a better parameterization method is needed, please see the Advanced Parameterization Manual. In addition, this manual explains heuristics for how to organize and parameterize large designs, which we highly recommend one reads prior to using this functionality in a design. The following, however, is a basic introduction.
 
@@ -596,3 +617,5 @@ until your circuit passes the tests.
 [[Tutorial page 4]]
 ***
 [[Tutorial Home]]
+
+<a name="myfootnote1">1</a>: For details, see [this discussion](https://stackoverflow.com/a/48388182/8929685). 

@@ -5,7 +5,7 @@
 Once you have acquired the tutorial files you should see the following Chisel tutorial directory structure under $TUT_DIR:
 
 ``` 
-chisel-tutorial/ 
+learning-journey/ 
   build.sbt # project description
   doc # documentation
   set-learning-journey.sh # script to set up environment

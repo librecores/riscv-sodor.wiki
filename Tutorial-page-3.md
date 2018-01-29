@@ -367,23 +367,25 @@ For instance, if we wanted to instantiate a 10 entry vector of 5 bit `UInt` valu
 ```scala
 val ufix5_vec10 := Vec.fill(10) { UInt(width = 5) }
 ```
- 
-If we want to define a vector of registers...
+
+Vector of Registers is **strongly** advised not to be used.
+
+Instead, you create a `Reg` of type `Vec`:
 
 ```scala
-val reg_vec32 := Vec.fill(32){ Reg() }
+val regOfVec = Reg(Vec(4, UInt(width = 32)))
 ```
  
 In order to assign to a particular value of the `Vec`, we simply assign the target value to the vector at a specified index. For instance, if we wanted to assign a `UInt` value of zero to the first register in the above example, the assignment would look like:
 
 ```scala
-reg_vec32(1) := UInt(0)
+regOfVec(1) := UInt(0)
 ```
  
 To access a particular element in the vector at some index, we specify the index of the vector. For example, to extract the 5th element of the register vector in the above example and assign it to some value reg5, the assignment would look like:
 
 ```scala
-val reg5 = reg_vec(5)
+val reg5 = regOfVec(5)
 ```
    
 The syntax for the `Vec` class is slightly different when instantiating a vector of modules<sup>[1](#myfootnote1)</sup>

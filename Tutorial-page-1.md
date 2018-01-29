@@ -1,34 +1,34 @@
-## Chapter 2 
+### 2.1. The Basics 
 
-### The Basics 
-
-### 2.0.1 The Chisel Directory Structure
+### 2.1.1 The Chisel Directory Structure
 
 Once you have acquired the tutorial files you should see the following Chisel tutorial directory structure under $TUT_DIR:
 
-** APAJ: ADAPT DIRECTORY STRUCTURE **
 ``` 
 chisel-tutorial/ 
-  Makefile 
-  examples/   # chisel examples 
-    Makefile  # for running examples 
-    build.sbt # project description 
-    Accumulator.scala ... 
-  problems/   # skeletal files for tutorial problems 
-    Makefile  # for running / testing problems 
-    build.sbt # project description 
-    Counter.scala ... 
-  solutions/  # solutions to problems 
-    Makefile  # for running solutions 
-    build.sbt # project description 
-    Counter.scala ...`
+  build.sbt # project description
+  doc # documentation
+  set-learning-journey.sh # script to set up environment
+  run-examples.sh # script to run all example codes
+  run-problem.sh # script to run all problem codes
+  run-solution.sh # script to run all solutions to the problems (solutions are provided)
+  src/ # source code
+    main/scala/ # Chisel sources constructing hardware
+      hello/ # the simplest example, HelloWorld, including its test harness
+      examples/ # Chisel code examples
+      problems/ # Chisel problems
+      solutions/ # Solutions to problems
+    test/scala/ # Scala sources containing test harnesses
+      examples/ # Scala test harnesses for Chisel examples
+      problems/ # Scala test harnesses for Chisel problems
+      solutions/ # Scala test harnesses for Chisel solutions
 ```    
  
 Chisel source files are distributed between examples, problems, and solutions directories. The tutorial contains the files that you will be modifying under problems/ while the solutions/ folder contains the reference implementations for each of the problems. Finally, examples/ contains source to the complete examples given in this tutorial.
 
 Finally, the build.sbt files contain the build configuration information used to specify what version of Chisel to make your project with.
 
-### 2.1.1 The Chisel Source Code
+### 2.1.2 The Chisel Source Code
 
 Now that you are more familiar with what your Chisel directory structure contains, let’s start by exploring one of the Chisel files. Change directory into the examples/ directory and open up the GCD.scala file with your favorite text editor.
 

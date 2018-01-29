@@ -72,7 +72,7 @@ The `when` statement tells Chisel to perform the operation on a positive clock e
 
 Finally we see the output assignments for the computation for io.z and io.v. One particular thing to notice is that, we do not have to specify the width of x and y in this example. This is because Chisel does the bit width inference for you and sets these values to their appropriate widths based on the computation they are storing.
 
-### 2.1.2 Running the Chisel Simulation
+### 2.1.3 Running the Chisel Simulation
 
 Now that we are familiar with the Chisel code for the GCD.scala file, let’s try to simulate it by generating the C++ models. Change directory into the Learning Journey home directory. To speed things up, we will keep sbt running. To get started:
 

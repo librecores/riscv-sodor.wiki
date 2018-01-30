@@ -2,6 +2,8 @@
 
 This one is where we provide value-add. We will need to put in some time, collaboratively, on this one.
 
+Examples: use .map on scala lists, using inheritance
+
 ### Next step
 
 [[Tutorial page 5]]

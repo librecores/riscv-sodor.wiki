@@ -4,6 +4,7 @@ This one is where we provide value-add. We will need to put in some time, collab
 
 Examples: use .map on scala lists, using inheritance
 
+
 ### Next step
 
 [[Tutorial page 5]]

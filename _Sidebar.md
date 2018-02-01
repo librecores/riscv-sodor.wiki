@@ -14,6 +14,7 @@ List of pages (incl reference pages not in the journey)
   * [[Comparison to Verilog]]
   * [[Examples Line-by-Line]]
   * [[Do-It-Yourself Examples]]
+* [[Tutorial Home]]
 * [[Coding Style]]
   * [[Bundling Interfaces for Readability]]
   * [How to interpret Interfaces of the Standard Library (Queue, Decoupled, etc)?](How-to-interpret-Interfaces-of-the-Standard-Library)

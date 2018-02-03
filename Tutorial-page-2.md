@@ -2,7 +2,7 @@
 
 ### 2.2.1 The Scala Node: Declaring Wires
 
-Constructing combinational logic blocks in Chisel is fairly straightforward; when you declare a val in Scala, it creates a node that represents the data that it is assigned to. As long as the value is not assigned to be a register type (explained later), this tells the Chisel compiler to treat the value as wire. Thus any number of these values can be connected and manipulated to produce the value that we want.
+Constructing combinational logic blocks in Chisel is often done using a combination of Scala "val" constructs and Chisel ":=" constructs. 
 
 Suppose we want to construct a single full adder. A full adder takes two inputs a and b, and a carry in cin and produces a sum and carry out cout. The Chisel source code for our full adder will look something like:
 

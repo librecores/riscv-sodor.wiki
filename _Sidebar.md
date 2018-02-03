@@ -38,3 +38,5 @@ List of pages (incl reference pages not in the journey)
   * [FEATURE PIPELINE](feature_pipeline)
   * [[brainstorming on progression in difficulty of sodor code]]
   * [[random thoughts on things to make 1 stage code more accessible]]
+
+* Work in progress page

@@ -9,6 +9,7 @@ This one is where we provide value-add. We will need to put in some time, collab
 Examples: use .map on scala lists, using inheritance
 
 [[temp page to gather syntax examples]]
+
 [[temp page 2 to gather syntax examples]]
 
 ### Next step

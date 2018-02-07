@@ -616,7 +616,7 @@ until your circuit passes the tests.
 
 ### Next step
 
-[[Temp end page]]
+[[Tutorial temp end]]
 
 ***
 [[Tutorial Home]]

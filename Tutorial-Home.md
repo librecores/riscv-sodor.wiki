@@ -4,9 +4,9 @@
 
 [[Tutorial page 3]]
 
-[[Tutorial temp end]]
-
 [[Tutorial page 4]]
+
+[[Tutorial temp end]]
 
 [[Tutorial page 5]]
 

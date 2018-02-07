@@ -2,7 +2,7 @@
 
 ### 2.1.1 The Chisel Directory Structure
 
-Once you have acquired the tutorial files you should see the following Chisel tutorial directory structure under $TUT_DIR:
+Once you have acquired the tutorial files you should see the following Chisel tutorial directory structure under $LJHOME:
 
 ``` 
 learning-journey/ 

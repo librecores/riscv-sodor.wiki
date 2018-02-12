@@ -1,3 +1,4 @@
+* Lockstep simulation between spike and sodor
 * Support for a standard debugger
 * FPU
 * Interrupts 

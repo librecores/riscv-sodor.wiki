@@ -91,7 +91,45 @@ The new class `RichStringIter` has `StringIterator` as a superclass and `RichIte
 
 With single inheritance we would not be able to achieve this level of flexibility.
 
+### Examples in Rocket code
+
+These examples have been taken from RocketTile.scala found in (this)[will add link later] commit (July 2017) of RocketChip:
+
+```scala
+//@L26 of RocketTile.scala
+class RocketTile(val rocketParams: RocketTileParams, val hartid: Int)(implicit p: Parameters) extends BaseTile(rocketParams)(p)
+    with HasLazyRoCC  // @L80 of tile/LazyRoCC.scala // implies CanHaveSharedFPU with CanHavePTW with HasHellaCache
+    with CanHaveScratchpad { // @L101 in rocket/ScratchpadSlavePort.scala // implies CanHavePTW with HasHellaCache with HasICacheFrontend
+```
+```scala
+//@119 of RocketTile.scala
+class RocketTileBundle(outer: RocketTile) extends BaseTileBundle(outer) // @L86 in tile/BaseTile.scala
+    with CanHaveScratchpadBundle // @L128 rocket/ScrachpadSlavePort.scala
+```
+```scala
+@L122 of RocketTile.scala
+class RocketTileModule(outer: RocketTile) extends BaseTileModule(outer, () => new RocketTileBundle(outer)) // @L92 in tile/BaseTile.scala
+    with HasLazyRoCCModule // @L96 tile/LazyRocc.scala
+    with CanHaveScratchpadModule { // @L133 in rocket/ScarchpadSlavePort.scala
+```
+```scala
+// @L183 of RocketTile.scala
+  lazy val module = new LazyModuleImp(this) { // @L159 in diplomacy/LazyModule.scala
+    val io = new CoreBundle with HasExternallyDrivenTileConstants { // @L75 in tile/Core.scala & @L73 in tile/BaseTile.scala
+```
+```scala
+// @L230 of RocketTile.scala
+  lazy val module = new LazyModuleImp(this) {
+    val io = new CoreBundle with HasExternallyDrivenTileConstants {
+```
+```scala
+// @L278 of RocketTile.scala
+  lazy val module = new LazyModuleImp(this) {
+    val io = new CoreBundle with HasExternallyDrivenTileConstants {
+```
+
 ### References:
 
 1. https://en.wikipedia.org/wiki/Mixin
 1. https://docs.scala-lang.org/tour/mixin-class-composition.html
+1. Rocket Code - will add direct link to July2017 commit -> RocketTile.scala

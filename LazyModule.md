@@ -50,6 +50,18 @@ Its complete code is contained in `LazyModule.scala` found [here](https://github
 
 Classes children of `LazyModule` are classes that are instantiated only when they are accessed for the first time.
 
+Here are examples found in `RocketTile.scala`:
+
+```scala
+val rocket = LazyModule(new RocketTile(rtp, hartid)) // @L158
+~
+val xing = LazyModule(new IntXing(3)) // @L173
+~
+val intXbar = LazyModule(new IntXbar) // @L176
+~
+lazy val module = new LazyModuleImp(this) { // @L183
+```
+
 ### References
 
 1. M. Odersky, *Programming in Scala*

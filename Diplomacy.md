@@ -2,4 +2,4 @@ TileLink is dependent on, among others, `diplomacy` package, which contains defi
 
 ### References
 
-H. Cook, W. Terpstra and Y. Lee, *[Diplomatic Design Patterns - A TileLink Case Study](https://carrv.github.io/2017/slides/cook-diplomacy-carrv2017-slides.pdf)
+H. Cook, W. Terpstra and Y. Lee, *[Diplomatic Design Patterns - A TileLink Case Study](https://carrv.github.io/2017/slides/cook-diplomacy-carrv2017-slides.pdf)*

@@ -1,0 +1,1 @@
+TileLink is dependent on, among others, `diplomacy` package, which contains definitions of base classes like `LazyModule`, `Nodes` on which the whole bus structure is built. Current version of the package within `rocket-chip`is found [here](https://github.com/freechipsproject/rocket-chip/blob/master/src/main/scala/diplomacy).

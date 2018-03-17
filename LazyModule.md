@@ -1,0 +1,56 @@
+### Lazy `val` in Scala
+
+You can use pre-initialized fields to simulate precisely the initialization behavior of class constructor arguments. Sometimes, however, you might prefer to let the system itself sort out how things should be initialized. This can be achieved by making your `val` definitions lazy. If you prefix a `val` definition with a `lazy` modifier, the initializing expression on the right-hand side will **only be evaluated the first time** the `val` **is used**.
+
+For an example, define an object `Demo` with a `val` as follows:
+
+```scala
+object Demo {
+  val x = { println("initializing x"); "done" }
+}
+```
+Now, first refer to `Demo`, then to `Demo.x`:
+
+```scala
+>Demo
+initializing x
+res3: Demo.type = Demo$@2129a843
+Chapter 20 · Abstract Members
+>Demo.x
+res4: String = done
+```
+As you can see, the moment you use `Demo`, its `x` field becomes initialized.
+
+The initialization of `x` forms part of the initialization of Demo. The situation changes, however, if you define the `x` field to be lazy:
+```scala
+object Demo {
+    lazy val x = { println("initializing x"); "done" }
+}
+defined object Demo
+> Demo
+res5: Demo.type = Demo$@5b1769c
+> Demo.x
+initializing x
+res6: String = done
+```
+
+Now, initializing Demo does not involve initializing `x`. The initialization of `x` will be deferred until the first time `x` is used. This is similar to the situation where `x` is defined as a parameterless method, using a `def`. However, unlike a `def`, a `lazy val` is **never evaluated more than once**. In fact, after the first evaluation of a `lazy val` the result of the evaluation is stored, to be reused when the same `val` is used subsequently.
+
+Looking at this example, it seems that objects like `Demo` themselves behave like `lazy val`s, in that they are also initialized on demand, the first time they are used. This is correct. In fact an object definition can be seen as a shorthand for the definition of a `lazy val` with an anonymous class that describes the object’s contents.
+
+More detailed explanation of `lazy val` usage in Scala examples may be found [here](https://www.scala-exercises.org/scala_tutorial/lazy_evaluation).
+
+### LazyModule
+
+`LazyModule` is an abstract class of `rocket-chip` defined as:
+```scala
+abstract class LazyModule()(implicit val p: Parameters) {
+```
+Its complete code is contained in `LazyModule.scala` found [here](https://github.com/freechipsproject/rocket-chip/blob/master/src/main/scala/diplomacy/LazyModule.scala)
+
+Classes children of `LazyModule` are classes that are instantiated only when they are accessed for the first time.
+
+### References
+
+1. M. Odersky, *Programming in Scala*
+1. K. Bhimani, *[Updates to Sodor](https://codelec.github.io/gsoc/gsoc3/)*

@@ -17,9 +17,11 @@ hierarchy associated with the node graph. As each Chisel module is elaborated, i
 
 Beyond confirming the mutual compatibility of the system endpoints, Diplomacy enables them to specialize themselves based on knowledge of the other endpoints included in a particular system. Each node supplies its associated generator with a set of edges that contain a view of the interconnect as seen from that node. By accessing the parameter values available on a particular edge, the generator can specialize its behavior according to the capabilities of that edge. For example, it may size the hardware it generates internally according to the negotiated width parameters supplied by the edge.
 
-For an example Rocket Chip design's diplomatic graph, please open up slides given in [1].
+For an example Rocket Chip design's diplomatic graph and further explanations, please open up slides given in [1].
 
 Current version of the package within `rocket-chip` is found [here](https://github.com/freechipsproject/rocket-chip/blob/master/src/main/scala/diplomacy).
+
+Further details in the context of LowRISC may be found in [3].
 
 ### TileLink
 
@@ -54,9 +56,10 @@ encompassing certain transformations on an extant diplomatic graph are guarantee
 1. **sequential composition** - exploits the fact that the decoupled nature of the TileLink channels make it trivial to insert an interstitial adapter that is a queue; and
 1. **hierarchical composition** - can swap out any node of the diplomatic graph for an entirely new subgraph that maintains the same properties at its inward and/or outward attachment points.
 
-Two simple examples may be found in [1] and [2].
+Additional simple example may be found in [3].
 
 ### References
 
 1. Henry Cook, Wesley Terpstra, and Yunsup Lee. 2017. *[Diplomatic Design Patterns: A TileLink Case Study](https://carrv.github.io/2017/slides/cook-diplomacy-carrv2017-slides.pdf)*. In Proceedings of First Workshop on Computer Architecture Research with RISC-V, Boston, MA USA, October 2017 (CARRV’17), 7 pages
-2. Edmond Cote, *[Parameters and lazy modules](http://blog.edmondcote.com/2017/04/parameters-and-lazy-modules.html)*, Edmond Cote's Blog, 2017
+2. Wei Song, *[Diplomacy and TileLink from the Rocket Chip](http://www.lowrisc.org/docs/diplomacy/)*, lowRISC website, 2018
+3. Edmond Cote, *[Parameters and lazy modules](http://blog.edmondcote.com/2017/04/parameters-and-lazy-modules.html)*, Edmond Cote's Blog, 2017

@@ -48,6 +48,8 @@ abstract class LazyModule()(implicit val p: Parameters) {
 ```
 Its complete code is contained in `LazyModule.scala` found [here](https://github.com/freechipsproject/rocket-chip/blob/master/src/main/scala/diplomacy/LazyModule.scala)
 
+**`LazyModule` represents the base for [`diplomacy`](Diplomacy) and cake pattern, as this abstract class is a module generator that allows postponed (*lazy*) module elaboration [3].**
+
 Classes children of `LazyModule` are classes that are instantiated only when they are accessed for the first time.
 
 Here are examples found in `RocketTile.scala`:
@@ -66,3 +68,4 @@ lazy val module = new LazyModuleImp(this) { // @L183
 
 1. M. Odersky, *Programming in Scala*
 1. K. Bhimani, *[Updates to Sodor](https://codelec.github.io/gsoc/gsoc3/)*
+3. W. Song, *[Notes for Rocket-Chip](https://github.com/cnrv/rocket-chip-read/)*

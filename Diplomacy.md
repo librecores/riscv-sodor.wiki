@@ -59,4 +59,4 @@ Two simple examples may be found in [1] and [2].
 ### References
 
 1. Henry Cook, Wesley Terpstra, and Yunsup Lee. 2017. *[Diplomatic Design Patterns: A TileLink Case Study](https://carrv.github.io/2017/slides/cook-diplomacy-carrv2017-slides.pdf)*. In Proceedings of First Workshop on Computer Architecture Research with RISC-V, Boston, MA USA, October 2017 (CARRV’17), 7 pages
-2 Edmond Cote, [Edmond Cote's Blog](http://blog.edmondcote.com/2017/04/parameters-and-lazy-modules.html), 2017
+2. Edmond Cote, [Edmond Cote's Blog](http://blog.edmondcote.com/2017/04/parameters-and-lazy-modules.html), 2017

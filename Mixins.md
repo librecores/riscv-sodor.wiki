@@ -93,6 +93,8 @@ With single inheritance we would not be able to achieve this level of flexibilit
 
 ### Examples in Rocket code
 
+Complete collection of all mixins within the `rocket` package is found within [this file](https://drive.google.com/file/d/1UxCa6mMSQLJRBdiKhiO5r4DMvSiqfN0X/view?usp=sharing)
+
 These examples have been taken from RocketTile.scala found in (this)[will add link later] commit (July 2017) of RocketChip:
 
 ```scala

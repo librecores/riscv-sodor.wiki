@@ -58,6 +58,20 @@ encompassing certain transformations on an extant diplomatic graph are guarantee
 
 Additional simple example may be found in [3].
 
+## Diplomacy in RocketTile
+
+Rocket tile interface nodes: https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L43
+
+RocketTile is a LazyModule, the actual implementation is instantiated [here](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L95)
+
+Core instantiation: https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L103
+
+For practical purposes, in order to modify the implementation of the module, you’ll typically want to modify the implementation module (LazyModuleImp / BaseTileModuleImp / etc). You can see above that the implementation of the core is done in line 103, which is inside the BaseTileModuleImp.
+
+LazyModule (diplomacy) -- LazyModule is outer -- then inside is an implementation -- diplomacy negotiates between  
+
+In Diplomacy language, the RocketTile is a node.  In TileLink language RocketTile is also an agent (a TileLink agent is semantically equivalent to a Diplomacy graph node).  A Diplomacy node may contain many different directed links to other nodes.  In Diplomacy, those links are called edges, in TileLink, they're called links. 
+
 ### References
 
 1. Henry Cook, Wesley Terpstra, and Yunsup Lee. 2017. *[Diplomatic Design Patterns: A TileLink Case Study](https://carrv.github.io/2017/slides/cook-diplomacy-carrv2017-slides.pdf)*. In Proceedings of First Workshop on Computer Architecture Research with RISC-V, Boston, MA USA, October 2017 (CARRV’17), 7 pages

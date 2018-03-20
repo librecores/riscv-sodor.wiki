@@ -70,7 +70,7 @@ The point of making modules "lazy" (read: "not instantiated until accessed for t
 
 RocketTile is a LazyModule, the actual implementation is instantiated here: https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L95
 
-RocketTile uses ((Diplomacy))
+RocketTile uses (Diplomacy](https://github.com/librecores/riscv-sodor/wiki/Diplomacy)
 
 ### References
 

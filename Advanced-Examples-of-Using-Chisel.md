@@ -30,6 +30,12 @@ These examples have been taken from Sodor code, and from Rocket Chip code
 
 [cake pattern](https://github.com/cnrv/rocket-chip-read/blob/master/other/cake_pattern.md)
 
+[[Diplomacy]]
+
+[[Mixins]]
+
+[[LazyModule]]
+
 [Outside site with helpful info about Rocket code](https://github.com/cnrv/rocket-chip-read)
 
 Comments on [[challenges of Object Oriented style]] of writing hardware definitions

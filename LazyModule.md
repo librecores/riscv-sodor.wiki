@@ -64,6 +64,10 @@ val intXbar = LazyModule(new IntXbar) // @L176
 lazy val module = new LazyModuleImp(this) { // @L183
 ```
 
+## Point of Lazy Modules in Rocket Chip
+
+The point of making modules "lazy" (read: "not instantiated until accessed for the first time") is to allow the Diplomacy and TileLink to negotiate during the elaboration phase about creating interfaces between those modules.  The modules are written in a generic way.  Separately, a user will choose parameters, such as which features to include.  Then during the elaboration phase, Diplomacy and TileLink "calculate" exactly what is needed for communication between those modules, given the configuration chosen, and instantiate the modules with the appropriate interface.
+
 ### References
 
 1. M. Odersky, *Programming in Scala*

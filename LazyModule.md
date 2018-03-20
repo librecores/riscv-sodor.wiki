@@ -68,7 +68,7 @@ lazy val module = new LazyModuleImp(this) { // @L183
 
 The point of making modules "lazy" (read: "not instantiated until accessed for the first time") is to allow the Diplomacy and TileLink to negotiate during the elaboration phase about creating interfaces between those modules.  The modules are written in a generic way.  Separately, a user will choose parameters, such as which features to include.  Then during the elaboration phase, Diplomacy and TileLink "calculate" exactly what is needed for communication between those modules, given the configuration chosen, and instantiate the modules with the appropriate interface.
 
-RocketTile is a LazyModule, the actual implementation is instantiated here: https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L95
+RocketTile is a LazyModule, the actual implementation is instantiated [here](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L95)
 
 RocketTile uses [Diplomacy](https://github.com/librecores/riscv-sodor/wiki/Diplomacy)
 

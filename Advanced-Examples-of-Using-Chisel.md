@@ -28,11 +28,11 @@ These examples have been taken from Sodor code, and from Rocket Chip code
 
 [[Parameterization]] as used in Sodor and Rocket Chip
 
-[[Cake pattern]]
+[[Mixins]]
 
 [[Diplomacy]]
 
-[[Mixins]]
+[[Cake pattern]]
 
 [[LazyModule]]
 

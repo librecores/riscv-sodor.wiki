@@ -26,7 +26,7 @@ Further details in the context of LowRISC may be found in [3].
 ### TileLink
 
 TileLink is a chip-scale interconnect protocol standard for providing multiple processing elements with coherent access to shared memory and other memory-mapped devices. Specifically, TileLink is designed to be deployed in a System-on-Chip (SoC) to connect general-purpose multiprocessors, co-processors, accelerators, caches, DMA engines, memory controller, and simple or complex peripheral devices. The protocol is optimized to be efficient when deployed within tightly-coupled, low-latency SoC buses. It can also be implemented over hierarchically-composable, point-to-point networks, and can scale down to interface with low-throughput slave devices or scale up to provide high-throughput interconnects. TileLink provides coherent access for an arbitrary mix of caching or non-caching masters to a physically-addressed, shared-memory
-system. Cache coherence is maintained by a customizable, MOESI-equivalent protocol based on hierarchical composition. The protocol supports out-of-order transaction completion to improve throughput for concurrent operations.
+system. Cache coherence is maintained by a customizable, MOESI-equivalent protocol based on hierarchical composition. The protocol supports out-of-order transaction completion to improve throughput for concurrent operations. Protocol can be implemented as either update or invalidation based. Rocket-Chip currently uses an invalidation based coherence protocol.
 
 The TileLink specification maps closely onto the abstractions used by Diplomacy. TileLink **agents** are semantically equivalent to diplomatic graph **nodes**. TileLink **links** are semantically equivalent to diplomatic graph **edges**.
 
@@ -60,11 +60,11 @@ Additional simple example may be found in [3].
 
 ## Diplomacy in RocketTile
 
-Rocket tile interface nodes: https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L43
+Rocket tile interface nodes: [tile/RocketTile.scala:43](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L43)
 
-RocketTile is a LazyModule, the actual implementation is instantiated [here](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L95)
+RocketTile is a LazyModule, the actual implementation is instantiated [tile/RocketTile.scala:95](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L95)
 
-Core instantiation: https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L103
+Core instantiation: [tile/RocketTile.scala:103](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L103)
 
 For practical purposes, in order to modify the implementation of the module, you’ll typically want to modify the implementation module (LazyModuleImp / BaseTileModuleImp / etc). You can see above that the implementation of the core is done in line 103, which is inside the BaseTileModuleImp.
 

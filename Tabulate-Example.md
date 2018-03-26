@@ -1,4 +1,4 @@
--+val data = Vec.tabulate(4)(i => io.req.bits.wdata(8*(i+1)-1, 8*i))+-
+```val data = Vec.tabulate(4)(i => io.req.bits.wdata(8*(i+1)-1, 8*i))```
 
 the thing that’s interesting is the -+tabulate+-, which is a scala construct
 

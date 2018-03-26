@@ -31,3 +31,5 @@ EX - Execute
 D$ - data cache access
 
 WB - RF writeback
+
+s{n}_{string} - value of "string" in cycle n relative to value in s0_{string} e.g. s0_addr, s1_kill, s1_nack

@@ -11,6 +11,8 @@ To inherit multiple traits, the following arrangement is used:
 class MyClass extends HasTrait1 with HasTrait2 with ...
 ```
 
+A `sealed` trait can be extended only in the same file as its declaration.
+
 # Examples
 
 From `RocketTiles.scala` lines 26-28
@@ -19,4 +21,10 @@ From `RocketTiles.scala` lines 26-28
 class RocketTile(val rocketParams: RocketTileParams, val hartid: Int)(implicit p: Parameters) extends BaseTile(rocketParams)(p)
     with HasLazyRoCC  // implies CanHaveSharedFPU with CanHavePTW with HasHellaCache
     with CanHaveScratchpad { // implies CanHavePTW with HasHellaCache with HasICacheFrontend
+```
+
+From `Resources.scala` line 9:
+
+```scala
+sealed trait ResourceValue
 ```

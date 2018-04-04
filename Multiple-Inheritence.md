@@ -28,3 +28,5 @@ From `Resources.scala` line 9:
 ```scala
 sealed trait ResourceValue
 ```
+
+Many more examples are given in [[Mixins]]

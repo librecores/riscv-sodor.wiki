@@ -1,3 +1,6 @@
+
+Copied from [Main Diplomacy Page](http://www.lowrisc.org/docs/diplomacy/)
+
 ### Intro
 
 Diplomacy is a parameter negotiation framework for generating parameterized protocol implementations.  Given a description of sets of inter-connected master and slave devices, and a bus protocol template, Diplomacy cross-checks the requirements of all connected devices, negotiates free parameters, and supplies final parameter bindings to adapters and endpoints for use in their own hardware generation processes.Beyond confirming the mutual compatibility of the system endpoints, Diplomacy enables them to specialize themselves based on knowledge of the other endpoints included in a particular system.

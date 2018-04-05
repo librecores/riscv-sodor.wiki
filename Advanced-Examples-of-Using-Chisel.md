@@ -38,6 +38,8 @@ These examples have been taken from Sodor code, and from Rocket Chip code
 
 [[LazyModule]]
 
+[[Some Rocket Chip examples]]
+
 [Outside site with helpful info about Rocket code](https://github.com/cnrv/rocket-chip-read)
 
 Comments on [[challenges of Object Oriented style]] of writing hardware definitions

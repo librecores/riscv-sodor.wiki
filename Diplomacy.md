@@ -72,6 +72,9 @@ LazyModule (diplomacy) -- LazyModule is outer -- then inside is an implementatio
 
 In Diplomacy language, the RocketTile is a node.  In TileLink language RocketTile is also an agent (a TileLink agent is semantically equivalent to a Diplomacy graph node).  A Diplomacy node may contain many different directed links to other nodes.  In Diplomacy, those links are called edges, in TileLink, they're called links. 
 
+Inside the definition of the RocketTile class, you can see that several Node val are created inside the class:
+https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L43
+
 ### References
 
 1. Henry Cook, Wesley Terpstra, and Yunsup Lee. 2017. *[Diplomatic Design Patterns: A TileLink Case Study](https://carrv.github.io/2017/slides/cook-diplomacy-carrv2017-slides.pdf)*. In Proceedings of First Workshop on Computer Architecture Research with RISC-V, Boston, MA USA, October 2017 (CARRV’17), 7 pages

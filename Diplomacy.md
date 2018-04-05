@@ -34,6 +34,24 @@ Within a link, TileLink contains five logical channels, which correspond to the 
 
 TileLink provides formally-verifiable deadlock freedom for any SoC consisting of compliant network and endpoint implementations.
 
+## Diplomacy in RocketTile
+
+Rocket tile interface nodes: [tile/RocketTile.scala:43](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L43)
+
+RocketTile is a LazyModule, the actual implementation is instantiated [tile/RocketTile.scala:95](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L95)
+
+Core instantiation: [tile/RocketTile.scala:103](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L103)
+
+For practical purposes, in order to modify the implementation of the module, you’ll typically want to modify the implementation module (LazyModuleImp / BaseTileModuleImp / etc). You can see above that the implementation of the core is done in line 103, which is inside the BaseTileModuleImp.
+
+LazyModule (diplomacy) -- LazyModule is outer -- then inside is an implementation -- diplomacy negotiates between  
+
+In Diplomacy language, the RocketTile is a node.  In TileLink language RocketTile is also an agent (a TileLink agent is semantically equivalent to a Diplomacy graph node).  A Diplomacy node may contain many different directed links to other nodes.  In Diplomacy, those links are called edges, in TileLink, they're called links. 
+
+Inside the definition of the RocketTile class, you can see that several Node val are created inside the class:
+https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L43
+
+
 ### Design Patterns
 
 #### 1. DRY - Do Not Repeat Yourself
@@ -57,23 +75,6 @@ encompassing certain transformations on an extant diplomatic graph are guarantee
 1. **hierarchical composition** - can swap out any node of the diplomatic graph for an entirely new subgraph that maintains the same properties at its inward and/or outward attachment points.
 
 Additional simple example may be found in [3].
-
-## Diplomacy in RocketTile
-
-Rocket tile interface nodes: [tile/RocketTile.scala:43](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L43)
-
-RocketTile is a LazyModule, the actual implementation is instantiated [tile/RocketTile.scala:95](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L95)
-
-Core instantiation: [tile/RocketTile.scala:103](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L103)
-
-For practical purposes, in order to modify the implementation of the module, you’ll typically want to modify the implementation module (LazyModuleImp / BaseTileModuleImp / etc). You can see above that the implementation of the core is done in line 103, which is inside the BaseTileModuleImp.
-
-LazyModule (diplomacy) -- LazyModule is outer -- then inside is an implementation -- diplomacy negotiates between  
-
-In Diplomacy language, the RocketTile is a node.  In TileLink language RocketTile is also an agent (a TileLink agent is semantically equivalent to a Diplomacy graph node).  A Diplomacy node may contain many different directed links to other nodes.  In Diplomacy, those links are called edges, in TileLink, they're called links. 
-
-Inside the definition of the RocketTile class, you can see that several Node val are created inside the class:
-https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L43
 
 ### References
 

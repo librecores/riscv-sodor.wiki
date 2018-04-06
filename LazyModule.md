@@ -41,12 +41,9 @@ Looking at this example, it seems that objects like `Demo` themselves behave lik
 More detailed explanation of `lazy val` usage in Scala examples may be found [here](https://www.scala-exercises.org/scala_tutorial/lazy_evaluation).
 
 ### LazyModule
+LazyModules leverage the Lazy val concept, extending it to Chisel Modules.  The reason is that the parameterization system needs to do computation before it figures out the interface to a particular module.  For example the interface to RocketTile changes dramatically based on what parameter choices are made.  The Diplomacy system is responsible for figuring out the interfaces.  So, it needs to run for a bit before initializing RocketTile..  but..  the scala language needs a place holder, that is created when the language initializes!  Hence, LazyModule splits things into two pieces.  Once piece is the placeholder class, that initializes when the program starts.. and the second piece is an internal module that initializes after Diplomacy has figured out its interface.
 
-`LazyModule` is an abstract class of `rocket-chip` defined as:
-```scala
-abstract class LazyModule()(implicit val p: Parameters) {
-```
-Its complete code is contained in `LazyModule.scala` found [here](https://github.com/freechipsproject/rocket-chip/blob/master/src/main/scala/diplomacy/LazyModule.scala)
+`LazyModule` is an abstract class of `rocket-chip` whose complete code is contained in `LazyModule.scala` found [here](https://github.com/freechipsproject/rocket-chip/blob/master/src/main/scala/diplomacy/LazyModule.scala)
 
 **`LazyModule` represents the base for [`diplomacy`](Diplomacy) and cake pattern, as this abstract class is a module generator that allows postponed (*lazy*) module elaboration [3].**
 

@@ -1,6 +1,6 @@
 ### Lazy `val` in Scala
 
-You can use pre-initialized fields to simulate precisely the initialization behavior of class constructor arguments. Sometimes, however, you might prefer to let the system itself sort out how things should be initialized. This can be achieved by making your `val` definitions lazy. If you prefix a `val` definition with a `lazy` modifier, the initializing expression on the right-hand side will **only be evaluated the first time** the `val` **is used**.
+Sometimes you might want to let the system sort out how things should be initialized late in the run, after other things have been computed already. This can be achieved by making your `val` definitions lazy. If you prefix a `val` definition with a `lazy` modifier, the initializing expression on the right-hand side will **only be evaluated at the time** the `val` **is used** (which can be long after the system was initialized and after other computation has completed, such as computation that figured out how you want to initialize the value).
 
 For an example, define an object `Demo` with a `val` as follows:
 

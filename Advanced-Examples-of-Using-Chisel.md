@@ -30,6 +30,9 @@ These examples have been taken from Sodor code, and from Rocket Chip code
 
 [[Parameterization]] as used in Sodor and Rocket Chip
 
+Scala things that show up in Diplomacy:
+[[case class]]  [[final]]
+
 [[Mixins]]
 
 [[Diplomacy]]

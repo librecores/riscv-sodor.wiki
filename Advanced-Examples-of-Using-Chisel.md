@@ -33,7 +33,7 @@ These examples have been taken from Sodor code, and from Rocket Chip code
 Scala things that show up in Diplomacy:
 [[case class]] -- [[final]] -- [[Option]]
 
-[[Mixins]]
+[[trait, with, Mixins]]
 
 [[Diplomacy]]
 

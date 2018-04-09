@@ -16,7 +16,7 @@ from `RocketTiles.scala`, lines: 17-18 & 20
     btb: Option[BTBParams] = Some(BTBParams()),
 ```
 
-###Options for Parameters with Defaults
+## Options for Parameters with Defaults
 When objects or functions have a lot of parameters, it can be tedious and error-prone to fully specify them all the time. In module 1, you were introduced to named arguments and parameter defaults. Sometimes, a parameter doesn't have a good default value. Option can be used with a default value of None in these situations.
 
 **Example: Optional Reset**

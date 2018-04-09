@@ -1,11 +1,11 @@
 # Description
 
-Sometimes when designing an inheritance hierarchy, you want to ensure that a member cannot be overridden by subclasses. In Scala, as in Java, you do this by adding a final modifier to the member. You may also at times want to ensure that an entire class not be subclassed. To do this you simply declare the entire class final by adding a
-final modifier to the class declaration.
+Final on a function prevents it from being overridden.
+Final on a class prevents it from being subclassed.
 
 # Examples
 
-From `Resources.scala` lines 10-15:
+From `Resources.scala` lines 10-15 -- these cannot be subclasses:
 
 ```scala
 final case class ResourceAddress(address: Seq[AddressSet], r: Boolean, w: Boolean, x: Boolean, c: Boolean) extends ResourceValue

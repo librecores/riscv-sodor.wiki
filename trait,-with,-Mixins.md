@@ -2,7 +2,7 @@
 
 Mixin is a class that contains methods for use by other classes without having to be the parent class of those other classes. Mixins are sometimes described as being "included" rather than "inherited".
 
-Mixins use the "trait" keyword and the "with" keyword.  The thing you want included is declared using "trait" keyword, and then included using "with" keyword.. see examples below.
+Mixins generally use the "trait" keyword and the "with" keyword.  The thing you want included is declared using "trait" keyword, and then included using "with" keyword.. (However, once you have created at trait, you can still use "extends" to inherit that trait as the superclass.) see examples below.
 
 Mixins are a language concept that allows a programmer to inject some code into a class. Mixin programming is a style of software development, in which units of functionality are created in a class and then mixed in with other classes.
 
@@ -92,6 +92,8 @@ object StringIteratorTest extends App {
 The new class `RichStringIter` has `StringIterator` as a superclass and `RichIterator` as a mixin.
 
 With single inheritance we would not be able to achieve this level of flexibility.
+
+more on Mixins, traits, with, and extends: https://www.artima.com/pins1ed/traits.html
 
 ### Examples in Rocket code
 

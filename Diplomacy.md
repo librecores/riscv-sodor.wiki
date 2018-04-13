@@ -1,5 +1,6 @@
 
 Copied from [Main Diplomacy Page](http://www.lowrisc.org/docs/diplomacy/)
+Carv paper is also good (https://carrv.github.io/2017/papers/cook-diplomacy-carrv2017.pdf)
 
 ### Intro
 

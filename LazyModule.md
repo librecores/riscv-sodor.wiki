@@ -1,8 +1,13 @@
+## Intro
+A LazyModule was created to decouple the point in the code where a circuit element is instantiated, from the point in the code where the constructor is called and that instance is actually built.  The reason for the delay is that it gives a chance for other calculations to happen, which fill in the parameters that are passed to the constructor.
+
+LazyModule is built on top of Scala's Lazy val mechanism:
+
 ### Lazy `val` in Scala
 
-Sometimes you might want to let the system sort out how things should be initialized late in the run, after other things have been computed already. This can be achieved by making your `val` definitions lazy. If you prefix a `val` definition with a `lazy` modifier, the initializing expression on the right-hand side will **only be evaluated at the time** the `val` **is used** (which can be long after the system was initialized and after other computation has completed, such as computation that figured out how you want to initialize the value).
+If you put `lazy` in front of a `val` definition, the initializing expression on the right-hand side will **only be evaluated at the time** the `val` **is used** (which can be long after the system was initialized and after other computation has completed, such as computation that figured out how you want to initialize the value).
 
-For an example, define an object `Demo` with a `val` as follows:
+To show the difference, start with example of normal initialization:
 
 ```scala
 object Demo {
@@ -14,14 +19,15 @@ Now, first refer to `Demo`, then to `Demo.x`:
 ```scala
 >Demo
 initializing x
+
 res3: Demo.type = Demo$@2129a843
 Chapter 20 · Abstract Members
 >Demo.x
 res4: String = done
 ```
-As you can see, the moment you use `Demo`, its `x` field becomes initialized.
+The "initializing x" shows that as soon as you create `Demo`, all it's internal `val`s are also created.  The `x` field was initialed at the same point as Demo was initialized. 
 
-The initialization of `x` forms part of the initialization of Demo. The situation changes, however, if you define the `x` field to be lazy:
+Now, see how it's different if `x` is lazy:
 ```scala
 object Demo {
     lazy val x = { println("initializing x"); "done" }
@@ -34,14 +40,12 @@ initializing x
 res6: String = done
 ```
 
-Now, initializing Demo does not involve initializing `x`. The initialization of `x` will be deferred until the first time `x` is used. This is similar to the situation where `x` is defined as a parameterless method, using a `def`. However, unlike a `def`, a `lazy val` is **never evaluated more than once**. In fact, after the first evaluation of a `lazy val` the result of the evaluation is stored, to be reused when the same `val` is used subsequently.
+Aha, when Demo is initialized, nothing happens with `x`! Only when you try to get the value of `x`, does `x` actually get created. Note that a `lazy val` is **never evaluated more than once**. After the first evaluation of a `lazy val` the result of the evaluation is stored, to be reused when the same `val` is used subsequently.
 
-Looking at this example, it seems that objects like `Demo` themselves behave like `lazy val`s, in that they are also initialized on demand, the first time they are used. This is correct. In fact an object definition can be seen as a shorthand for the definition of a `lazy val` with an anonymous class that describes the object’s contents.
-
-More detailed explanation of `lazy val` usage in Scala examples may be found [here](https://www.scala-exercises.org/scala_tutorial/lazy_evaluation).
+More detailed explanations of `lazy val` usage in Scala, and examples, may be found [here](https://www.scala-exercises.org/scala_tutorial/lazy_evaluation).
 
 ### LazyModule
-LazyModules leverage the Lazy val concept, extending it to Chisel Modules.  The reason is that the parameterization system needs to do computation before it figures out the interface to a particular module.  For example the interface to RocketTile changes dramatically based on what parameter choices are made.  The Diplomacy system is responsible for figuring out the interfaces.  So, it needs to run for a bit before initializing RocketTile..  but..  the scala language needs a place holder, that is created when the language initializes!  Hence, LazyModule splits things into two pieces.  Once piece is the placeholder class, that initializes when the program starts.. and the second piece is an internal module that initializes after Diplomacy has figured out its interface.
+LazyModule leverages the Lazy val concept, extending it to Chisel Modules.  The reason is that the parameterization system needs to do computation before it figures out the interface to a particular module.  For example the interface to RocketTile changes dramatically based on what parameter choices are made, and those parameters are not fully known at the point a RockeTile instance is created via "val rTile = RocketTile()".   needs to run for a bit before initializing RocketTile..  but..  the scala language needs a place holder, that is created when the language initializes!  Hence, LazyModule splits things into two pieces.  Once piece is the placeholder class, that initializes when the program starts.. and the second piece is an internal module that initializes after Diplomacy has figured out its interface.
 
 `LazyModule` is an abstract class of `rocket-chip` whose complete code is contained in `LazyModule.scala` found [here](https://github.com/freechipsproject/rocket-chip/blob/master/src/main/scala/diplomacy/LazyModule.scala)
 

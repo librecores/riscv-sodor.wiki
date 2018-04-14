@@ -1,12 +1,12 @@
 Rocket Chip code employs some advanced programming techniques.  The goal of the techniques is to implement a powerful parameterization system, that can easily change sizes of buses, change number of connections going to or from circuit elements, and so forth.
 
 The team behind Rocket Chip chose to do this with four inter-related code patterns:
-* Mixins
-* LazyModule
+* [Mixins](https://github.com/librecores/riscv-sodor/wiki/trait%2C-with%2C-Mixins)
+* [[LazyModule]]
 * Cake Pattern
 * Diplomacy 
 
-Mixins and LazyModule are basic plumbing mechanisms.
+[Mixins](https://github.com/librecores/riscv-sodor/wiki/trait%2C-with%2C-Mixins) and [[LazyModule]] are basic plumbing mechanisms.
 
 I’ll explain the base mechanics and work up.
 

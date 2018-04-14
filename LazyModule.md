@@ -1,5 +1,5 @@
 ## Intro
-A LazyModule was created to decouple the point in the code where a circuit element is instantiated, from the point in the code where the constructor is called and that instance is actually built.  The reason for the delay is that it gives a chance for other calculations to happen, which fill in the parameters that are passed to the constructor.
+The LazyModule construct was created to decouple the point in the code where a circuit element is instantiated, from the point in the code where the constructor is called and that instance is actually built.  The reason for the delay is that it gives a chance for other calculations to happen, which fill in the parameters that are passed to the constructor.
 
 LazyModule is built on top of Scala's Lazy val mechanism:
 

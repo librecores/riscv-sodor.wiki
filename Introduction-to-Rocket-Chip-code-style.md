@@ -1,33 +1,32 @@
+## Rocket Chip Code Techniques
+
 Rocket Chip code employs some advanced programming techniques.  The goal of the techniques is to implement a powerful parameterization system, that can easily change sizes of buses, change number of connections going to or from circuit elements, and so forth.
 
 The team behind Rocket Chip chose to do this with four inter-related code patterns:
 * [Mixins](https://github.com/librecores/riscv-sodor/wiki/trait%2C-with%2C-Mixins)
 * [[LazyModule]]
-* Cake Pattern
-* Diplomacy 
+* [[Cake pattern]]
+* [[Diplomacy]] 
 
-[Mixins](https://github.com/librecores/riscv-sodor/wiki/trait%2C-with%2C-Mixins) and [[LazyModule]] are basic plumbing mechanisms.
-
-I’ll explain the base mechanics and work up.
-
-So, Mixins and LazyModule are base mechanics -- plumbing
-Then Cake Pattern is a layer above those two.  The Cake Pattern is how code gets connected together -- it is like plumbing in the code space.  The way that a circuit ends up wired to another circuit, involves using the Cake pattern.  It can be used on its own, but is required (I believe) for Diplomacy.
+So, [Mixins](https://github.com/librecores/riscv-sodor/wiki/trait%2C-with%2C-Mixins) and [[LazyModule]] are base mechanics.  Then Cake Pattern is a layer above those two.  The Cake Pattern is how code gets connected together -- it is like plumbing in the code space.  The way that a circuit ends up wired to another circuit, involves using the Cake pattern.  It can be used on its own, but is required (I believe) for Diplomacy.
 Lastly, Diplomacy is a massive package of infrastructure, which is all about TileLink -- it’s the way that buses get interconnected in the on-chip network -- so connecting core to memory controller, and so on.
 
-==
-Mixins and Lazy Module -- should I go into those?
+I'll give a brief explanation of each of these, then show how they interrelate.  The individual pages are available for reference and more detail.
 
-Okay, there are wiki pages for those, now:
-https://github.com/librecores/riscv-sodor/wiki/trait%2C-with%2C-Mixins
+### Mixins and Lazy Module
 
-So, a “mixin” is a form of inheritance -- it’s how you get multiple inheritance in Scala
-Great :-)   Define a Trait, and “with” to inherit.
+A “mixin” is a form of inheritance -- it’s how you get multiple inheritance in Scala.  To create a mixin, use the "extends" keyword for the first thing to inherit, and then use “with” keyword to inherit more things.  However, there's a special form of class, called a "trait", whose constructor takes no parameters -- "with" can only be used to inherit "trait"s.
 
-Okay, this page needs updating, badly :-)
-So, LazyModule is a pattern that is tightly coupled to the Cake pattern..  So I’ll just start talking about Cake pattern and introduce LazyModule as part of that..
-
-The basic idea of LazyModule is that you don’t actually create the instance until the instance is _used_  so, that gives you time to _calculate_ the parameters to pass.  In other words, inside a class’s constructor, call it Class A, you can say “val foo = LazyModule( some_params )”.  And this will _only_ create a place holder.   Then, later in the code, in some other place, make an instance of the class A: say “val bar = new A()”
-And then, later, do “bar.foo := “  to wire up the foo..  That foo was lazy..  So, it is only at the point that wiring happens that the constructor for foo is called.  So, it is only at the point of wiring it up that the parameters to foo are accessed..  Which means you have all the time between constructing bar and accessing foo to calculate the actual parameters that you want to pass in to foo!   The construction and wiring can be in widely separated places, with a lot of stuff happening between.
+Next, LazyModule is a pattern that is tightly coupled to the Cake pattern.  The basic idea of LazyModule is that you don’t actually create the instance until the instance is _used_.  So, that gives you time to _calculate_ the parameters to pass.  In other words, inside a class’s constructor, call it Class A, you can say: ```val foo = LazyModule( some_params )``` and this will _only_ create a place holder.  Later, when you try to read the value of  foo or wire foo to something else, that is when the constructor is called that actually creates foo.
+Like this:
+```
+class A( paramsA ) 
+{  ...
+   Lazy val foo = new Circuit( paramsA )
+   ...
+}
+```
+Then somewhere else: ```val bar = new A( someParams )```  And then, later, do ```bar.foo := ```  to wire up the foo.  That foo was lazy..  So, it is only at the point that wiring happens that the constructor for foo is called.  So, it is only at the point of wiring it up that the parameters to foo are accessed..  Which means you have all the time between constructing bar and accessing foo to calculate the actual parameters that you want to pass in to foo!   The construction and wiring can be in widely separated places, with a lot of stuff happening between.
 
 ==
 So, now, that is the basis underneath Cake Pattern.  What Cake does is make “twins” -- an outer twin and an inner twin..  In this version is also has a “bundle”

@@ -1,6 +1,12 @@
 
 Copied from [Main Diplomacy Page](http://www.lowrisc.org/docs/diplomacy/)
-Carv paper is also good (https://carrv.github.io/2017/papers/cook-diplomacy-carrv2017.pdf)
+Carrv paper is also good (https://carrv.github.io/2017/papers/cook-diplomacy-carrv2017.pdf)
+
+In Diplomacy, the main thing you see as a user is the cacke pattern, with outer twin, inner twin, and bundle -- the part of Diplomacy that calculates parameter values is hidden..  the only thing we need to be careful about when we modify the Rocket code is to trace out the mixin pattern -- most often change is going to be modifying the bundle (part of cake pattern) that de
+
+are a lot of .bundlein and .bundleout
+
+If you're in the inner twin and want to access a TileLink node in the outer twin, then need to be sure to add .bundlein/.bundleout to the cake pattern bundle (but the bundle technically belongs to the inner twin) 
 
 ### Intro
 

@@ -33,6 +33,8 @@ These examples have been taken from Sodor code, and from Rocket Chip code
 Scala things that show up in Diplomacy:
 [[case class]] -- [[final]] -- [[Option]] -- [[Trait, Sealed, and Multiple Inheritance]] -- [[trait, with, Mixins]]
 
+[[Introduction to Rocket Chip code style]]
+
 [[Diplomacy]]
 
 [[Cake pattern]]

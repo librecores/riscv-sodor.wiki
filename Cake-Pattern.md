@@ -2,11 +2,11 @@
 
 The Cake Pattern was chosen as the main method for constructing circuits in Rocket Chip.  The prime example is RocketTile.  Here, the various pieces, such as integer pipeline, icache, dcache, and so forth, are "mixed in" according to the Cake Pattern.
 
-The LazyModule and Mixins are the base underneath Cake Pattern.  What Cake does is make “twins” -- an outer twin and an inner twin..  In the June 2017 version we discuss here, there is also a “bundle”
+The [[LazyModule]] and [Mixins](https://github.com/librecores/riscv-sodor/wiki/trait%2C-with%2C-Mixins) are the base underneath Cake Pattern.  What Cake does is make “twins” -- an outer twin and an inner twin..  There is also a “bundle” in the June 2017 version we discuss here.
 
 The term `twin` is actually non-standard, we're using it because we need an easy name, when talking about these things.  And they always have to be in pairs.. so “twin” is a natural word to use.. 
 
-The twins are connected together in an inheritance graph.  In the case of RocketTile, the way that circuit elements get pulled into the tile is by inheriting the circuit code, via the Cake Pattern.  It ends up being pretty straight forward once you see the elements of the pattern.
+The twins are connected together in an inheritance graph.  In the case of RocketTile, the way that circuit elements get pulled into the tile is by inheriting the circuit code. (this method of using inheritance is the essence of the Cake Pattern).  It ends up being pretty straight forward once you see the elements of the pattern.
 
 Here’s some code:
 class RocketTile(val rocketParams: RocketTileParams, val hartid: Int)(implicit p: Parameters) extends BaseTile(rocketParams)(p)

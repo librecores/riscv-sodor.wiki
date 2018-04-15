@@ -1,6 +1,7 @@
 
-Copied from [Main Diplomacy Page](http://www.lowrisc.org/docs/diplomacy/)
-Carrv paper is also good (https://carrv.github.io/2017/papers/cook-diplomacy-carrv2017.pdf)
+This is based on the [Main Diplomacy Page](http://www.lowrisc.org/docs/diplomacy/)
+
+There is a Carrv paper that adds more high level philosophy and internal design (https://carrv.github.io/2017/papers/cook-diplomacy-carrv2017.pdf)
 
 ### Intro
 

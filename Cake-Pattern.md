@@ -9,12 +9,13 @@ The term `twin` is actually non-standard, we're using it because we need an easy
 The twins are connected together in an inheritance graph.  In the case of RocketTile, the way that circuit elements get pulled into the tile is by inheriting the circuit code. (this method of using inheritance is the essence of the Cake Pattern).  It ends up being pretty straight forward once you see the elements of the pattern.
 
 Here’s some code:
+```scala
 class RocketTile(val rocketParams: RocketTileParams, val hartid: Int)(implicit p: Parameters) extends BaseTile(rocketParams)(p)
     with HasLazyRoCC  // implies CanHaveSharedFPU with CanHavePTW with HasHellaCache
     with CanHaveScratchpad { // implies CanHavePTW with HasHellaCache with HasICacheFrontend
-
-So, HasLazyRoCC is a cake outer twin, and CanHaveScratchpad is also an outer twin.
-RocketTile itself, is also an outer twin!
+```
+So, `HasLazyRoCC` is a cake outer twin, and `CanHaveScratchpad` is also an outer twin.
+`RocketTile` itself, is also an outer twin!
 
 Mixing these twins in is how circuit code gets placed inside a RocketTile.
 

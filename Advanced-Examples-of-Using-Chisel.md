@@ -1,22 +1,5 @@
 Now that the basics are covered, we take examples directly from Sodor and Rocket Chip code, and explain them, here.  This is a live wiki, continually expanding.  
 
-## Asking a question
-
-There is a Hangout dedicated to this learning journey.  Each Saturday we make a point of being live, to ask and answer Chisel questions.  https://hangouts.google.com/?action=group&key=qOKQrvMjplnJAC133&pli=1
-
-If you come across an example that you would like to ask about, do this:
-
-1. Use the web interface to browse the code, to the line that you want to ask about.
-2. move the mouse to the left, and click on the line number.  This will make a "..." appear.
-3. use the mouse to expand the "..." and choose "copy permalink".
-4. Decide whether you want to ask on the Hangout, or Stackoverflow, or just paste to the Suggestions page.
-   1. if hangout, go to link above, and ask -- paste the permalink and maybe a snippet of the code if it's simple code
-   2. If suggestions page, make a page for yourself (can make it "anonymous X" or use your name)  then paste question to the new page
-   3. if stackoverflow, go to https://stackoverflow.com/ and click "ask question" then type title that gives a hint about the code
-      1. In the body, say a bit about the context and paste the permalink.
-      2. It is very important to add the right tags to the questions.  At the bottom of the quesiton, in the entry box, type "chisel" to add it, and then "riscv" to add that tag too.
-      3. someone who monitors those tags will post an answer.  Alert us that the question has been asked, by pasting a link to the question on the [[suggestions for improvement to Learning Journey]] page.  Someone who supports this wiki will turn that answer into a new wiki page.
-
 
 ## Advanced examples of chisel usage
 
@@ -46,6 +29,24 @@ Scala things that show up in Diplomacy:
 [Outside site with helpful info about Rocket code](https://github.com/cnrv/rocket-chip-read)
 
 Comments on [[challenges of Object Oriented style]] of writing hardware definitions
+
+## Asking a question
+
+There is a Hangout dedicated to this learning journey.  Each Saturday we make a point of being live, to ask and answer Chisel questions.  https://hangouts.google.com/?action=group&key=qOKQrvMjplnJAC133&pli=1
+
+If you come across an example that you would like to ask about, do this:
+
+1. Use the web interface to browse the code, to the line that you want to ask about.
+2. move the mouse to the left, and click on the line number.  This will make a "..." appear.
+3. use the mouse to expand the "..." and choose "copy permalink".
+4. Decide whether you want to ask on the Hangout, or Stackoverflow, or just paste to the Suggestions page.
+   1. if hangout, go to link above, and ask -- paste the permalink and maybe a snippet of the code if it's simple code
+   2. If suggestions page, make a page for yourself (can make it "anonymous X" or use your name)  then paste question to the new page
+   3. if stackoverflow, go to https://stackoverflow.com/ and click "ask question" then type title that gives a hint about the code
+      1. In the body, say a bit about the context and paste the permalink.
+      2. It is very important to add the right tags to the questions.  At the bottom of the quesiton, in the entry box, type "chisel" to add it, and then "riscv" to add that tag too.
+      3. someone who monitors those tags will post an answer.  Alert us that the question has been asked, by pasting a link to the question on the [[suggestions for improvement to Learning Journey]] page.  Someone who supports this wiki will turn that answer into a new wiki page.
+
 
 ## Rocket Related Things
 [[Glossary of terms used in Rocket code]]

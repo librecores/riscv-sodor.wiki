@@ -7,7 +7,7 @@ There is a Carrv paper that adds more high level philosophy and internal design 
 
 Diplomacy is for top level interconnect of the major pieces of a chip, usually with TileLink or AXI buses.
 
-In Diplomacy, the main thing you see as a user is the [[Cake pattern]], with outer twin, inner twin, and bundle -- the part of Diplomacy that calculates parameter values is hidden.  When modifying the circuits in Rocket Chip, the main thing to be careful about is to trace out the "cake" graph of [mixin](https://github.com/librecores/riscv-sodor/wiki/trait%2C-with%2C-Mixins)s.  As a modifier of the circuit, you'll most likely want to keep the current interfaces to TileLink2 and AXI, which is the point at which Diplomacy comes into play.  So find those within the cake iheritance graph, and make changes beneath those interfaces.
+In Diplomacy, the main thing you see as a user is the [[Cake pattern]], with outer twin, inner twin, and bundle -- the part of Diplomacy that calculates parameter values is hidden.  When modifying the circuits in Rocket Chip, the main thing to be careful about is to trace out the "cake" graph of [mixin](https://github.com/librecores/riscv-sodor/wiki/trait%2C-with%2C-Mixins)s.  As a modifier of the circuit, you'll most likely want to maintain the current interfaces to TileLink2 and AXI, which is the point at which Diplomacy comes into play.  So find those within the cake iheritance graph, and make changes beneath those interfaces.
 
 ### Background
 

@@ -10,13 +10,14 @@ val prodP1_reg    = Reg(UInt(0))
 
 it is initialized to zero, but no width is given.
 
+Then used in this fashion:
+```scala
+prodP1_reg   := Cat(Fill(1, UInt(0)), op1(part1Size-1, 0)) + Cat(Fill(1, UInt(0)), accum(part1Size-1, 0))
+```
+
 that works fine with Chisel 2
 
-However, with the new environment, the width of prodP1_reg is only one bit
-
-which cause functionality and compiling problems
-
-And I had to set the width explicitly for those registers.
+However, with the new environment, the width of prodP1_reg is only one bit, which cause functionality and compiling problems.  I had to set the width explicitly for those registers.
 
 val prodP1_reg    = Reg(UInt(0, part1Size+1))
 

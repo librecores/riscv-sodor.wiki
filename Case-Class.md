@@ -22,3 +22,10 @@ case class RocketTileParams(
     dataScratchpadBytes: Int = 0) extends TileParams {
     ...
 ```
+Which is used this way:
+```scala
+class RocketTile(val rocketParams: RocketTileParams, val hartid: Int)(implicit p: Parameters) extends BaseTile(rocketParams)(p)
+    ...
+      val m = if (rocketParams.core.mulDiv.nonEmpty) "m" else ""
+    ...
+```

@@ -1,5 +1,5 @@
 ## Intro
-The LazyModule construct was created to decouple the point in the code where a circuit element is instantiated, from the point in the code where the constructor is called and that instance is actually built.  The reason for the delay is that it gives a chance for other calculations to happen, which fill in the parameters that are passed to the constructor.
+The LazyModule construct was created as a way to decouple the point in the code where a circuit element is instantiated, from the point in the code where the constructor is called and that instance is actually built.  The reason for the delay is that it gives a chance for other calculations to happen, which fill in the parameters that are passed to the constructor.
 
 LazyModule is built on top of Scala's Lazy val mechanism:
 
@@ -25,7 +25,7 @@ Chapter 20 · Abstract Members
 >Demo.x
 res4: String = done
 ```
-The "initializing x" shows that as soon as you create `Demo`, all it's internal `val`s are also created.  The `x` field was initialed at the same point as Demo was initialized. 
+The "initializing x" shows that as soon as you create `Demo`, all it's internal `val`s are also created.  The `x` field was initialized at the same point as Demo was initialized. 
 
 Now, see how it's different if `x` is lazy:
 ```scala
@@ -45,13 +45,13 @@ Aha, when Demo is initialized, nothing happens with `x`! Only when you try to ge
 More detailed explanations of `lazy val` usage in Scala, and examples, may be found [here](https://www.scala-exercises.org/scala_tutorial/lazy_evaluation).
 
 ### LazyModule
-LazyModule leverages the Lazy val concept, extending it to Chisel Modules.  The reason is that the parameterization system needs to do computation before it figures out the interface to a particular module.  For example the interface to RocketTile changes dramatically based on what parameter choices are made, and those parameters are not fully known at the point a RockeTile instance is created via "val rTile = RocketTile()".   needs to run for a bit before initializing RocketTile..  but..  the scala language needs a place holder, that is created when the language initializes!  Hence, LazyModule splits things into two pieces.  Once piece is the placeholder class, that initializes when the program starts.. and the second piece is an internal module that initializes after Diplomacy has figured out its interface.
+LazyModule leverages the Lazy val concept, extending it to Chisel Modules.  The reason is that the parameterization system needs to do computation before it figures out the interface to a particular module.  For example the interface to RocketTile changes dramatically based on what parameter choices are made, and those parameters are not fully known at the point a RockeTile instance is created. 
 
-`LazyModule` is an abstract class of `rocket-chip` whose complete code is contained in `LazyModule.scala` found [here](https://github.com/freechipsproject/rocket-chip/blob/master/src/main/scala/diplomacy/LazyModule.scala)
+However, `LazyModule` is normally not used in isolation.  Rather, it's most often used as the base for the [`cake pattern`](Cake pattern), which is the main mechanism for connecting circuits together in Rocket Chip.  The Cake pattern is also the base for [`diplomacy`](Diplomacy) [3], which is how chip level elements are wired together, such as through TileLink, AXI4, and other and on-chip networks.
 
-**`LazyModule` represents the base for [`diplomacy`](Diplomacy) and cake pattern, as this abstract class is a module generator that allows postponed (*lazy*) module elaboration [3].**
+As anticipated, instances of classes that inherit from `LazyModule` have their constructor delayed until the instance is used in some way.
 
-Classes children of `LazyModule` are classes that are instantiated only when they are accessed for the first time.
+Due to inheritance, a very large number of classes defined in Rocket end up being LazyModules.
 
 Here are examples found in `RocketTile.scala`:
 
@@ -72,6 +72,8 @@ The point of making modules "lazy" (read: "not instantiated until accessed for t
 RocketTile is a LazyModule, the actual implementation is instantiated [here](https://github.com/freechipsproject/rocket-chip/blob/20a88768560ca810c0dbe79f1a33604268d921c7/src/main/scala/tile/RocketTile.scala#L95)
 
 RocketTile uses [Diplomacy](https://github.com/librecores/riscv-sodor/wiki/Diplomacy)
+
+`LazyModule` is an abstract class of `rocket-chip` whose complete code is contained in `LazyModule.scala` found [here](https://github.com/freechipsproject/rocket-chip/blob/master/src/main/scala/diplomacy/LazyModule.scala)
 
 ### References
 

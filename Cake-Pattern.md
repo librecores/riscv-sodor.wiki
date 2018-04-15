@@ -8,6 +8,7 @@ The term `twin` is actually non-standard, we're using it because we need an easy
 
 The twins are connected together in an inheritance graph.  In the case of RocketTile, the way that circuit elements get pulled into the tile is by inheriting the circuit code. (this method of using inheritance is the essence of the Cake Pattern).  It ends up being pretty straight forward once you see the elements of the pattern.
 
+### Code Illustrating Cake Pattern
 Here’s some code:
 ```scala
 class RocketTile(val rocketParams: RocketTileParams, val hartid: Int)(implicit p: Parameters) extends BaseTile(rocketParams)(p)
@@ -42,6 +43,8 @@ BUT, inside `HasHellaCache` is this:
 This is where an actual circuit is created!
 
 So, that is how a cache gets included inside RocketTile.
+
+### Wiring Circuit Elements
 Separately, that cache has to be wired up..
 
 This wiring happens back inside RocketTile:

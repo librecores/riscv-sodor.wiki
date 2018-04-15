@@ -1,8 +1,10 @@
 # Description
 
-Main purpose of `Option` is to allow the user to use a `match` statement to check Scala types and values.
+A good description of using Option in Chisel is found in the Chisel tutorials [here](https://github.com/ucb-bar/generator-bootcamp/blob/master/3.1_parameters.ipynb).  Just skip down to the section on Option.
 
-Function may be defined in such a way that it returns a value at certain cases, whereas it does not in other cases. Scala mechanism to protect against errors caused by function not returning values is using the `get` method of `Map`. In this case, `get` returns a value of `abstract class Option`, which has two subclasses: `Some` and `None`.
+In a nutshell, Option is a fancy way of handling errors, especially errors that come up when passing parameters, and when applying a map to a list.
+
+Option is mainly used in conjunction with the `get` method of `Map`. In this case, `get` returns a value of `abstract class Option`, which has two subclasses: `Some` and `None`.  Which means, that in the case that the `map` could not be applied, instead of throwing an error, instead it returns an `Option` of subclass `None`.  Then, the code that receives the result of the `map` can check which subclass, and take action in the case of `None`, without any errors being thrown.
 
 
 # Examples

@@ -5,16 +5,8 @@ Now that the basics are covered, we take examples directly from Sodor and Rocket
 
 These examples have been taken from Sodor code, and from Rocket Chip code
 
-[[map function]]  `val misa = BigInt(0) | isa_string.map(x => 1 << (x - 'A')).reduce(_|_)`
-
-[[Tabulate Example]]
-
-[[Black Box Example]]
-
-[[Parameterization]] as used in Sodor and Rocket Chip
-
-Scala things that show up in Diplomacy:
-[[case class]] -- [[final]] -- [[Option]] -- [[Trait, Sealed, and Multiple Inheritance]] -- [[trait, with, Mixins]]
+Scala things that show up in Rocket Chip, Cake Pattern, and Diplomacy:
+[[Trait, Sealed, and Multiple Inheritance]] -|- [[trait, with, Mixins]] -|- [[case class]] -|- [[final]] -|- [[Option]]
 
 [[Introduction to Rocket Chip code style]]
 
@@ -26,7 +18,15 @@ Scala things that show up in Diplomacy:
 
 [[Some Rocket Chip examples]]
 
+[[Parameterization]] as used in Sodor and Rocket Chip
+
 [Outside site with helpful info about Rocket code](https://github.com/cnrv/rocket-chip-read)
+
+[[map function]]  `val misa = BigInt(0) | isa_string.map(x => 1 << (x - 'A')).reduce(_|_)`
+
+[[Tabulate Example]]
+
+[[Black Box Example]]
 
 Comments on [[challenges of Object Oriented style]] of writing hardware definitions
 

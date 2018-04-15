@@ -16,6 +16,8 @@ Scala things that show up in Rocket Chip, Cake Pattern, and Diplomacy:
 
 [[Diplomacy]]
 
+[[TileLink]]
+
 [[Resource]] like `ResourceBinding` `ResourceMap` `ResourceString` aso
 
 [[Some Rocket Chip examples]]

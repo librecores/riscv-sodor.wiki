@@ -1,5 +1,5 @@
 ## Intro
-The LazyModule construct was created as a way to delay calling the constructor until after there's been a chance to calculate the parameters to give it.  LazyModule decouples the point in the code where a circuit element is instantiated, from the point in the code where the constructor is called and that instance is actually built.  The delay gives a chance for other calculations to happen (in Rocket, the other calculations are [[Diplomacy]]), which fill in the parameters that are passed to the constructor.
+The LazyModule construct was created as a way to delay calling the constructor until after there's been a chance to calculate the parameters to give it.  LazyModule decouples the point in the code where a circuit element is instantiated, from the point in the code where the constructor is called and that instance is actually built.  In Rocket, one main driver of this lazy approach is [[Diplomacy]]), which creates the TileLink2 and AXI connections on the chip.  Diplomacy, in turn, is built on top of the [[Cake pattern]]
 
 LazyModule is built on top of Scala's Lazy val mechanism:
 

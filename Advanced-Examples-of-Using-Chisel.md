@@ -10,11 +10,11 @@ Scala things that show up in Rocket Chip, Cake Pattern, and Diplomacy:
 
 [[Introduction to Rocket Chip code style]]
 
-[[Diplomacy]]
+[[LazyModule]]
 
 [[Cake pattern]]
 
-[[LazyModule]]
+[[Diplomacy]]
 
 [[Some Rocket Chip examples]]
 

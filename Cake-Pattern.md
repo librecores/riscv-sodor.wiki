@@ -50,6 +50,19 @@ This wiring happens back inside RocketTile:
 ```
 And that’s how the cake pattern works..
 
+Note that the twins are connected in this way:
+The outer twin always includes an instance of the inner twin, and passes the constructor a reference to the outer twin.  For RocketTile:
+```scala
+class RocketTile ...
+...
+  lazy val module = new RocketTileModule(this)
+```
+
+The inner twin always receives a reference to the outer twin, and it is always named `outer`
+```scala
+class RocketTileModule(outer: RocketTile) ...
+```
+### Diagram of Cake Inheritance Graph in RocketTile
 We’ve created a diagram of the code:
 http://dev1.intensivate.com:8080/intensivate/?https=0#G1w5LD3RJFXGNl2pRhaX_F-cp3cP_5GdMW
 

@@ -22,3 +22,4 @@ val prodP1_reg    = Reg(UInt(0, part1Size+1))
 
 I do not know if this issue is the normal behavior for Chisel 3, or this just due to the complexity of the code
 
+Note that, 2017 version contains the same code. The only difference is the equivalent of prodP1_reg is a wire (not a register.)

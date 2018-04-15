@@ -6,7 +6,7 @@ Now that the basics are covered, we take examples directly from Sodor and Rocket
 These examples have been taken from Sodor code, and from Rocket Chip code
 
 Scala things that show up in Rocket Chip, Cake Pattern, and Diplomacy:
-[[Trait, Sealed, and Multiple Inheritance]] -|- [[trait, with, Mixins]] -|- [[case class]] -|- [[final]] -|- [[Option]] -|- [[match and case]]
+[[Trait, Sealed, and Multiple Inheritance]] -|- [[trait, with, Mixins]] -|- [[case class]] -|- [[final]] -|- [[Option]] -|- [[match and case]] -|- [[Resource]] like ResourceMap ResourceString aso
 
 [[Introduction to Rocket Chip code style]]
 

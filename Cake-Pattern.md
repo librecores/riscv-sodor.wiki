@@ -45,8 +45,9 @@ So, that is how a cache gets included inside RocketTile.
 Separately, that cache has to be wired up..
 
 This wiring happens back inside RocketTile:
+```scala
   dcachePorts += core.io.dmem
-
+```
 And that’s how the cake pattern works..
 
 We’ve created a diagram of the code:

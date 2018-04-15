@@ -56,7 +56,7 @@ http://dev1.intensivate.com:8080/intensivate/?https=0#G1w5LD3RJFXGNl2pRhaX_F-cp3
 This shows the cake pattern linkages:
 * the double lined boxes with sharp edges are outer twins
 * the doubled lined boxes with rounded corners are inner twins
-* the rounded corner single line boxes are actual circuit instantiation code.
+* the single lined boxes with rounded corners are circuit instantiations.
 
 Each arrow corresponds one-to-one with “extends” or “with” keyword
 * The red arrows are for outer twins inheritance

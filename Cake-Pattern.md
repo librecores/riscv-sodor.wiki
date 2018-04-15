@@ -17,7 +17,7 @@ class RocketTile(val rocketParams: RocketTileParams, val hartid: Int)(implicit p
 So, `HasLazyRoCC` is a cake outer twin, and `CanHaveScratchpad` is also an outer twin.
 `RocketTile` itself, is also an outer twin!
 
-Mixing these twins in is how circuit code gets placed inside a RocketTile.
+Mixing these twins in is how circuit code gets placed inside a RocketTile. (By "mixing them in" we mean inheriting them via `with` and `extends`
 
 Here’s one path through the code:
 ```scala

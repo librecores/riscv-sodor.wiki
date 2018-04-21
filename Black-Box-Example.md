@@ -1,4 +1,9 @@
-# Simple Example of Using Black Boxes
+# Black Boxes in Chisel
+As of April 2018, here's how to place a black box inside a lazy module, such inside an inner twin:
+https://github.com/ucb-bar/riscv-boom/pull/74
+
+
+## Simple Example of Using Black Boxes -- ca 2016
 
 A Black Box is a bridge between Chisel code and Verilog or SystemVerilog.  Black boxing is used when some IP is written in Verilog or SystemVerilog would like to include in the Chisel Design.
 

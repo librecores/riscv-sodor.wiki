@@ -38,6 +38,8 @@ Comments on [[challenges of Object Oriented style]] of writing hardware definiti
 
 There is a Hangout dedicated to this learning journey.  Each Saturday we make a point of being live, to ask and answer Chisel questions.  https://hangouts.google.com/?action=group&key=qOKQrvMjplnJAC133&pli=1
 
+Alternatively you can join the gitter channel https://gitter.im/chisel-learn/Lobby
+
 If you come across an example that you would like to ask about, do this:
 
 1. Use the web interface to browse the code, to the line that you want to ask about.

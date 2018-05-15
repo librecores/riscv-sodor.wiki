@@ -27,7 +27,7 @@ It will ask at each step before it performs an action.
 
 Now we see the first running example of Chisel :-) 
 
-inside the directory `chisel-tutorial`:
+inside the directory `learning-journey`:
 
 ```scala
 $ sbt run

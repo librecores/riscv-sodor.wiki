@@ -61,7 +61,7 @@ If you come across an example that you would like to ask about, do this:
 As promised, here are those Chisel documents again. They should make more sense now that you've done some hands-on Chisel coding:
 1. [Chisel 2012 DAC Paper](https://bytebucket.org/intensivate/developer_resources/wiki/docs/chisel-dac2012.pdf?token=8db2611587b9516a6e6e665b261f07014bcfbb65&rev=3276fb9be43e8fdcf0bba9239ecb7300beacffad) Still just skim this, but now some of the code in it should look familiar. The examples on this page will walk through the coding examples in the paper.
 
-2. [Chisel cheatsheet](https://bytebucket.org/intensivate/developer_resources/wiki/docs/chisel-cheatsheet.pdf?token=2b8bf6e4daeeaf58de92e2eebc3a639f2ea9a863&rev=28c8a1d8563ec7bb5d435ffcc59eb058837b0d28) This cheatsheet should start being useful now. Many of the constructs may still be too advanced, but by the end of these examples, you should have seen most of what's in the cheat sheet.
+2. [Chisel3 cheatsheet](https://chisel.eecs.berkeley.edu/doc/chisel-cheatsheet3.pdf) This cheatsheet should start being useful now. Many of the constructs may still be too advanced, but by the end of these examples, you should have seen most of what's in the cheat sheet.
 
 -- break down the line of code
 

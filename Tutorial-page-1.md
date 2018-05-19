@@ -35,31 +35,46 @@ Now that you are more familiar with what your Chisel directory structure contain
 You will notice that file is already filled out for you to perform the well known GCD algorithm and should look like:
 
 ```scala
+// See LICENSE.txt for license details.
 package examples
- 
-import Chisel._ 
- 
-class GCD extends Module { 
-  val io = new Bundle { 
-    val a  = UInt(INPUT,  16) 
-    val b  = UInt(INPUT,  16) 
-    val e  = Bool(INPUT) 
-    val z  = UInt(OUTPUT, 16) 
-    val v  = Bool(OUTPUT) 
-  } 
-  val x  = Reg(UInt()) 
-  val y  = Reg(UInt()) 
-  when   (x > y) { x := x - y } 
-  unless (x > y) { y := y - x } 
-  when (io.e) { x := io.a; y := io.b } 
-  io.z := x 
-  io.v := y === UInt(0) 
+
+import chisel3._
+
+/**
+ * Compute the GCD of 'a' and 'b' using Euclid's algorithm.
+ * To start a computation, load the values into 'a' and 'b' and toggle 'load'
+ * high.
+ * The GCD will be returned in 'out' when 'valid' is high.
+ */
+class GCD extends Module {
+  val io = IO(new Bundle {
+    val a     = Input(UInt(16.W))
+    val b     = Input(UInt(16.W))
+    val load  = Input(Bool())
+    val out   = Output(UInt(16.W))
+    val valid = Output(Bool())
+  })
+  val x = Reg(UInt())
+  val y = Reg(UInt())
+
+  when (io.load) {
+    x := io.a; y := io.b
+  } .otherwise {
+    when (x > y) {
+      x := x - y
+    } .elsewhen (x <= y) {
+      y := y - x
+    }
+  }
+
+  io.out := x
+  io.valid := y === 0.U
 }
 ```
 
-The first thing you will notice is the import Chisel._ declaration; this imports the Chisel library files that allow us to leverage Scala as a hardware construction language. After the import declarations you will see the Scala class definition for the Chisel component you are implementing. You can think of this as almost the same thing as a module declaration in Verilog.
+The first thing you will notice is the import chisel3._ declaration; this imports the chisel3 library files that allow us to leverage Scala as a hardware construction language. After the import declarations you will see the Scala class definition for the Chisel component you are implementing. You can think of this as almost the same thing as a module declaration in Verilog.
 
-Next we see the I/O specification for this component in the val io = new Bundle{...} definition. You will notice that the bundle takes several arguments as part of its construction, each with a specified type (UInt, Bool, etc.), a direction (either INPUT or OUTPUT), and a bit width. If a bit width is not specified, Chisel will infer the appropriate bit width for you (in this case default to 1). The io Bundle is essentially a constructor for the component that we are constructing.
+Next we see the I/O specification for this component in the val io = IO(new Bundle{...}) definition. You will notice that the bundle takes several arguments as part of its construction, each with a specified direction (either Input or Ooutput), type (UInt, Bool, etc.), a and a bit width. If a bit width is not specified, Chisel will infer the appropriate bit width for you (in this case default to 1). The 16.W represents a width of 16 bits. The io Bundle is essentially a constructor for the component that we are constructing.
 
 The next section of code performs the actual GCD computation for the module. The register declarations for x and y tell Chisel to treat x and y as a register of type UInt().
 
@@ -68,9 +83,11 @@ val x = Reg(UInt()) // declares x as UInt register
 val y = Reg(UInt()) // declares y as UInt register
 ```
    
-The `when` statement tells Chisel to perform the operation on a positive clock edge if the condition is true, treating the left hand assignments as synchronous. This is similar to how Verilog uses always @ (posedge clk) to specify synchronous logic.
+The `when` statement is just like if statements in other languages. Depending on whether io.load is true or false, the appropriate block of code is used. If io.load is true, then x := io.a; y := io.b is applied. Otherwise, if io.load is false, then the code followed by .otherwise statement is applied.
 
-Finally we see the output assignments for the computation for io.z and io.v. One particular thing to notice is that, we do not have to specify the width of x and y in this example. This is because Chisel does the bit width inference for you and sets these values to their appropriate widths based on the computation they are storing.
+Note that there isn't any clock nor reset mentioned in this code. This is because the Chisel language automatically handles this for you. The difference between combinational/asynchronous logic assignment for wires and sequential/synchronous logic assignment for registers is specified by assignment operation. Assignment with = is used for combinational logic and assignment with := is used for sequential logic. Thus, the x and y values are updated only on positive edge of the implicitly used clock.
+
+Finally we see the output assignments for the computation for io.out and io.valid. One particular thing to notice is that, we do not have to specify the width of x and y in this example. This is because Chisel does the bit width inference for you and sets these values to their appropriate widths based on the computation they are storing.
 
 ### 2.1.3 Running the Chisel Simulation
 

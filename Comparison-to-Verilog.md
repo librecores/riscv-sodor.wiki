@@ -1,5 +1,5 @@
 
-A few quick examples of Verilog code, and then the equivalent in Chisel. Please do not spend to much time here, especially not in the first pass, rather use this page as a reference as you go along the Learning Journey.
+A few quick examples of Verilog code, and then the equivalent in Chisel. Please do not spend too much time here, especially not in the first pass, rather use this page as a reference as you go along the Learning Journey.
 
 #### Create a module
 

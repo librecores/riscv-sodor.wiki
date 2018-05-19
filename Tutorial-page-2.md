@@ -142,9 +142,9 @@ val z = RegNext(io.x)
 The example above has the same meaning as if we did it the way shown in Tutorial page 1:
 
 ```scala
-// io.x is input of register z that is clocked on positive edge of the clock
+// register z that is clocked on positive edge of the clock
 val z = Reg(UInt())
-
+// input of register z is io.x
 z := io.x
 ```   
 
@@ -237,31 +237,31 @@ Notice that it is not necessary to specify an .otherwise condition as Chisel wil
 
 ### 2.3.3 Register Reset
 
-Chisel allows you to specify a synchronous reset to a certain value by specifying an additional parameter when you first declare them. In our shift register, let’s add a reset capability that resets all the register values to zero synchronously. To do this we need to provide our register declarations a little more information using the init parameter with what value we want on a synchronous reset:
+Chisel allows you to specify a synchronous reset to a certain value by using RegInit and specifying the initial (reset) value as a parameter of the RegInit. In our shift register, let’s add a reset capability that resets all the register values to zero synchronously. To do this we need to provide our register declarations a little more information using the init parameter with what value we want on a synchronous reset:
 
 ```scala
-class ShiftRegister extends Module { 
-  val io = new Bundle { 
-    val in     = UInt(INPUT, 1) 
-    val enable = Bool(INPUT) 
-    val out    = UInt(OUTPUT, 1) 
-  } 
-  // Register reset to zero 
-  val r0 = Reg(init = UInt(0, width = 1)) 
-  val r1 = Reg(init = UInt(0, width = 1)) 
-  val r2 = Reg(init = UInt(0, width = 1)) 
-  val r3 = Reg(init = UInt(0, width = 1)) 
-  when (io.enable) { 
-    r0 := io.in 
-    r1 := r0 
-    r2 := r1 
-    r3 := r2 
-  } 
-  io.out := r3 
+class ResetShiftRegister extends Module {
+  val io = IO(new Bundle {
+    val in    = Input(UInt(4.W))
+    val shift = Input(Bool())
+    val out   = Output(UInt(4.W))
+  })
+  // Register reset to zero
+  val r0 = RegInit(0.U(4.W))
+  val r1 = RegInit(0.U(4.W))
+  val r2 = RegInit(0.U(4.W))
+  val r3 = RegInit(0.U(4.W))
+  when (io.shift) {
+    r0 := io.in
+    r1 := r0
+    r2 := r1
+    r3 := r2
+  }
+  io.out := r3
 }
 ```
  
-Notice that reset value can actually be any value, simply replace the zeros and width to appropriate values.
+Notice that reset value can actually be any value, simply replace the init value (0.U) and width (4.W) to appropriate values.
 
 Chisel also has an implict global reset signal that you can use in a when block. The reset signal is conveniently called reset and does not have to be declared. The shift register using this implict global reset now looks like:
 

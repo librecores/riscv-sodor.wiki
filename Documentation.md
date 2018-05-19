@@ -12,7 +12,7 @@ The following two documents would give some introduction about Chisel and it's u
 1. [Chisel Repository](https://github.com/freechipsproject/chisel3#ubuntu-like-linux) Home of Chisel3, but also a great resource, as the Wiki of this repository is also a [User Guide to Chisel](https://github.com/freechipsproject/chisel3/wiki/Short-Users-Guide-to-Chisel)
 1. [Chisel 2 Cheat-Sheet](https://bytebucket.org/intensivate/developer_resources/wiki/docs/chisel-cheatsheet.pdf?token=2b8bf6e4daeeaf58de92e2eebc3a639f2ea9a863&rev=28c8a1d8563ec7bb5d435ffcc59eb058837b0d28) Just spend 10 to 20 minutes 
 on this, just to see what's there. You may use this while doing the hands on problems.
-1. [Chisel 3 Cheat-Sheet](https://chisel.eecs.berkeley.edu/doc/chisel-testercheatsheet.pdf) Just spend 10 to 20 minutes 
+1. [Chisel 3 Cheat-Sheet](https://chisel.eecs.berkeley.edu/doc/chisel-cheatsheet3.pdf) Just spend 10 to 20 minutes 
 on this, just to see what's there. You may use this while doing the hands on problems.
 1. [Chisel 3 Testing Cheat-Sheet](https://chisel.eecs.berkeley.edu/doc/chisel-testercheatsheet.pdf) Another extremely short and equally useful document. Again, just check what's there, use it once you actually start coding.
 1. [Chisel 3 vs Chisel 2](https://github.com/freechipsproject/chisel3/wiki/Chisel3-vs-Chisel2) Once you get into more depth, this will also become an important issue. For now, while still just starting, skip this.

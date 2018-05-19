@@ -28,4 +28,4 @@ As far as how efficient Chisel is at generating quality circuits -- the jury is 
 More depth on [[efficient circuits generated from Chisel]]
 
 ### Next Step
-[[Setting up Chisel]].
+[[Chisel Versions]].

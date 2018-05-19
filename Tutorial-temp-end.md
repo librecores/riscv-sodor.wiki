@@ -2,7 +2,8 @@
 This is the temporary end of the Tutorial and the Learning Journey, while we work on the rest.
 
 In the meantime, please consider advancing your knowledge through:
-
+* [Chisel3 Tutorial Wiki](https://github.com/ucb-bar/chisel-tutorial/wiki)
+* [freechipsproject Chisel3 Wiki](https://github.com/freechipsproject/chisel3/wiki)
 * [Generator Bootcamp](https://github.com/ucb-bar/generator-bootcamp)
 * [Chisel3 Home Repo](https://github.com/ucb-bar/chisel3)
 * [Chisel3 Tutorial](https://github.com/ucb-bar/chisel-tutorial)

@@ -3,7 +3,6 @@ List of pages (incl reference pages not in the journey)
   * [Suggestions](Suggestions-for-improvement-to-Chisel-Learning-Journey)
   * [[User Experiences]]
 * [[Big Picture]]
-* [[Chisel Versions]]
 * [Background Learning](Prerequisites)
   * [Scala Language](Prerequisites#scala-language)
   * [Programming Paradigm](Prerequisites#programming-paradigm)
@@ -24,6 +23,7 @@ List of pages (incl reference pages not in the journey)
   * [[issue with BlackBox in Chisel 2]]
   * [[efficient circuits generated from Chisel]]
   * [[Parameterization]]
+  * [[Chisel Versions]]
 * Sodor
   * [[Current State of Sodor]]
   * [Directory Structure](directory_structure)

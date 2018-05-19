@@ -85,7 +85,7 @@ val y = Reg(UInt()) // declares y as UInt register
    
 The `when` statement is just like if statements in other languages. Depending on whether io.load is true or false, the appropriate block of code is used. If io.load is true, then x := io.a; y := io.b is applied. Otherwise, if io.load is false, then the code followed by .otherwise statement is applied.
 
-Note that there isn't any clock nor reset mentioned in this code. This is because the Chisel language automatically handles this for you. The difference between combinational/asynchronous logic assignment for wires and sequential/synchronous logic assignment for registers is specified by assignment operation. Assignment with = is used for combinational logic and assignment with := is used for sequential logic. Thus, the x and y values are updated only on positive edge of the implicitly used clock.
+Note that there is no clock mentioned in this code. This is because the Chisel language automatically handles this for you. The difference between combinational/asynchronous logic assignment for wires and sequential/synchronous logic assignment for registers is specified by defining the type of value (val keywork). Values that are defined as Reg (i.e. the x and y values in this example) are updated on positive edge of an implicit clock.
 
 Finally we see the output assignments for the computation for io.out and io.valid. One particular thing to notice is that, we do not have to specify the width of x and y in this example. This is because Chisel does the bit width inference for you and sets these values to their appropriate widths based on the computation they are storing.
 

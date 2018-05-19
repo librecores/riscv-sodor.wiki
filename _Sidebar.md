@@ -3,6 +3,7 @@ List of pages (incl reference pages not in the journey)
   * [Suggestions](Suggestions-for-improvement-to-Chisel-Learning-Journey)
   * [[User Experiences]]
 * [[Big Picture]]
+* [[Chisel Versions]]
 * [Background Learning](Prerequisites)
   * [Scala Language](Prerequisites#scala-language)
   * [Programming Paradigm](Prerequisites#programming-paradigm)

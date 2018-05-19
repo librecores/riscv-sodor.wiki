@@ -2,12 +2,12 @@ A `Bundle` class is used to group together named fields of arbitrary type, but o
 
 ```scala
 ...
-val io = new Bundle {
-        val invalidExc  = Bool(INPUT)   // overrides 'infiniteExc' and 'in'
-        val infiniteExc = Bool(INPUT)   // overrides 'in' except for 'in.sign'
+val io = IO(new Bundle {
+        val invalidExc  = Input(Bool())   // overrides 'infiniteExc' and 'in'
+        val infiniteExc = Input(Bool())   // overrides 'in' except for 'in.sign'
         ...
-        val exceptionFlags = Bits(OUTPUT, 5)
-    }
+        val exceptionFlags = Output(Bits(5.W))
+    })
 ...
 ```
 
@@ -17,28 +17,28 @@ A more concrete example, where module ports are divided in different `Bundle` cl
 
 ```scala
 ...
-    val io = new Bundle {
+    val io = IO(new Bundle {
         val input = Decoupled(new DivRecF64_io).flip
 
         val output = new Bundle {
-            val a = Bits(OUTPUT, 64)
+            val a = Output(Bits(64.W))
             ...
-            val detectTininess = UInt(OUTPUT, 1)
-        }
+            val detectTininess = Output(UInt(1.W))
+        })
 
         val expected = new Bundle {
-            val out = Bits(OUTPUT, 64)
+            val out = Output(Bits(64.W))
             ...
-            val recOut = Bits(OUTPUT, 65)
+            val recOut = Output(Bits(65.W))
         }
 
         val actual = new Bundle {
-            val out = Bits(OUTPUT, 65)
-            val exceptionFlags = Bits(OUTPUT, 5)
+            val out = Output(Bits(65.W))
+            val exceptionFlags = Output(Bits(5.W))
         }
 
-        val check = Bool(OUTPUT)
-        val pass = Bool(OUTPUT)
+        val check = Output(Bool())
+        val pass = Output(Bool())
     }
 ...
 ```

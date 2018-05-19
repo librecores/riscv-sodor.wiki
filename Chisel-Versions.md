@@ -1,5 +1,5 @@
-Since Chisel is relatively a new language, it is still evolving and changing.
-There are 3 versions of Chisel at the moment:
+Since Chisel is relatively a new language, it is constantly evolving and being improved.
+There are 3 main versions of Chisel at the moment:
 * Chisel 1 - not used anymore, only mentioned for historical reasons.
 * Chisel 2 - still used in some parts of our designs.
 * Chisel 3 - the newest version.

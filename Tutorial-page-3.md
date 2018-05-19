@@ -2,34 +2,34 @@
 
 ### 3.1 Chisel Assignments and Reassignments
 
-When you first define a value in Chisel, we use the `=` operator in order to tell Chisel to allocate the value for the first time. On every subsequent reassignment to the value, we must use a `:=` when reassigning the value.
+When you first time define a value in Chisel (i.e. during the val declaration), we use the `=` operator in order to tell Chisel to allocate the value for the first time. On every subsequent reassignment to the value, we must use a `:=` when reassigning the value.
 
-Since we are constructing a digital circuit, the notion of reassignment does not make much sense since connections between circuit nodes only need to be specified once. However, there are some cases when we will need to perform reassignment to a value in Chisel since it is compiled sequentially unlike Verilog. Thus it may be necessary to perform reassignment when a value or connection is not known until later in the Chisel source.
+Since we are constructing a digital circuit, the notion of reassignment does not make much sense since connections between circuit nodes only need to be specified once (at least for structural description of modules, i.e. decomposition of modules into submodules). However, there are some cases when we will need to perform reassignment to a value in Chisel since it is compiled sequentially unlike Verilog. Thus it may be necessary to perform reassignment when a value or connection is not known until later in the Chisel source. In addition to that, reassignment is useful in behavioral description of circuits (e.g. synchronous always blocks in Verilog and processes in VHDL).
 
 A simple example of when reassignment is necessary is in the construction of the top level I/O for your module; the values of the output are not immediately known at the time of declaration.
 
 Consider the simple FullAdder circuit from previous tutorial that determines the sum `sum` and carry out `cout` given two values `a` and `b`, and a carry in `cin`.
 
 ```scala
-class FullAdder extends Module { 
-  val io = new Bundle { 
-    // first definition of io values so use = 
-    val a    = UInt(INPUT, 1) 
-    val b    = UInt(INPUT, 1) 
-    val cin  = UInt(INPUT, 1) 
-    val sum  = UInt(OUTPUT, 1) 
-    val cout = UInt(OUTPUT, 1) 
-  } 
-  // Generate the sum 
-  val a_xor_b = io.a ^ io.b 
+class FullAdder extends Module {
+  val io = IO(new Bundle {
+    val a    = Input(UInt(1.W))
+    val b    = Input(UInt(1.W))
+    val cin  = Input(UInt(1.W))
+    val sum  = Output(UInt(1.W))
+    val cout = Output(UInt(1.W))
+  })
+
+  // Generate the sum
+  val a_xor_b = io.a ^ io.b
   // Reassignment to io.sum so use := 
-  io.sum := a_xor_b ^ io.cin 
-  // Generate the carry 
-  val a_and_b = io.a & io.b 
-  val b_and_cin = io.b & io.cin 
-  val a_and_cin = io.a & io.cin 
+  io.sum := a_xor_b ^ io.cin
+  // Generate the carry
+  val a_and_b = io.a & io.b
+  val b_and_cin = io.b & io.cin
+  val a_and_cin = io.a & io.cin
   // reassignment to io.cout so use := 
-  io.cout := a_and_b | b_and_cin | a_and_cin 
+  io.cout := a_and_b | b_and_cin | a_and_cin
 }
 ```
  
@@ -39,34 +39,34 @@ In general, the rule of thumb is to use the reassignment operator `:=` if the va
 
 ### 3.2 The Chisel UInt Class
 
-In the previous examples we have been using the UInt type which is an unsigned integer as the type for all of our values. For many of the basic computations in Chisel the UInt class is sufficient.1 The following example shows some of the commonly used UInt operations in the context of a simple ALU2 :
+In the previous examples we have been using the UInt type which is an unsigned integer as the type for all of our values. For many of the basic computations in Chisel the UInt class is sufficient. The following example shows some of the commonly used UInt operations in the context of a simple ALU2 :
 
 ```scala
 class BasicALU extends Module { 
   val io = new Bundle { 
-    val a      = UInt(INPUT, 4) 
-    val b      = UInt(INPUT, 4) 
-    val opcode = UInt(INPUT, 4) 
-    val output = UInt(OUTPUT, 4) 
+    val a      = Input(UInt(4.W) 
+    val b      = Input(UInt(4.W) 
+    val opcode = Input(UInt(4.W) 
+    val output = Output(UInt(4.W) 
   } 
-  io.output := UInt(0) 
-  when (io.opcode === UInt(0)) { 
+  io.output := 0.U
+  when (io.opcode === 0.U) { 
     io.output := io.a                   // pass A 
-  } .elsewhen (io.opcode === UInt(1)) { 
+  } .elsewhen (io.opcode === 1.U)) { 
     io.output := io.b                   // pass B 
-  } .elsewhen (io.opcode === UInt(2)) { 
-    io.output := io.a + UInt(1)         // inc A by 1 
-  } .elsewhen (io.opcode === UInt(3)) { 
-    io.output := io.a - UInt(1)         // inc B by 1 
-  } .elsewhen (io.opcode === UInt(4)) { 
-    io.output := io.a + UInt(4)         // inc A by 4 
-  } .elsewhen (io.opcode === UInt(5)) { 
-    io.output := io.a - UInt(4)         // dec A by 4 
-  } .elsewhen (io.opcode === UInt(6)) { 
+  } .elsewhen (io.opcode === 2.U) { 
+    io.output := io.a + 1.U         // inc A by 1 
+  } .elsewhen (io.opcode === 3.U) { 
+    io.output := io.a - 1.U         // dec A by 1 
+  } .elsewhen (io.opcode === 4.U) { 
+    io.output := io.a + 4.U         // inc A by 4 
+  } .elsewhen (io.opcode === 5.U) { 
+    io.output := io.a - 4.U         // dec A by 4 
+  } .elsewhen (io.opcode === 6.U) { 
     io.output := io.a + io.b            // add A and B 
-  } .elsewhen (io.opcode === UInt(7)) { 
+  } .elsewhen (io.opcode === 7.U) { 
     io.output := io.a - io.b            // sub B from A 
-  } .elsewhen (io.opcode === UInt(8)) { 
+  } .elsewhen (io.opcode === 8.U) { 
     io.output := (io.a < io.b)          // set on A < B 
   } .otherwise { 
     io.output := (io.a === io.b)        // set on A == B 
@@ -74,7 +74,7 @@ class BasicALU extends Module {
 }
 ```
    
-You will notice that there are multiple reassignments to `io.output` inside a `when` block which indicates that the value of `io.output` can take many different values depending on the `io.opcode` in this example. Also notice that in order to specify constants to add to our operands, we must also specify them as a `UInt` type as `UInt` operations on different type operands is not allowed.
+You will notice that there are multiple reassignments to `io.output` inside a `when` block which indicates that the value of `io.output` can take many different values depending on the `io.opcode` in this example. Also notice that in order to specify constants to add to our operands, we must also specify them as a `UInt` type as `UInt` operations on different type operands is not allowed. Chisel does not automatically convert data types, so you must do the conversions explicitly.
 
 ```scala
 // Specify that 1 is a UInt type 
@@ -112,7 +112,7 @@ val x_to_y = value(x, y)
  
 Note that the higher index is specified first in the argument list when extraction the bits. Also notice that the bits in the `UInt` are zero indexed so the highest bit that can be extracted from an n bit wide value is `n-1`.
 
-If you just want to extract a single bit from the value, say bit `x` we simply need to specify a single index instead, as follows:
+If you just want to extract a single bit from the value, let's say a bit `x`, then we simply need to specify a single index instead, as follows:
 
 ```scala
 // extract the x-th bit from value 
@@ -122,22 +122,22 @@ val x_of_value = value(x)
 A more concrete example of bit extraction in action is shown below. In this example, based on the value of the offset, we would like to select a byte from a word which is a common operation when loading a byte from word addressed memories:
 
 ```scala
-class ByteSelector extends Module { 
-  val io = new Bundle { 
-    val in     = UInt(INPUT, 32) 
-    val offset = UInt(INPUT, 2) 
-    val out    = UInt(OUTPUT, 8) 
-  } 
-  io.out := UInt(0, width = 8) 
-  when (io.offset === UInt(0)) { 
-    io.out := io.in(7,0) // pull out lowest byte 
-  } .elsewhen (io.offset === UInt(1)) { 
-    io.out := io.in(15,8) // pull out second byte 
-  } .elsewhen (io.offset === UInt(2)) { 
-    io.out := io.in(23,16) // pull out third byte 
-  } .otherwise { 
-    io.out := io.in(31,24) // pull out highest byte 
-  } 
+class ByteSelector extends Module {
+  val io = IO(new Bundle {
+    val in     = Input(UInt(32.W))
+    val offset = Input(UInt(2.W))
+    val out    = Output(UInt(8.W))
+  })
+  io.out := 0.U(8.W)
+  when (io.offset === 0.U(2.W)) {
+    io.out := io.in(7,0) // pull out the lowest byte
+  } .elsewhen (io.offset === 1.U) {
+    io.out := io.in(15,8) // pull out second byte
+  } .elsewhen (io.offset === 2.U) {
+    io.out := io.in(23,16) // pull out third byte
+  } .otherwise {
+    io.out := io.in(31,24) // pull out the highest byte
+  }
 }
 ``` 
  
@@ -160,25 +160,36 @@ Once enabled, suppose you have a data bus that you would like to drive with two 
 ```scala
 import chisel3.util.Cat
 
-val A = UInt(width = 32) 
-val B = UInt(width = 32) 
+val A = Wire(UInt(32.W)) 
+val B = Wire(UInt(32.W)) 
 val bus = Cat(A, B) // concatenate A and B
 ``` 
- 
-Again, the first argument to Cat will be placed in the high part while the second argument gets the low part of bus. Thus for this example bits `0` to `31` of bus correspond to `B`, while bits `32` to `63` correspond to `A`.
+
+Note that the values A and B are declared as Wire during the value declaration. Type-only vals (no associated data) must be wrapped in a Wire() if they will be the destination of a wiring operation (":=" or " < >"). The wrapping of UInt into Wire is required from Chisel 3. The val bus does not need to use the Wire word because the bus is not reassigned with :=. In other words, the values that are only declared but not yet defined need to use Wire. The values that are already defined during declaration do not need to use Wire.
+The first argument to Cat will be placed in the high part while the second argument gets the low part of bus. Thus for this example bits `0` to `31` of bus correspond to `B`, while bits `32` to `63` correspond to `A`.
 
 ### 3.2.3 LFSR16 Problem
 
 In this assignment, write the `LFSR16` circuit by filling in the following module:
 
 ```scala
-class LFSR16 extends Module { 
-  val io = new Bundle { 
-    val inc = Bool(INPUT) 
-    val out = UInt(OUTPUT, 16) 
-  } 
-  // ... 
-  io.out := UInt(0) 
+// Problem:
+//
+// Implement a 16-bit Fibonacci Linear-feedback shift register
+// with polynomial x^16 + x^14 + x^13 + x^11 + 1
+// State change is allowed only when 'inc' is asserted
+//
+class LFSR16 extends Module {
+  val io = IO(new Bundle {
+    val inc = Input(Bool())
+    val out = Output(UInt(16.W))
+  })
+
+  // Implement below ----------
+
+  io.out := 0.U
+
+  // Implement above ----------
 }
 ```
  

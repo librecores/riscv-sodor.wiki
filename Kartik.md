@@ -104,3 +104,46 @@ Getting org.scala-sbt sbt 0.13.16  (this may take some time)...
     Server access Error: java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty url=https://repo.typesafe.com/typesafe/ivy-releases/org.scala-sbt/sbt/0.13.16/ivys/ivy.xml
 
     Server access Error: java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty url=https://repo.scala-sbt.org/scalasbt/ivy-snapshots/org.scala-sbt/sbt/0.13.16/ivys/ivy.xml
+
+---------------------------------------
+On 05/16/2018/ Srinivas Kartik Angadi wrote:
+Hello,
+
+Output of command: `ls -la`
+
+--------------------------------------------------------
+```
+srinivas@srinivas:~/learning-journey$ ls -la
+total 104
+drwxr-xr-x  9 srinivas srinivas  4096 May 15 15:38 .
+drwxr-xr-x 21 srinivas srinivas  4096 May 15 15:10 ..
+-rw-r--r--  1 srinivas srinivas  2044 May 14 00:17 build.sbt
+drwxr-xr-x  4 srinivas srinivas  4096 May 14 00:17 doc
+drwxr-xr-x  4 srinivas srinivas  4096 May 14 00:17 generator-bootcamp
+drwxr-xr-x  8 srinivas srinivas  4096 May 15 15:39 .git
+-rw-r--r--  1 srinivas srinivas    49 May 14 00:17 .gitignore
+drwxr-xr-x 12 srinivas srinivas  4096 May 14 00:22 jupyter-scala
+-rw-r--r--  1 srinivas srinivas 35147 May 14 00:17 LICENSE
+drwxr-xr-x  2 srinivas srinivas  4096 May 14 00:17 project
+-rw-r--r--  1 srinivas srinivas   795 May 14 00:17 README.md
+-rwxr-xr-x  1 srinivas srinivas    75 May 14 00:17 run-examples.sh
+-rwxr-xr-x  1 srinivas srinivas    72 May 14 00:17 run-problem.sh
+-rwxr-xr-x  1 srinivas srinivas    73 May 14 00:17 run-solution.sh
+-rwxr-xr-x  1 srinivas srinivas  4590 May 14 00:17 set-learning-journey.sh
+drwxr-xr-x  4 srinivas srinivas  4096 May 14 00:17 src
+drwxr-xr-x 13 srinivas srinivas  4096 May 15 16:47 verilator
+srinivas@srinivas:~/learning-journey$ 
+```
+
+---------------------------------------------------------------------------
+On 05/16/2018/ Aleksandar wrote:
+Hello, 
+
+thanks for reporting back.
+
+Unfortunately, all I can say is that (since the script worked and you have all the pieces in the correct place) this issue has to do with something else. This is the reason why we decided to create a uniform environment for everyone. Therefore, I can only advise you to create a virtual machine (or, if you prefer to make a dual-boot, that's also fine) as advised here: [[https://github.com/librecores/riscv-sodor/wiki/Chisel-Environment]]
+
+In this way we will be able to track down the problem.
+
+Best regards,
+  Aleksandar

@@ -7,22 +7,23 @@ Constructing combinational logic blocks in Chisel is often done using a combinat
 Suppose we want to construct a single full adder. A full adder takes two inputs a and b, and a carry in cin and produces a sum and carry out cout. The Chisel source code for our full adder will look something like:
 
 ```scala
-class FullAdder extends Module { 
-  val io = new Bundle { 
-    val a    = UInt(INPUT, 1) 
-    val b    = UInt(INPUT, 1) 
-    val cin  = UInt(INPUT, 1) 
-    val sum  = UInt(OUTPUT, 1) 
-    val cout = UInt(OUTPUT, 1) 
-  } 
-  // Generate the sum 
-  val a_xor_b = io.a ^ io.b 
-  io.sum := a_xor_b ^ io.cin 
-  // Generate the carry 
-  val a_and_b = io.a & io.b 
-  val b_and_cin = io.b & io.cin 
-  val a_and_cin = io.a & io.cin 
-  io.cout := a_and_b | b_and_cin | a_and_cin 
+class FullAdder extends Module {
+  val io = IO(new Bundle {
+    val a    = Input(UInt(1.W))
+    val b    = Input(UInt(1.W))
+    val cin  = Input(UInt(1.W))
+    val sum  = Output(UInt(1.W))
+    val cout = Output(UInt(1.W))
+  })
+
+  // Generate the sum
+  val a_xor_b = io.a ^ io.b
+  io.sum := a_xor_b ^ io.cin
+  // Generate the carry
+  val a_and_b = io.a & io.b
+  val b_and_cin = io.b & io.cin
+  val a_and_cin = io.a & io.cin
+  io.cout := a_and_b | b_and_cin | a_and_cin
 }
 ```
    
@@ -76,22 +77,23 @@ Suppose we change the widths of the FullAdder to be 2 bits wide each instead suc
 
  
 ```scala
-class FullAdder extends Module { 
-  val io = new Bundle { 
-    val a    = UInt(INPUT, 2) 
-    val b    = UInt(INPUT, 2) 
-    val cin  = UInt(INPUT, 2) 
-    val sum  = UInt(OUTPUT, 2) 
-    val cout = UInt(OUTPUT, 2) 
-  } 
-  // Generate the sum 
-  val a_xor_b = io.a ^ io.b 
-  io.sum := a_xor_b ^ io.cin 
-  // Generate the carry 
-  val a_and_b = io.a & io.b 
-  val b_and_cin = io.b & io.cin 
-  val a_and_cin = io.a & io.cin 
-  io.cout := a_and_b | b_and_cin | a_and_cin 
+class FullAdder extends Module {
+  val io = IO(new Bundle {
+    val a    = Input(UInt(2.W))
+    val b    = Input(UInt(2.W))
+    val cin  = Input(UInt(2.W))
+    val sum  = Output(UInt(2.W))
+    val cout = Output(UInt(2.W))
+  })
+
+  // Generate the sum
+  val a_xor_b = io.a ^ io.b
+  io.sum := a_xor_b ^ io.cin
+  // Generate the carry
+  val a_and_b = io.a & io.b
+  val b_and_cin = io.b & io.cin
+  val a_and_cin = io.a & io.cin
+  io.cout := a_and_b | b_and_cin | a_and_cin
 }
 ```
  

@@ -130,14 +130,22 @@ endmodule
 
 Unlike Verilog, specifying a register in Chisel tells the compiler to actually generate a positive edge triggered register. In this section we explore how to instantiate registers in Chisel by constructing a shift register.
 
-In Chisel, when you instantiate a register there are several ways to specify the connection of the input to a register. As shown in the GCD example, you can "declare" the register and assign what it’s input is connected to in a when... block or you can simply pass the value that the register is clocking as a parameter to the register.
+In Chisel, when you instantiate a register there are several ways to specify the connection of the input to a register. As shown in the GCD example, you can "declare" the register and assign what it’s input is connected to in a when... block or you can simply specify the input of the register within declaration of the register.
 
-If you choose to pass a next value to the register on construction using the next named parameter, it will clock the new value every cycle unconditionally:
+If you choose to specify the input to the register within declaration, use RegNext instead of Reg as a type of val. It will clock the new value every cycle unconditionally. Example:
 
 ```scala
-// Clock the new register value on every cycle 
-val y = io.x 
-val z = Reg(next = y)
+// io.x is input of register z that is clocked on positive edge of the clock
+val z = RegNext(io.x)
+```   
+
+The example above has the same meaning as if we did it the way shown in Tutorial page 1:
+
+```scala
+// io.x is input of register z that is clocked on positive edge of the clock
+val z = Reg(UInt())
+
+z := io.x
 ```   
 
 If we only want to update if certain conditions are met we use a when block to indicate that the registers are only updated when the condition is satisfied:
@@ -161,16 +169,16 @@ Suppose we want to construct a basic 4 bit shift register that takes a serial in
 If we instantiate and connect each of these 4 registers explicitly, our Chisel code will look something like:
 
 ```scala
-class ShiftRegister extends Module { 
-  val io = new Bundle { 
-    val in  = UInt(INPUT, 1) 
-    val out = UInt(OUTPUT, 1) 
-  } 
-  val r0 = Reg(next = io.in) 
-  val r1 = Reg(next = r0) 
-  val r2 = Reg(next = r1) 
-  val r3 = Reg(next = r2) 
-  io.out := r3 
+class ShiftRegister extends Module {
+  val io = IO(new Bundle {
+    val in  = Input(UInt(1.W))
+    val out = Output(UInt(1.W))
+  })
+  val r0 = RegNext(io.in)
+  val r1 = RegNext(r0)
+  val r2 = RegNext(r1)
+  val r3 = RegNext(r2)
+  io.out := r3
 }
 ``` 
 
@@ -205,9 +213,9 @@ As mentioned earlier, Chisel allows you to conditionally update a register (use 
 ```scala
 class ShiftRegister extends Module { 
   val io = new Bundle { 
-    val in     = UInt(INPUT, 1) 
-    val enable = Bool(INPUT) 
-    val out    = UInt(OUTPUT, 1) 
+    val in     = Input(UInt(1.W))
+    val enable = Input(Bool()) 
+    val out    = Output(UInt(1.W))
   } 
  
   val r0 = Reg(UInt()) 

@@ -44,7 +44,7 @@ io.out := 0.U
 
 ### Thinking about the implementation
 
-The line re-assigning `io.out`, at the moment, is actually only a placeholder - as the assigned value is always the same and nowhere near the sum of `in0` and `in1`. We need to, somehow, re-assign the value obtained from the _addition_ of these two inputs to `io.out`. After a brief peak into the [Chisel Cheat-sheet](https://bytebucket.org/intensivate/developer_resources/wiki/docs/chisel-cheatsheet.pdf?token=2b8bf6e4daeeaf58de92e2eebc3a639f2ea9a863&rev=28c8a1d8563ec7bb5d435ffcc59eb058837b0d28), we note that the addition in Chisel is performed as follows:
+The line re-assigning `io.out`, at the moment, is actually only a placeholder - as the assigned value is always the same and nowhere near the sum of `in0` and `in1`. We need to, somehow, re-assign the value obtained from the _addition_ of these two inputs to `io.out`. After a brief peak into the [Chisel3 Cheat Sheet](https://chisel.eecs.berkeley.edu/doc/chisel-cheatsheet3.pdf), we note that the addition in Chisel is performed as follows:
 
 ```scala
 in0 + in1

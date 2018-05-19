@@ -268,14 +268,16 @@ Chisel also has an implict global reset signal that you can use in a when block.
 ```scala
 class ShiftRegister extends Module { 
   val io = new Bundle { 
-    val in     = UInt(INPUT, 1) 
-    val enable = Bool(INPUT) 
-    val out    = UInt(OUTPUT, 1) 
+    val in     = Input(UInt(1.W))
+    val enable = Input(Bool()) 
+    val out    = Output(UInt(1.W))
   } 
+ 
   val r0 = Reg(UInt()) 
   val r1 = Reg(UInt()) 
   val r2 = Reg(UInt()) 
   val r3 = Reg(UInt()) 
+ 
   when(reset) { 
     r0 := UInt(0) 
     r1 := UInt(0) 
@@ -298,15 +300,22 @@ The following exercises can be found in your $TUT_DIR/problems/ folder. You will
 The first tutorial problem is to write write a sequential circuit that sums in values. You can find the template in `$LJHOME/src/main/scala/problems/Accumulator.scala` including a stubbed out version of the circuit:
 
 ```scala
-class Accumulator extends Module { 
-  val io = new Bundle { 
-    val in  = UInt(INPUT, 1) 
-    val out = UInt(OUTPUT, 8) 
-  } 
- 
-  // implement solution
- 
-  io.out := UInt(0) 
+// Problem:
+//
+// Count incoming trues
+// (increase counter every clock if 'in' is asserted)
+//
+class Accumulator extends Module {
+  val io = IO(new Bundle {
+    val in  = Input(UInt(1.W))
+    val out = Output(UInt(8.W))
+  })
+
+  // Implement below ----------
+
+  io.out := 0.U
+
+  // Implement above ----------
 }
 ```
    

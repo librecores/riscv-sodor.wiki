@@ -597,14 +597,14 @@ Thus if `A=10`, `B=14`, and `select` was `true`, the value of `out` would be ass
 The next assignment is to construct an adder with a parameterized width and using the built in addition operator +. The following is a the template from $TUT_DIR/problems/Adder.scala:
 
 ```scala
-class Adder(val w: Int) extends Module { 
-  val io = new Bundle { 
-    val in0 = UInt(INPUT,  1) 
-    val in1 = UInt(INPUT,  1) 
-    val out = UInt(OUTPUT, 1) 
-  } 
-  ... 
-  io.out := UInt(0) 
+class Adder(val w: Int) extends Module {
+  val io = IO(new Bundle {
+    val in0 = Input(UInt(1.W))
+    val in1 = Input(UInt(1.W))
+    val out = Output(UInt(1.W))
+  })
+
+  io.out := 0.U
 }
 ``` 
    

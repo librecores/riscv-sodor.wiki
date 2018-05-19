@@ -207,16 +207,17 @@ Note that for some operations such as addition and multiplication, that number o
 Consider the following example where we multiply two 16 bit numbers `A` and `B` together. Note that the product of two 16 bit numbers is, at worst, 32 bits wide.
 
 ```scala
-class HiLoMultiplier() extends Module { 
-  val io = new Bundle { 
-    val A  = UInt(INPUT, 16) 
-    val B  = UInt(INPUT, 16) 
-    val Hi = UInt(OUTPUT, 16) 
-    val Lo = UInt(OUTPUT, 16) 
-  } 
-  val mult = io.A * io.B 
-  io.Lo := mult(15, 0) 
-  io.Hi := mult(31, 16) 
+//A 16*16-bit multiplier with separate high and low product outputs
+class HiLoMultiplier() extends Module {
+  val io = IO(new Bundle {
+    val A  = Input(UInt(16.W))
+    val B  = Input(UInt(16.W))
+    val Hi = Output(UInt(16.W))
+    val Lo = Output(UInt(16.W))
+  })
+  val mult = io.A * io.B
+  io.Lo := mult(15, 0)
+  io.Hi := mult(31, 16)
 }
 ``` 
  
@@ -281,26 +282,26 @@ val false_value = Bool(false)
  
 ### 3.4 Casting Between Types
 
-When assigning values, it is required that you assign a value of the same type. For instance, if you try to assign a Bool type to an output value that is expecting a UInt type, you will get an error.
+When assigning values, it is required that you assign a value of the same type. For instance, if you try to assign a Bool type to an output value that is expecting a UInt type, you will get an error because value types are not converted automatically.
 
 ```scala 
   ... 
   val io  = new Bundle { 
-    val in  = UInt(INPUT, 2) 
-    val out = UInt(OUTPUT, 1) 
+    val in  = Input(UInt(2.W)) 
+    val out = Output(UInt(1.W)) 
   } 
   // attempted Bool assignment to UInt 
   io.out := (in === UInt(0)) 
   ...
 ```  
  
-The correct way to perform the intended operation is to cast the resulting Bool type to a UInt using the toUInt() cast. The correct Chisel code will look like:
+The correct way to perform the intended operation is to explicitly cast the resulting Bool type to a UInt using the toUInt() cast. The correct Chisel code will look like:
 
 ```scala
   ... 
   val io = new Bundle { 
-    val in  = UInt(INPUT, 2) 
-    val out = UInt(OUTPUT, 1) 
+    val in  = Input(UInt(2.W)) 
+    val out = Output(UInt(1.W)) 
   } 
   io.out := (in === UInt(0)).asUInt() // UInt cast 
   ...
@@ -310,8 +311,8 @@ Some of the common casts that you may use are:
 
 ```scala
 asUInt() 
-asSInt() # SInt cast
-asBool() # Bool cast
+asSInt()
+asBool()
 ```
 
 ## 4. Instantiating Modules
@@ -322,41 +323,45 @@ Like other hardware description languages, Chisel allows fairly straightforward 
 
 For example, suppose we would like to construct a 4-bit adder using multiple copies of the FullAdder module.
 
+![image from https://github.com/ucb-bar/chisel-tutorial/wiki/instantiating-modules](https://github.com/ucb-bar/chisel-tutorial/wiki/figs/4_Bit_Adder.jpg)
+
+The Chisel source code is shown below.
+
 ```scala
-// A 4-bit adder with carry in and carry out 
-class Adder4 extends Module { 
-  val io = new Bundle { 
-    val A    = UInt(INPUT, 4) 
-    val B    = UInt(INPUT, 4) 
-    val Cin  = UInt(INPUT, 1) 
-    val Sum  = UInt(OUTPUT, 4) 
-    val Cout = UInt(OUTPUT, 1) 
-  } 
-  // Adder for bit 0 
-  val Adder0 = Module(new FullAdder()) 
-  Adder0.io.a   := io.A(0) 
-  Adder0.io.b   := io.B(0) 
-  Adder0.io.cin := io.Cin 
-  val s0 = Adder0.io.sum 
-  // Adder for bit 1 
-  val Adder1 = Module(new FullAdder()) 
-  Adder1.io.a   := io.A(1) 
-  Adder1.io.b   := io.B(1) 
-  Adder1.io.cin := Adder0.io.cout 
-  val s1 = Cat(Adder1.io.sum, s0) 
-  // Adder for bit 2 
-  val Adder2 = Module(new FullAdder()) 
-  Adder2.io.a   := io.A(2) 
-  Adder2.io.b   := io.B(2) 
-  Adder2.io.cin := Adder1.io.cout 
-  val s2 = Cat(Adder2.io.sum, s1) 
-  // Adder for bit 3 
-  val Adder3 = Module(new FullAdder()) 
-  Adder3.io.a   := io.A(3) 
-  Adder3.io.b   := io.B(3) 
-  Adder3.io.cin := Adder2.io.cout 
-  io.Sum  := Cat(Adder3.io.sum, s2).asUInt() 
-  io.Cout := Adder3.io.cout 
+//A 4-bit adder with carry in and carry out
+class Adder4 extends Module {
+  val io = IO(new Bundle {
+    val A    = Input(UInt(4.W))
+    val B    = Input(UInt(4.W))
+    val Cin  = Input(UInt(1.W))
+    val Sum  = Output(UInt(4.W))
+    val Cout = Output(UInt(1.W))
+  })
+  //Adder for bit 0
+  val Adder0 = Module(new FullAdder())
+  Adder0.io.a := io.A(0)
+  Adder0.io.b := io.B(0)
+  Adder0.io.cin := io.Cin
+  val s0 = Adder0.io.sum
+  //Adder for bit 1
+  val Adder1 = Module(new FullAdder())
+  Adder1.io.a := io.A(1)
+  Adder1.io.b := io.B(1)
+  Adder1.io.cin := Adder0.io.cout
+  val s1 = Cat(Adder1.io.sum, s0)
+  //Adder for bit 2
+  val Adder2 = Module(new FullAdder())
+  Adder2.io.a := io.A(2)
+  Adder2.io.b := io.B(2)
+  Adder2.io.cin := Adder1.io.cout
+  val s2 = Cat(Adder2.io.sum, s1)
+  //Adder for bit 3
+  val Adder3 = Module(new FullAdder())
+  Adder3.io.a := io.A(3)
+  Adder3.io.b := io.B(3)
+  Adder3.io.cin := Adder2.io.cout
+  io.Sum := Cat(Adder3.io.sum, s2).asUInt
+  io.Cout := Adder3.io.cout
 }
 ```
 

@@ -18,7 +18,7 @@ that are later on used as follows:
 ```scala
 class ValExec_DivSqrtRecFN_small_div(expWidth: Int, sigWidth: Int) extends Module
 {
-    val io = new Bundle {
+    val io = IO(new Bundle {
         val input = Decoupled(new DivRecFN_io(expWidth, sigWidth)).flip
         ...
 ```

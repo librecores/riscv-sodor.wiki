@@ -372,8 +372,7 @@ In this example, notice how when referencing each module I/O we must first refer
 The `Vec` class allows you to create an indexable vector in Chisel which can be filled with any expression that returns a chisel data type. The general syntax for a `Vec` declaration is given by:
 
 ```scala
-val myVec = 
-  Vec.fill( <number of elements> ) { <data type> }
+val myVec = Vec(Seq.fill( <number of elements> ) { <data type> })
 ```
  
 Where `<number of elements>` corresponds to how long the vector is and `<data type>` corresponds to what type of class the vector contains.
@@ -381,35 +380,34 @@ Where `<number of elements>` corresponds to how long the vector is and `<data ty
 For instance, if we wanted to instantiate a 10 entry vector of 5 bit `UInt` values, we would use:
 
 ```scala
-val ufix5_vec10 := Vec.fill(10) { UInt(width = 5) }
+val ufix5_vec10 := Vec(Seq.fill(10) { UInt(5.W) })
 ```
 
 Vector of Registers is **strongly** advised not to be used.
 
-Instead, you create a `Reg` of type `Vec`:
+Instead, you create a register of vector:
 
 ```scala
-val regOfVec = Reg(Vec(4, UInt(width = 32)))
+val reg_vec32 = Reg(Vec(Seq.fill(32){ UInt() }))
 ```
  
-In order to assign to a particular value of the `Vec`, we simply assign the target value to the vector at a specified index. For instance, if we wanted to assign a `UInt` value of zero to the first register in the above example, the assignment would look like:
+In order to assign to a particular value of the `Vec`, we simply assign the target value to the vector at a specified index. For instance, if we wanted to assign a UInt value of zero to the first register in the above example, the assignment would look like:
 
 ```scala
-regOfVec(1) := UInt(0)
+reg_vec32(0) := 0.U
 ```
  
-To access a particular element in the vector at some index, we specify the index of the vector. For example, to extract the 5th element of the register vector in the above example and assign it to some value reg5, the assignment would look like:
+To access a particular element in the vector at some index, we specify the index of the vector. For example, to extract the 5th element of the register vector in the above example and assign it to some value `reg5`, the assignment would look like:
 
 ```scala
-val reg5 = regOfVec(5)
+val reg5 = reg_vec(5)
 ```
    
 The syntax for the `Vec` class is slightly different when instantiating a vector of modules<sup>[1](#myfootnote1)</sup>
 . When instantiating a vector of modules the data type that is specified in the braces is slightly different than the usually primitive types. To specify a vector of modules, we use the `io` bundle when specifying the type of the vector. For example, in order to specify a `Vec` with 16 modules, say FullAdders in this case, we would use the following declaration:
 
 ```scala
-val FullAdders = 
-  Vec.fill(16){ Module(new FullAdder()).io }
+val FullAdders = Vec(Seq.fill(16){ Module(new FullAdder()).io })
 ```
 
 Notice we use the keyword new in the vector definition before the module name `FullAdder`. For how to actually access the `io` on the vector modules, refer to the next section.
@@ -419,18 +417,19 @@ Notice we use the keyword new in the vector definition before the module name `F
 The next assignment is to construct a simple bit shift register. The following is a the template from `$LJHOME/src/main/scala/problems/VecShiftRegisterSimple.scala`:
 
 ```scala
-class VecShiftRegisterSimple extends Module { 
-  val io = new Bundle { 
-    val in  = UInt(INPUT,  8) 
-    val out = UInt(OUTPUT, 8) 
-  } 
-  val delays = Vec.fill(4){ Reg(UInt(width = 8)) } 
-  ... 
-  io.out := UInt(0) 
+class VecShiftRegisterSimple extends Module {
+  val io = IO(new Bundle {
+    val in  = Input(UInt(8.W))
+    val out = Output(UInt(8.W))
+  })
+  val initValues = Seq.fill(4) { 0.U(8.W) }
+  val delays = RegInit(Vec(initValues))
+  ...
+  io.out := 0.U
 }
 ```
 
-where out is a four cycle delayed copy of values on `in`. Implement the appropriate lines and run:
+where `out` is a four cycle delayed copy of values on `in`. Implement the appropriate lines and run:
 
 ```scala
 test:run-main problems.Launcher VecShiftRegisterSimple
@@ -443,54 +442,41 @@ until you get `SUCCESS`.
 In the previous Adder example, we explicitly instantiated four different copies of a FullAdder and wired up the ports. But suppose we want to generalize this structure to an n-bit adder. Like Verilog, Chisel allows you to pass parameters to specify certain aspects of your design. In order to do this, we add a parameter in the Module declaration to our Chisel definition. For a carry ripple adder, we would like to parametrize the width to some integer value n as shown in the following example:
 
 ```scala
-import chisel3.core.VecInit
-// A n-bit adder with carry in and carry out 
-class Adder(n: Int) extends Module { 
-  val io = new Bundle { 
-    val A    = UInt(INPUT, n) 
-    val B    = UInt(INPUT, n) 
-    val Cin  = UInt(INPUT, 1) 
-    val Sum  = UInt(OUTPUT, n) 
-    val Cout = UInt(OUTPUT, 1) 
-  } 
-  // create a vector of FullAdders 
-    val FAs   = VecInit(Seq.fill(n)(Module(new FullAdder()).io))
- 
-  // define carry and sum wires 
-  val carry = Vec.fill(n+1){ UInt(width = 1) } 
-  val sum   = Vec.fill(n){ Bool() } 
- 
-  // first carry is the top level carry in 
-  carry(0) := io.Cin 
- 
-  // wire up the ports of the full adders 
-  for(i <- 0 until n) { 
-     FAs(i).a   := io.A(i) 
-     FAs(i).b   := io.B(i) 
-     FAs(i).cin := carry(i) 
-     carry(i+1) := FAs(i).cout 
-     sum(i)     := FAs(i).sum.asBool() 
-  } 
-  io.Sum  := sum.asUInt() 
-  io.Cout := carry(n) 
+// A n-bit adder with carry in and carry out
+class Adder(n: Int) extends Module {
+  val io = IO(new Bundle {
+    val A    = Input(UInt(n.W))
+    val B    = Input(UInt(n.W))
+    val Cin  = Input(UInt(1.W))
+    val Sum  = Output(UInt(n.W))
+    val Cout = Output(UInt(1.W))
+  })
+  // create a vector of FullAdders
+  val FAs = Vec(Seq.fill(n){ Module(new FullAdder()).io })
+
+  // define carry and sum wires
+  val carry = Wire(Vec(n+1, UInt(1.W)))
+  val sum   = Wire(Vec(n, Bool()))
+
+  // first carry is the top level carry in
+  carry(0) := io.Cin
+
+  // wire up the ports of the full adders
+  for(i <- 0 until n) {
+    FAs(i).a   := io.A(i)
+    FAs(i).b   := io.B(i)
+    FAs(i).cin := carry(i)
+    carry(i+1) := FAs(i).cout
+    sum(i)     := FAs(i).sum.toBool()
+  }
+  io.Sum  := sum.asUInt
+  io.Cout := carry(n)
 }
 ```
                                                                                          
-Note that in this example, we keep track of the sum output in a `Vec` of `Bools`. This is because Chisel does not support bit assignment directly. Thus in order to get the n-bit wide sum in the above example, we use an n-bit wide `Vec` of `Bools` and then cast it to a `UInt()`.
+Note that in this example, we keep track of the sum output in a `Vec` of `Bools`. This is because Chisel does not support bit assignment directly. Thus in order to get the n-bit wide sum in the above example, we use an n-bit wide `Vec` of `Bool`s and then cast it to a `UInt()`.
 
-You will notice that modules are instantiated in a `Vec` class which allows us to iterate through each module when assigning the ports connections to each `FullAdder`. This is similar to the generate statement in `Verilog`. However, you will see in more advanced tutorials that `Chisel` can offer more powerful variations. Also note that `VecInit` is implemented in the utility package, just like `Cat`. Therefore, line:
-
-```scala
-import chisel3.util.VecInit
-```
-
-or 
-
-```scala
-import chisel3.util._
-```
-
-is required to make this example run.
+You will notice that modules are instantiated in a `Vec` class, which allows us to iterate through each module when assigning the ports connections to each `FullAdder`. This is similar to the generate statement in `Verilog`. However, you will see in more advanced tutorials that `Chisel` can offer more powerful variations. 
 
 Instantiating a parametrized module is very similar to instantiating an unparametrized module except that we must provide arguments for the parameter values. For instance, if we wanted to instantiate a 4-bit version of the Adder module we defined above, it would look like:
 
@@ -536,13 +522,13 @@ When a parent Module creates a child Module, the parent’s params object is aut
 
 ```scala
 class Parent extends Module { 
-  val io = new Bundle { ... } 
+  val io = IO(new Bundle { ... }) 
   val width = params[Int]('width') // returns 10 
   // create child Module implicitly passing params 
   val child = Module(new Child) 
 } 
 class Child extends Module { 
-  val io = new Bundle { ... } 
+  val io = IO(new Bundle { ... })
   val width = params[Int]('width') // returns 10 
 }
 ```
@@ -551,14 +537,14 @@ Suppose a parent Module wants to override or add parameters to its child’s par
 
 ```scala
 class Parent extends Module { 
-  val io = new Bundle { ... } 
+  val io = IO(new Bundle { ... })
   val width = params[Int]('width') // returns 10 
   val n = params[Int]('n') // returns 20 
   // Partial function is added to Module constructor 
   val child = Module(new Child,{'n' => 40}) 
 } 
 class Child extends Module { 
-  val io = new Bundle { ... } 
+  val io = IO(new Bundle { ... })
   val width = params[Int]('width') // returns 10 
   val n = params[Int]('n') // returns 40 
 }
@@ -580,21 +566,21 @@ Alternatively, one can use the params object to implicitly pass the RoutingFunct
 
 ```scala
 class MyRouter extends Module { 
-  val io = new Bundle { ... } 
+  val io = IO(new Bundle { ... }) 
   val myRoutingFunction = params[RoutingFunction]('r') 
   ... 
 } 
 class Top extends Module { 
-  val io = new Bundle { ... } 
+  val io = IO(new Bundle { ... }) 
   val mesh = Module(new Mesh(() => new MyRouter),{'r' => new RoutingFunction}) 
 }
 ``` 
  
-For more advanced uses, tips, and tricks, please see the Advanced Parameterization Manual, in the documentation section of the website or the doc/parameters directory of the git repo. This is an evolving area and the documentation may not be as up-to-date as the code.
+For more advanced uses, tips, and tricks, please see the [Advanced Parametrization Manual](https://chisel.eecs.berkeley.edu/2.2.0/parameters.html), in the [[Documentation]] section of the website or the doc/parameters directory of the git repo. This is an evolving area and the documentation may not be as up-to-date as the code.
 
 ### 4.5 Built In Primitives
 
-Like other HDL, Chisel provides some very basic primitives. These are constructs that are built in to the Chisel compiler and come for free. The Reg, UInt, and Bundle classes are such primitives that has already been covered. Unlike Module instantiations, primitive do not require explicit connections of their io ports to use. Other useful primitive types include the Mem and Vec classes which will be discussed in a more advanced tutorial. In this tutorial we explore the use of the Mux primitive
+Like other HDL, Chisel provides some very basic primitives. These are constructs that are built in to the Chisel compiler and come for free. The Reg, UInt, and Bundle classes are such primitives that have already been covered. Unlike Module instantiations, primitive do not require explicit connections of their io ports to use. Other useful primitive types include the Mem and Vec classes which will be discussed in a more advanced tutorial. In this tutorial, we explore the use of the Mux primitive.
 
 ### 4.5.1 The Mux Class
 

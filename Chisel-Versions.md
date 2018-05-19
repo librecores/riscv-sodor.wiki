@@ -7,3 +7,6 @@ There are 3 versions of Chisel at the moment:
 The latest version of Chisel language can be found here: https://chisel.eecs.berkeley.edu/releases.html
 
 The differences between Chisel 2 and Chisel 3 are well described here: https://github.com/freechipsproject/chisel3/wiki/Chisel3-vs-Chisel2
+
+### Next Step
+[[Setting up Chisel]].

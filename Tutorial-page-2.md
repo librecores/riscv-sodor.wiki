@@ -1,4 +1,7 @@
-### 2.2 Combinational Logic
+## 2.2 Combinational Logic
+
+### Difference between Chisel and Verilog
+Verilog and Chisel have some fundamental differences in how to think about time while writing code.  See [[Comparison to Verilog]] for more about this
 
 ### 2.2.1 The Scala Node: Declaring Wires
 

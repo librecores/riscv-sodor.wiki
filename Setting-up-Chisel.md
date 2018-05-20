@@ -1,5 +1,8 @@
 Here is how to set up the OS environment [[Chisel Environment]], within which to run the setup script, below.  The setup script will install all the tools needed, and the clone the tutorial examples into the environment. 
 
+### Tools to use with Chisel
+This page has some examples of helpful [[Chisel development tools]] that increase coding efficiency.  (For some coding styles, for example the style used in Rocket Chip, tools like these make a dramatic difference.  But if learning them is a barrier, it is no problem to wait until later, and make rapid progress now with simple text editor and command line).
+
 ### Dependencies and Tutorial Set-up
 
 We provide a script that installs the tools needed for the Journey, setting up everything you need for the rest of the journey. 

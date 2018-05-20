@@ -1,6 +1,15 @@
 
 A few quick examples of Verilog code, and then the equivalent in Chisel. Please do not spend too much time here, especially not in the first pass, rather use this page as a reference as you go along the Learning Journey.
 
+### Basic differences between Verilog and Chisel
+In Verilog and VHDL, you have signals and variables.  With a variable, you can change the value of a variable several times in the same process.  A process is code that happens in between two clock edges.  Within the code of a process, you can write to a variable in one line, then a line later in the process that reads the variable sees that changed value.  In contrast, if code inside a process writes to a signal, and another line of code in the same process reads that signal, it will see to old value, not the new updated value.
+
+These concepts don't exist in Chisel.  Instead, Chisel declares the functionality of a circuit.  It does not have fine level control over time related things.  In Chisel, there is the concept of variables, which are Scala programming language concepts.. and the concept of wires, which are circuit concepts, and there is the concept of circuit elements, some of which imply register behavior.
+
+In Chisel, if you want control over assignment, such that some kinds of assignment directly put a signal onto a wire, where other kinds of assignment go through a register and are only seen elsewhere after a clock edge, then you would use "Reg" construct in Chisel.  So, you know that when you assign to a wire that in turn is the input to a Reg, that nothing on the other side of the Reg sees this assignment until after the clock edge.  But if you assign to a wire and that wire goes to other combinational logic, then that other logic receives the assignment right away, it doesn't wait for a clock edge.
+
+These differences will be covered by the end of the following examples.  
+
 #### Create a module
 
 In Verilog, a module is created as follows:

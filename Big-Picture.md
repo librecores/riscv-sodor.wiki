@@ -30,5 +30,7 @@ More depth on [[efficient circuits generated from Chisel]]
 ### Preview of the Journey
 At first, it won't be clear from the examples how Chisel is any different from Verilog.  That is on purpose, keeping things simple.  It will be once you get to the advanced examples that the true difference becomes clearer.
 
+For example, in Diplomacy, which is used in Rocket Chip, it uses a split scheme, where modules are declared, but not connected to each other.  Instead, calculations are done, which negotiate things like bus widths, optional features, number of connections, and so forth.  All of the declared modules agree on these, and then in a second phase the actual circuits are instantiated, based on the negotiated parameter values.  This is done by using Lazy Module feature, Mixins (a form of multiple inheritance) and so forth.  These are all covered in the advanced examples, after the basic Chisel learning is complete.   
+
 ### Next Step
 [[Setting up Chisel]].

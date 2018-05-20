@@ -27,5 +27,8 @@ As far as how efficient Chisel is at generating quality circuits -- the jury is 
 
 More depth on [[efficient circuits generated from Chisel]]
 
+### Preview of the Journey
+At first, it won't be clear from the examples how Chisel is any different from Verilog.  That is on purpose, keeping things simple.  It will be once you get to the advanced examples that the true difference becomes clearer.
+
 ### Next Step
 [[Setting up Chisel]].

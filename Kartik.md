@@ -19,7 +19,7 @@ in chisel-directory: which is the same as learning-journey directory I cloned fr
 
 ERROR MESSAGE:-------------------------------------------------------------------
 
-Getting org.scala-sbt sbt 0.13.16  (this may take some time)...
+`Getting org.scala-sbt sbt 0.13.16  (this may take some time)...
 
 :: problems summary ::
 :::: WARNINGS
@@ -103,7 +103,7 @@ Getting org.scala-sbt sbt 0.13.16  (this may take some time)...
 
     Server access Error: java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty url=https://repo.typesafe.com/typesafe/ivy-releases/org.scala-sbt/sbt/0.13.16/ivys/ivy.xml
 
-    Server access Error: java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty url=https://repo.scala-sbt.org/scalasbt/ivy-snapshots/org.scala-sbt/sbt/0.13.16/ivys/ivy.xml
+    Server access Error: java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty url=https://repo.scala-sbt.org/scalasbt/ivy-snapshots/org.scala-sbt/sbt/0.13.16/ivys/ivy.xml`
 
 ---------------------------------------
 On 05/16/2018/ Srinivas Kartik Angadi wrote:
@@ -113,7 +113,7 @@ Output of command: `ls -la`
 
 --------------------------------------------------------
 ```
-srinivas@srinivas:~/learning-journey$ ls -la
+`srinivas@srinivas:~/learning-journey$ ls -la
 total 104
 drwxr-xr-x  9 srinivas srinivas  4096 May 15 15:38 .
 drwxr-xr-x 21 srinivas srinivas  4096 May 15 15:10 ..
@@ -132,7 +132,7 @@ drwxr-xr-x  2 srinivas srinivas  4096 May 14 00:17 project
 -rwxr-xr-x  1 srinivas srinivas  4590 May 14 00:17 set-learning-journey.sh
 drwxr-xr-x  4 srinivas srinivas  4096 May 14 00:17 src
 drwxr-xr-x 13 srinivas srinivas  4096 May 15 16:47 verilator
-srinivas@srinivas:~/learning-journey$ 
+srinivas@srinivas:~/learning-journey$ `
 ```
 
 ---------------------------------------------------------------------------
@@ -147,3 +147,21 @@ In this way we will be able to track down the problem.
 
 Best regards,
   Aleksandar
+
+--------------------------------------------------------------------------------
+
+05/23/2018 08:45 AM
+
+After struggling quiet a few times, I concluded  that the installation script doesn't work properly on Ubuntu 18. The script specifically checks for the software packages such as make, bison, pip3 etc. and installs them if necessary, which did not execute properly on Ubuntu machine. I tried re-installing them separately before running the actual script only to encounter more errors related to SBT and JAVA. 
+
+MINT 18 all the way!!!!
+
+In Mint, during installation you might see a small error:
+
+`./set-learning-journey.sh: line 155: pip3: command not found
+./set-learning-journey.sh: line 156: pip3: command not found`
+
+but you can ignore it or reinstall pip3 and try again. Command to install pip3:
+
+`sudo apt-get install python3-pip`
+

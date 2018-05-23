@@ -19,7 +19,7 @@ in chisel-directory: which is the same as learning-journey directory I cloned fr
 
 ERROR MESSAGE:-------------------------------------------------------------------
 
-`Getting org.scala-sbt sbt 0.13.16  (this may take some time)...
+Getting org.scala-sbt sbt 0.13.16  (this may take some time)...
 
 :: problems summary ::
 :::: WARNINGS
@@ -132,7 +132,7 @@ drwxr-xr-x  2 srinivas srinivas  4096 May 14 00:17 project
 -rwxr-xr-x  1 srinivas srinivas  4590 May 14 00:17 set-learning-journey.sh
 drwxr-xr-x  4 srinivas srinivas  4096 May 14 00:17 src
 drwxr-xr-x 13 srinivas srinivas  4096 May 15 16:47 verilator
-srinivas@srinivas:~/learning-journey$ `
+srinivas@srinivas:~/learning-journey$ 
 ```
 
 ---------------------------------------------------------------------------
@@ -158,10 +158,13 @@ MINT 18 all the way!!!!
 
 In Mint, during installation you might see a small error:
 
-`./set-learning-journey.sh: line 155: pip3: command not found
-./set-learning-journey.sh: line 156: pip3: command not found`
+ ./set-learning-journey.sh: line 155: pip3: command not found
+
+ ./set-learning-journey.sh: line 156: pip3: command not found
 
 but you can ignore it or reinstall pip3 and try again. Command to install pip3:
 
 `sudo apt-get install python3-pip`
+
+-----------------------------------------------------------------------------------------------------------
 

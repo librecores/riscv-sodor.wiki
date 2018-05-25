@@ -167,4 +167,52 @@ but you can ignore it or reinstall pip3 and try again. Command to install pip3:
 `sudo apt-get install python3-pip`
 
 -----------------------------------------------------------------------------------------------------------
+05/25/2018 03:40 PM
 
+**Compatibility Issues:**
+Error Message:
+
+sudo ./run-problem.sh Adder
+
+[info] Loading project definition from /home/kartik/Desktop/learning-journey/project
+
+[info] Set current project to chisel-tutorial (in build file:/home/kartik/Desktop/learning-journey/)
+
+[info] Compiling 1 Scala source to /home/kartik/Desktop/learning-journey/target/scala-2.11/classes...
+
+[error] /home/kartik/Desktop/learning-journey/src/main/scala/problems/Adder.scala:15: not found: value Input
+
+[error] val in0 = Input(UInt(w.W))
+
+[error]           ^
+
+[error] /home/kartik/Desktop/learning-journey/src/main/scala/problems/Adder.scala:16: not found: value Input
+
+[error] val in1 = Input(UInt(w.W))
+
+[error]           ^
+
+[error] /home/kartik/Desktop/learning-journey/src/main/scala/problems/Adder.scala:17: not found: value Output
+
+[error] val out = Output(UInt(w.W))
+
+[error]           ^
+
+[error] three errors found
+
+[error] (compile:compileIncremental) Compilation failed
+
+[error] Total time: 4 s, completed May 22, 2018 4:04:11 PM
+
+code snippet causing error:
+
+class Adder(val w: Int) extends Module {
+  val io = IO(new Bundle {
+  val in0 = Input(UInt(w.W))
+  val in1 = Input(UInt(w.W))
+  val out = Output(UInt(w.W))
+  })
+
+**Solution:** Update the "learning-journey" repo but typing following command on terminal inside this directory
+
+`git pull`

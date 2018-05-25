@@ -6,6 +6,7 @@ One free tool that many have used successfully is [[Netbeans|https://netbeans.or
 
 Download Netbeans version 8.1 (8.2 is not supported by the Scala Plugin at the moment!).
 Once you install the Netbeans, you can download the plugin from this page: http://plugins.netbeans.org/plugin/67889/nbscala-1-8-1-2
+
 Just click on the Download button and you will download the plugin in zip file. Unzip it and open Netlist. Click Tools -> Plugins -> Downloaded -> select all .nbm files that were stored in the downloaded zip file.
 
 ### IntelliJ

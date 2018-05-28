@@ -11,3 +11,9 @@ Just click on the Download button and you will download the plugin in zip file. 
 
 ### IntelliJ
 Perhaps the most loved and arguably most productive tool out there is IntelliJ from JetBrains.  [[IntelliJ wiki|https://en.wikipedia.org/wiki/IntelliJ_IDEA]] and the [[IntelliJ download page|https://www.jetbrains.com/idea/]]
+
+### Sublime
+
+[Sublime](https://www.sublimetext.com/) is a text editor, not an IDE - so it does not allow direct control of compilation, simulation, running the tests; however, it provides a great tracking feature useful for large codebase projects, such as RocketChip, thus enabling easier understanding and changing of the code. It is far more lightweight than either IntelliJ or Netbeans and it does not require any kind of plugins, i.e. it works off-the-shelf. In order to have a Chisel project up and running in Sublime, just take care to use the following option `File -> Open Folder` leading it to the folder you consider root for your project. That does not have to be the actual root directory of the SBT project, it can be only a subfolder.
+
+For example, if you are making changes exclusively on the `rocket` part of the `rocket-chip` repo, just `Open Folder` and lead it to the `rocket` directory. It will list all the files found in `rocket` and its subfolders on the left pane and it will easily show all interconnections between the item definitions and their usage, as long as those are within the `rocket`.

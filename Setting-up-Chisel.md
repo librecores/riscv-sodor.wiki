@@ -61,6 +61,6 @@ Congratulations, you've successfully run your first Chisel program, which genera
 
 ***
 
-If you prefer not to run the script or you would like to follow the Chisel Learning Journey within a different environment, exact instructions to install Chisel3 are provided at the the [original repo](https://github.com/freechipsproject/chisel3#installation)<sup>[1](#footnote1)</sup>.
+It is certainly possible to to follow the Chisel Learning Journey within a different environment.  However, you will be on your own for any issues encountered.  If you would like to try on your own, without support, instructions to install Chisel3 are provided at the the [original repo](https://github.com/freechipsproject/chisel3#installation)<sup>[1](#footnote1)</sup>.
 
 <a name="footnote1">1</a>) Don't get confused because those instructions mention Firrtl - as you will be building from the release branch of Chisel3, the required `jar` is taken care of by `sbt`, so just ignore that part for now.

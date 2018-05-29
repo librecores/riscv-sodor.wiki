@@ -21,4 +21,4 @@ Perhaps the most loved and arguably most productive tool out there is IntelliJ f
 
 For example, if you are making changes exclusively on the `rocket` part of the `rocket-chip` repo, just `Open Folder` and lead it to the `rocket` directory. It will list all the files found in `rocket` and its subfolders on the left pane and it will easily show all interconnections between the item definitions and their usage, as long as those are within the `rocket`.
 
-Recommendation: for faster jumping into code definitions, it is recommended to set up CTRL + left_click for this. The description how to configure Sublime is here: https://stackoverflow.com/questions/16235706/sublime-3-set-key-map-for-function-goto-definition
+Recommendation: for faster jumping to code definitions, it is recommended to set up CTRL + left_click for this. The description how to configure Sublime is here: https://stackoverflow.com/questions/16235706/sublime-3-set-key-map-for-function-goto-definition

@@ -22,3 +22,23 @@ Perhaps the most loved and arguably most productive tool out there is IntelliJ f
 For example, if you are making changes exclusively on the `rocket` part of the `rocket-chip` repo, just `Open Folder` and lead it to the `rocket` directory. It will list all the files found in `rocket` and its subfolders on the left pane and it will easily show all interconnections between the item definitions and their usage, as long as those are within the `rocket`.
 
 Recommendation: for faster jumping to code definitions, it is recommended to set up CTRL + left_click for this. The description how to configure Sublime is here: https://stackoverflow.com/questions/16235706/sublime-3-set-key-map-for-function-goto-definition
+
+#### Example Usage
+
+To demonstrate how lightweight and easy to use Sublime is, please open the diagram representing the [Cake Pattern in Rocket Chip](https://github.com/apaj/learning-journey/raw/master/doc/diagrams/Cake%20Pattern%20in%20Rocket.pdf).
+
+The diagram contains a brief introduction to the concept of the [[Cake Pattern]], but please do not spend much time on the text at this very moment - rather, focus on the map of a part of Rocket Chip represented by the block schematic. To start navigating through the code following the map, open Sublime, clik `File`, `Open Folder` and lead it to the `rocket` folder.
+
+Now, double click on either of the files within the `rocket` folder opens it up. The top entity in this case is found in `RocketTile.scala`, so please double click that file. That also represents the starting point on our map.
+
+Use the mouse wheel to navigate the file. Next, use `Ctrl+F` to find the class called `RocketTile`, which represents the outer twin (more on that in [[Cake Patter]]). Leaving the inner/outer theory aside for now, let's focus on the line found:
+
+```
+class RocketTile(val rocketParams: RocketTileParams, val hartid: Int)(implicit p: Parameters) extends BaseTile(rocketParams)(p)
+    with HasLazyRoCC
+    with CanHaveScratchpad {
+```
+
+In order to see what does it actually mean that `RocketTile` extends `BaseTile`, go ahead and hover the mouse pointer over `BaseTil`. Information on the line and file where `BaseTile` is defined will show up in the form of a link - click the link. Sublime will open up that file in a new tab. The same effect may be achieved if the shortcut key is set as described above and then you click the `BaseTile` while holding `Ctrl`. 
+
+Go ahead and test this feature by checking where exactly do `HasLazyRoCC` and `CanHaveScratchpad` come from. Please do follow our [map](https://github.com/apaj/learning-journey/raw/master/doc/diagrams/Cake%20Pattern%20in%20Rocket.pdf) all the way around and let us know if you find any mistakes.

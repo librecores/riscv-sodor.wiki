@@ -2,9 +2,7 @@ We have put together a known-good environment inside a VM.  There's a script tha
 
 The [detailed steps to set up the VM and environment are here](https://github.com/librecores/riscv-sodor/wiki/Detailed-steps-of-setting-up-environment).
 
-However, if you don't mind hacking on your own, and would like to proceed without setting up the VM, you can run the script in any flavor of Linux, but there may be incompatibilities that cause issues later in the Journey.  Installing the VM and setting up the environment avoid tool related issues down the road.
-
-Even though it is probably not impossible to see Chisel firing up and running in a Windows environment, the most common practice is to use a flavor of GNU/Linux, as demonstrated by the Chisel creators in [this](https://github.com/freechipsproject/chisel3) document. 
+However, if you don't mind hacking on your own, and would like to proceed without setting up the VM, you can run the script in any flavor of Linux, but there may be incompatibilities that cause issues later in the Journey.  Installing the VM and setting up the environment avoid tool related issues down the road. If you want to try on your own, the [Chisel 3 readme setup directions](https://github.com/freechipsproject/chisel3) may help. 
 
 Set up the virtual machine approach in the following way:
 

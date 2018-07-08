@@ -16,8 +16,8 @@ First, get VirtualBox and install it.  [VirtualBox](https://www.virtualbox.org/D
 
 Again, [detailed steps to set up the VM and environment are here](https://github.com/librecores/riscv-sodor/wiki/Detailed-steps-of-setting-up-environment).
 
-Another of the many ways to perform these steps is given in [this](https://www.youtube.com/watch?v=mvlMDAxgMsQ) video.
+[This video](https://www.youtube.com/watch?v=mvlMDAxgMsQ) also walks you through creating a VM and installing Linux Mint into it.
 
 ### Next Steps
 
-Once the OS is up and running, go back and continue with the rest of [setting up Chisel](Setting-up-Chisel).
+Once the VM is up and running, go back and continue with the rest of [setting up Chisel](Setting-up-Chisel).

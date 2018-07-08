@@ -1,17 +1,17 @@
-The Learning Journey has a curated environment created inside a Virtual Machine, which avoids all tool issues:  [[Chisel Environment]].  Once the VM is setup, then run setup script (below), which installs all the tools needed, and clones the tutorial examples into the environment. 
+The Learning Journey has a curated environment created inside a Virtual Machine, which avoids tool issues:  [[Chisel Environment]].  Once the VM is setup, then run setup script (below), which installs all the tools needed, and clones the tutorial examples into the environment. 
 
 This is the step that encounters the most issues.  Here is a page that lists [[issues seen|Issues with setup of Chisel]] so far and the solutions.
 
 ### Tools to use with Chisel
-This page has some examples of helpful [[Chisel development tools]] that increase coding efficiency.  (For some coding styles, for example the style used in Rocket Chip, tools like these make a dramatic difference.  But if learning them is a barrier, it is no problem to wait until later, and make rapid progress now with simple text editor and command line).
+The [[Chisel development tools]] page has tools that increase coding efficiency.  (If learning them is a barrier, it is no problem to wait until later, and make rapid progress now with simple text editor and command line, however for the coding style used in Rocket Chip, these make a dramatic difference).
 
 ### Dependencies and Tutorial Set-up
 
 We provide a script that installs the tools needed for the Journey, setting up everything you need for the rest of the journey. 
 
-The script has been tested within the suggested [[Chisel Environment]] and it _should_ work on any other Ubuntu-like OS. (It is provided without a warranty with no responsibility by the author nor the provider for any harm caused.  The VM environment provides isolated environment.)
+The script is written for the [[Chisel Environment]].  However, if you would like to go it on your own with a different environment, it _should_ work on any other Ubuntu-like OS. (It is provided without a warranty with no responsibility by the author nor the provider for any harm caused.  The VM environment provides isolated environment.)
 
-Please clone the following repositorium:
+To get the script, please clone the following repository:
 
 ```
 git clone https://github.com/apaj/learning-journey.git
@@ -30,15 +30,15 @@ It will ask at each step before it performs an action.
 
 ### Hello World
 
-Now we see the first running example of Chisel :-) 
+Now we get to run our first Chisel program :-) 
 
-inside the directory `learning-journey`:
+Go to the directory `learning-journey`:
 
 ```scala
 $ sbt run
 ```
 
-It first downloads the appropriate versions of Chisel3 and Scala and caches them (usually in `~/.ivy2)`.  Then it generates `(Hello)` that always outputs the number 42 (its value in hexadecimal being 0x2a). You should see `[success]` on the last line of output (from `sbt`) and `PASSED` on the line before indicating the block passed the testcase, as follows:
+This runs the _Chisel_ program, which computes a verilog circuit as its result.  When run, it first downloads the appropriate versions of Chisel3 and Scala and caches them (usually in `~/.ivy2)`.  Then it generates the `(Hello)` Verilog circuit.  Then it runs a test harness that stimulates the circuit, checks the circuit output, and reports whether that output matches expected output.  The hello circuit always outputs the number 42 (its value in hexadecimal being 0x2a). You should see `[success]` on the last line of output (from `sbt`) and `PASSED` on the line before indicating the block passed the testcase, as follows:
 
 ```
 [info] Running hello.Hello 

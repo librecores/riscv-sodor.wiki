@@ -22,4 +22,3 @@ A mentorship program (or pair programming) will help with low level details.  Ba
 Need things like how to use the repository, what is SBT, how to create a new test harness, how to view waveforms, and quick, simple, way to get environment generated within which to do the hands-on 
 
 
-the Berkeley stuff has modules on object oriented, and on Functional programming..  we should have pointers to those in our learning journey..  the idea is that we put in pointers to specific sections, at the appropriate point in the journey..  and give them context, to understand why object oriented, and why functional, and snippets to motivate what they will see in Rocket Code, and how those have value..  then send them off to specific module in Chisel tutorial..  and give them a problem set on that learning..

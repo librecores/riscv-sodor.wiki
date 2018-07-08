@@ -1,7 +1,7 @@
 
 This is the temporary end of the Tutorial and the Learning Journey, while we work on the rest.
 
-The Advanced Examples page is a work in progress, that covers advanced coding styles used in Rocket Chip
+The [Advanced Examples](Advanced-Examples-of-Using-Chisel) page is a work in progress, that covers advanced coding styles used in Rocket Chip
 
 In the meantime, please consider advancing your knowledge through:
 * [Chisel3 Tutorial Wiki](https://github.com/ucb-bar/chisel-tutorial/wiki)

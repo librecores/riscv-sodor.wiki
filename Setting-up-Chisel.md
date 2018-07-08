@@ -1,6 +1,6 @@
-Here is how to set up the OS environment [[Chisel Environment]], within which to run the setup script, below.  The setup script will install all the tools needed, and the clone the tutorial examples into the environment. 
+The Learning Journey has a curated environment created inside a Virtual Machine, which avoids all tool issues:  [[Chisel Environment]].  Once the VM is setup, then run setup script (below), which installs all the tools needed, and clones the tutorial examples into the environment. 
 
-This is the step that encounters the most issues.  Here is a page that lists [[issues seen|Issues with setup of Chisel]] so far and the solution.
+This is the step that encounters the most issues.  Here is a page that lists [[issues seen|Issues with setup of Chisel]] so far and the solutions.
 
 ### Tools to use with Chisel
 This page has some examples of helpful [[Chisel development tools]] that increase coding efficiency.  (For some coding styles, for example the style used in Rocket Chip, tools like these make a dramatic difference.  But if learning them is a barrier, it is no problem to wait until later, and make rapid progress now with simple text editor and command line).

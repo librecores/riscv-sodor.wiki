@@ -1,4 +1,7 @@
-The Learning Journey has a curated environment created inside a Virtual Machine, which avoids tool issues:  [[Chisel Environment]].  Once the VM is setup, then run setup script (below), which installs all the tools needed, and clones the tutorial examples into the environment. 
+
+The Learning Journey has a curated environment created inside a Virtual Machine, which avoids tool issues:  [[Chisel Environment]].  
+
+Go there, perform setup, and then at the end of that page it brings you back here, to continue, with running the script (below), which installs all the tools needed, and clones the tutorial examples into the environment. 
 
 This is the step that encounters the most issues.  Here is a page that lists [[issues seen|Issues with setup of Chisel]] so far and the solutions.
 

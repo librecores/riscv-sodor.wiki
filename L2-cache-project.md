@@ -10,4 +10,4 @@ Those who would like to join, please make an additional step: let us know by wri
 
 Kindly report any problems using the [[User Experiences]] page.
 
-https://groups.google.com/a/groups.riscv.org/d/msg/hw-dev/53s3CiWOuD0/b3Z503AjAwAJ Deadlock issues with the old L2 cache
+https://groups.google.com/a/groups.riscv.org/d/msg/hw-dev/53s3CiWOuD0/b3Z503AjAwAJ Deadlock issues with the old L2 cache. Can't find a PoC!

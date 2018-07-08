@@ -20,4 +20,4 @@ Again, [detailed steps to set up the VM and environment are here](https://github
 
 ### Next Steps
 
-Once the VM is up and running, go back to the setup page and continue: [back to setting up Chisel](Setting-up-Chisel).
+Once the VM is up and running, go back to the setup page and continue: [back to setting up Chisel](https://github.com/librecores/riscv-sodor/wiki/Setting-up-Chisel#tools-to-use-with-chisel).

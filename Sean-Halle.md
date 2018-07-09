@@ -18,3 +18,12 @@ Also, it will be important to make it quick and easy to switch between the two. 
 I'm thinking that in practice, people will jump back and forth often..  at first most time in commented version..  then gradually spend more time in non-commmented version..
 
 As spend more time in non-commented, they will start jumping -- hit a place where they don't understand, jump over to commented version, then jump back.
+
+!!! From Slack discussions:
+Those fresh off journey, thrown into project involving Rocket Chip
+R: "Initially I've been trying to understand how everything is put together, for instance how classes and traits from other packages are being called in the file, cache configuration etc. Then I treied to understand the L2 cache code. Still working on it."
+
+K: "Right now, I am trying to understand the overall architecture, figuring out what's been placed in rocket chip. The scala codes placed inside src are quite daunting and require much focus to get better understanding for me."
+
+A: "yes, the whole thing is very complex and the programming paradigm, the code practice is terribly abstract
+Sean and myself came to a conclusion that the key lays within the lazy modules and their instantiations - have you had the chance to learn about `lazy`?"

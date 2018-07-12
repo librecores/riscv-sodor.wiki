@@ -19,7 +19,7 @@ I'm thinking that in practice, people will jump back and forth often..  at first
 
 As spend more time in non-commented, they will start jumping -- hit a place where they don't understand, jump over to commented version, then jump back.
 
-!!! From Slack discussions:
+### From Slack discussions:
 Those fresh off journey, thrown into project involving Rocket Chip
 R: "Initially I've been trying to understand how everything is put together, for instance how classes and traits from other packages are being called in the file, cache configuration etc. Then I treied to understand the L2 cache code. Still working on it."
 
@@ -27,3 +27,13 @@ K: "Right now, I am trying to understand the overall architecture, figuring out 
 
 A: "yes, the whole thing is very complex and the programming paradigm, the code practice is terribly abstract
 Sean and myself came to a conclusion that the key lays within the lazy modules and their instantiations - have you had the chance to learn about `lazy`?"
+
+### another
+most of the developers are aware of the object oriented programming concepts. I would like add to what @Kartik proposed, we should also try to bridge the gap between a complex chisel code and the hardware. For instance, what specific feature of the hardware the code is trying to mimic. We are trying to reverse engineer the Rocket-chip etc chisel codes which has not been properly commented, and it is difficult to get a sense what the flow is, and how things actually relate to the hardware. For this I think its a good idea that people work together on the same piece of code and discuss about it at specific allocated times or within a time frame, if doubts arise put them up on the #chisel channel for further advice from @apaj and @Sean, and reach to conclusion, comment the piece of code properly and move forward with the next code. The code with proper explanation can be placed in the experiences page. To execute this I would like to team up with @Kartik. I'll discuss with @Kartik about how best we can approach this, and inform you.
+
+## another 2
+We could take one complex code which encompasses many good chisel concepts and explain them part by part
+
+## another 3
+write test bench
+

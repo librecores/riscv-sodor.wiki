@@ -1,7 +1,29 @@
 ## 2.2 Combinational Logic
 
 ### Difference between Chisel and Verilog
-Verilog and Chisel have some fundamental differences in how to think about time while writing code.  See [[Comparison to Verilog]] for more about this
+Verilog and Chisel have some fundamental differences in how to think about time while writing code.  See [[Comparison to Verilog]] for more about this. 
+
+### Generating Verilog and waveforms
+
+In general, Verilog is generated from Chisel code within the Learning Journey as follows:
+
+a) from `sbt`:
+```scala
+test:runMain examples.Launcher GCD --backend-name=verilator
+```
+
+or b) from `bash`:
+
+```scala
+./run-examples --backend-name=verilator
+```
+
+Either way, a number of files is generated in the `test_run_dir/examples/GCD/` directory. Among them the most interesting for us at this point are:
+
+  * GCD.v - Verilog code generated, and
+  * GCD.vcd - vcd waveform dump of the signals during the simulation.
+
+More information on the Verilog code is given in an example presented below. The generated vcd dump can be viewed using [GTKWave](http://gtkwave.sourceforge.net/), for which a basic tutorial is given [here](http://billauer.co.il/blog/2017/08/linux-vcd-waveform-viewer/).
 
 ### 2.2.1 The Scala Node: Declaring Wires
 
@@ -128,8 +150,6 @@ module FullAdder(
   assign io_cout = _T_9;
 endmodule
 ```
-
-The command generating Verilog also generates a vcd dump that can be viewed using [GTKWave](http://gtkwave.sourceforge.net/), for which a basic tutorial is given [here](http://billauer.co.il/blog/2017/08/linux-vcd-waveform-viewer/).
 
 ### 2.3 Using Registers 
 

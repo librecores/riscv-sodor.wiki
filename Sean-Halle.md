@@ -36,4 +36,5 @@ We could take one complex code which encompasses many good chisel concepts and e
 
 ## another 3
 write test bench
-
+* coming up -> https://github.com/ucb-bar/generator-bootcamp/issues/32
+* https://github.com/librecores/riscv-sodor/tree/master/src/test Memory related logic should make sense to a newbie even if that person has not gone through the rest of the project 

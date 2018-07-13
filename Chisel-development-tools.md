@@ -1,19 +1,5 @@
 
-Because Chisel is based on a general purpose programming language (Scala), many code bases use Object Oriented development style.  For example, Rocket Code relies on very deep inheritance hierarchies.  As such, this kind of code style can be cumbersome to navigate using simple tools like vi and grep.  
-
-### Netbeans
-This tool is not recommended because of its slow speed when used for bigger projects.
-Recommended tool: Sublime
-
-One free tool that many have used successfully is [[Netbeans|https://netbeans.org/downloads/]].  For Chisel, you only need the "Java SE" version.  Then add the Scala Plugin: [[Scala plugin blog|https://blogs.oracle.com/geertjan/10-steps-to-happiness-with-scala-and-netbeans-ide]] and the [[Scala plugin wiki|http://wiki.netbeans.org/Scala]] 
-
-Download Netbeans version 8.1 (8.2 is not supported by the Scala Plugin at the moment!).
-Once you install the Netbeans, you can download the plugin from this page: http://plugins.netbeans.org/plugin/67889/nbscala-1-8-1-2
-
-Just click on the Download button and you will download the plugin in zip file. Unzip it and open Netlist. Click Tools -> Plugins -> Downloaded -> select all .nbm files that were stored in the downloaded zip file.
-
-### IntelliJ
-Perhaps the most loved and arguably most productive tool out there is IntelliJ from JetBrains.  [[IntelliJ wiki|https://en.wikipedia.org/wiki/IntelliJ_IDEA]] and the [[IntelliJ download page|https://www.jetbrains.com/idea/]]
+Because Chisel is based on a general purpose programming language (Scala), many code bases use Object Oriented development style. For example, Rocket Code relies on very deep inheritance hierarchies.  As such, this kind of code style can be cumbersome to navigate using simple tools like `vi` and `grep`. Even though directions on using both [IntelliJ](https://github.com/librecores/riscv-sodor/wiki/Chisel-development-tools/#intellij) and [Netbeans](https://github.com/librecores/riscv-sodor/wiki/Chisel-development-tools/#netbeans) are given below, our current weapon of choice is [Sublime](https://github.com/librecores/riscv-sodor/wiki/Chisel-development-tools/#sublime), so please take a moment to learn about it so you can use it in future projects.
 
 ### Sublime
 
@@ -42,3 +28,17 @@ class RocketTile(val rocketParams: RocketTileParams, val hartid: Int)(implicit p
 In order to see what does it actually mean that `RocketTile` extends `BaseTile`, go ahead and hover the mouse pointer over `BaseTile`. Information on the line and file where `BaseTile` is defined will show up in the form of a link - click the link. Sublime will open up that file in a new tab. The same effect may be achieved if the shortcut key is set as described above and then you click the `BaseTile` while holding `Ctrl`. 
 
 Go ahead and test this feature by checking where exactly do `HasLazyRoCC` and `CanHaveScratchpad` come from. Please do follow our [map](https://github.com/apaj/learning-journey/raw/master/doc/diagrams/Cake%20Pattern%20in%20Rocket.pdf) all the way around and let us know if you find any mistakes.
+
+### Netbeans
+This tool is not recommended because of its slow speed when used for bigger projects.
+Recommended tool: [Sublime](https://github.com/librecores/riscv-sodor/wiki/Chisel-development-tools/#sublime).
+
+One free tool that many have used successfully is [[Netbeans|https://netbeans.org/downloads/]].  For Chisel, you only need the "Java SE" version.  Then add the Scala Plugin: [[Scala plugin blog|https://blogs.oracle.com/geertjan/10-steps-to-happiness-with-scala-and-netbeans-ide]] and the [[Scala plugin wiki|http://wiki.netbeans.org/Scala]] 
+
+Download Netbeans version 8.1 (8.2 is not supported by the Scala Plugin at the moment!).
+Once you install the Netbeans, you can download the plugin from this page: http://plugins.netbeans.org/plugin/67889/nbscala-1-8-1-2
+
+Just click on the Download button and you will download the plugin in zip file. Unzip it and open Netlist. Click Tools -> Plugins -> Downloaded -> select all .nbm files that were stored in the downloaded zip file.
+
+### IntelliJ
+Perhaps the most loved and arguably most productive tool out there is IntelliJ from JetBrains.  [[IntelliJ wiki|https://en.wikipedia.org/wiki/IntelliJ_IDEA]] and the [[IntelliJ download page|https://www.jetbrains.com/idea/]]

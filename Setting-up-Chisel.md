@@ -8,7 +8,9 @@ This is the step that encounters the most issues.  Here is a page that lists [[i
 ### Tools to use with Chisel
 The [[Chisel development tools]] page has tools that increase coding efficiency.  (If learning them is a barrier, it is no problem to wait until later, and make rapid progress now with simple text editor and command line, however for the coding style used in Rocket Chip, these make a dramatic difference).
 
-One obvious thing that we would still like to point out, as it is very useful, is the _Search_ feature within the GitHub wiki. Just look at the top of your browser, the first black row - there is a textbox saying: _Search or jump to..._ If you ever find yourself in a situation that you are looking for something inside the Learning Journey, please type the keyword there and press `Enter`. Then, when you get the responses on a new page, select `Wiki` - that will narrow down the search to the Learning Journey, excluding the actual `riscv-sodor` repo. This is a good precaution whenever you feel like another page should be created - please check if somebody already did it.
+One obvious thing that we would still like to point out, as it is very useful, is the _Search_ feature within the GitHub wiki. Just look at the top of your browser, the first black row - there is a textbox saying: _Search or jump to..._ If you ever find yourself in a situation that you are looking for something inside the Learning Journey, please type the keyword there and press `Enter`. Then, when you get the responses on a new page, select `Wiki` - that will narrow down the search to the Learning Journey, excluding the actual `riscv-sodor` repo. This is a good precaution whenever you feel like another page should be created - please check if somebody already did it. To test this feature, please go ahead and type `precaution` up there and search. Then select Wiki and click on the result returned. That should bring you back here.
+
+Once you are back, please continue on.
 
 ### Dependencies and Tutorial Set-up
 

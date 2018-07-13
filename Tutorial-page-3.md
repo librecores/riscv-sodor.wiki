@@ -44,10 +44,10 @@ In the previous examples we have been using the UInt type which is an unsigned i
 ```scala
 class BasicALU extends Module { 
   val io = new Bundle { 
-    val a      = Input(UInt(4.W) 
-    val b      = Input(UInt(4.W) 
-    val opcode = Input(UInt(4.W) 
-    val output = Output(UInt(4.W) 
+    val a      = Input(UInt(4.W)) 
+    val b      = Input(UInt(4.W)) 
+    val opcode = Input(UInt(4.W)) 
+    val output = Output(UInt(4.W)) 
   } 
   io.output := 0.U
   when (io.opcode === 0.U) { 
@@ -78,7 +78,7 @@ You will notice that there are multiple reassignments to `io.output` inside a `w
 
 ```scala
 // Specify that 1 is a UInt type 
-io.output := io.a + UInt(1)
+io.output := io.a + 1.U
 ```
  
 A list of commonly used `UInt` operations is given in the table below:

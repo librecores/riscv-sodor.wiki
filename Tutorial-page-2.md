@@ -237,7 +237,7 @@ As mentioned earlier, Chisel allows you to conditionally update a register (use 
 
 ```scala
 class ShiftRegister extends Module { 
-  val io = new Bundle { 
+  val io = IO(new Bundle { 
     val in     = Input(UInt(1.W))
     val enable = Input(Bool()) 
     val out    = Output(UInt(1.W))
@@ -292,7 +292,7 @@ Chisel also has an implict global reset signal that you can use in a when block.
 
 ```scala
 class ShiftRegister extends Module { 
-  val io = new Bundle { 
+  val io = IO(new Bundle { 
     val in     = Input(UInt(1.W))
     val enable = Input(Bool()) 
     val out    = Output(UInt(1.W))

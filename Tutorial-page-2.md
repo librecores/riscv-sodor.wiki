@@ -128,7 +128,9 @@ module FullAdder(
   assign io_cout = _T_9;
 endmodule
 ```
- 
+
+The command generating Verilog also generates a vcd dump that can be viewed using [GTKWave](http://gtkwave.sourceforge.net/), for which a basic tutorial is given [here](http://billauer.co.il/blog/2017/08/linux-vcd-waveform-viewer/).
+
 ### 2.3 Using Registers 
 
 Unlike Verilog, specifying a register in Chisel tells the compiler to actually generate a positive edge triggered register. In this section we explore how to instantiate registers in Chisel by constructing a shift register.

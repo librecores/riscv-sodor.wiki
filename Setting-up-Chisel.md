@@ -1,5 +1,6 @@
-
-The Learning Journey has a curated environment created inside a Virtual Machine, which avoids tool issues:  [[Chisel Environment]].  
+**CHISEL2 NOTE**: This and all other parts of the Learning Journey are concerned with Chisel 3 - the current version of the language. However, if you are for some reason **interested in the deprecated Chisel 2 version**, we've set up a page collecting the appropriate documentation [here](Chisel2).
+***
+The Learning Journey has a curated environment created inside a Virtual Machine, which avoids tool issues:  [[Chisel Environment]].
 
 Go there, perform setup, and then at the end of that page it brings you back here, to continue, with running the script (below), which installs all the tools needed, and clones the tutorial examples into the environment. 
 

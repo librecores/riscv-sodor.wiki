@@ -9,6 +9,13 @@ This is the step that encounters the most issues.  Here is a page that lists [[i
 ### Tools to use with Chisel
 The [[Chisel development tools]] page has tools that increase coding efficiency.  (If learning them is a barrier, it is no problem to wait until later, and make rapid progress now with simple text editor and command line, however for the coding style used in Rocket Chip, these make a dramatic difference).
 
+If you have no prior experience with `git` please take a moment to familiarize yourself with the standard means of version control in the RISCV world. The resources on `git` are omnipresent, but probably the best place to start is: [[https://git-scm.com/doc]]
+There are short video tutorials great for beginners, there is also a book and whole bunch of links and fora, but we advise the following approach.
+1. watch only the basic videos and then skip everything else;
+2. namely, it turns out `git` is sooo vast, so enormous, it's simply impossible to remember all those things... not even the principles, let alone the commands;
+3. then use StackOverflow or similar q&a forum where specific cases/issues are explained as they arise - that way you learn by practice, hands-on - which aligns with the Learning Journey philosophy;
+4. finally, please bring back to [[User Experiences]] the most interesting and the most useful tricks, for quicker access.
+
 One obvious thing that we would still like to point out, as it is very useful, is the _Search_ feature within the GitHub wiki. Just look at the top of your browser, the first black row - there is a textbox saying: _Search or jump to..._ If you ever find yourself in a situation that you are looking for something inside the Learning Journey, please type the keyword there and press `Enter`. Then, when you get the responses on a new page, select `Wiki` - that will narrow down the search to the Learning Journey, excluding the actual `riscv-sodor` repo. This is a good precaution whenever you feel like another page should be created - please check if somebody already did it. To test this feature, please go ahead and type `precaution` up there and search. Then select Wiki and click on the result returned. That should bring you back here.
 
 Once you are back, please continue on.

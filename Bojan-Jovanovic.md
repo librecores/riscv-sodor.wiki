@@ -20,6 +20,8 @@ class BasicALU extends Module {
     val b      = Input(UInt(4.W)) 
     val opcode = Input(UInt(4.W)) 
     val output = Output(UInt(4.W)) 
-  } ```
+  }
+```
+Am I missing something about IO bundle or this is just an inconsistency? 
 
 Next page pointer. Add also Previous page pointer !!!

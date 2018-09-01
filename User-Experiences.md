@@ -21,3 +21,5 @@ Community page.  Please add your own experiences here.  Feel free to create a li
 [[Tassneem]]
 
 [[Ahmed Salman]]
+
+[Bojan Jovanovic](https://github.com/librecores/riscv-sodor/wiki/Bojan-Jovanovic)

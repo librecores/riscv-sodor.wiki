@@ -1,1 +1,1 @@
-asdfasdf
+Just passed through the Chisel Learning Journey. My fresh impressions: Chisel seems to be a powerful tool and quite a new approach in hardware description domain. For those who are used to Verilog/VHDL, it should take some time to adopt all those Object-oriented features of Chisel. 

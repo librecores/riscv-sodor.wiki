@@ -25,3 +25,5 @@ It seems that a Learning Journey material is refined after the feedback from man
  Am I missing something about IO bundle or this is just an inconsistency? 
 
 * At the bottom of each tutorial page, you have a pointer to the next page. I have a feeling a pointer to the previous page should be added as well. This will make the movement through the Journey easier. 
+
+* Finally, I think that the solution of the last Chisel assignment (`~/learning-journey/src/main/scala/solutions/Adder.scala`) contains some errors and it is impossible to compile. 

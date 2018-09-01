@@ -7,21 +7,21 @@ It seems that a Learning Journey material is refined after the feedback from man
 * It is quite easy to follow the Setup instructions and install VM with Chisel working environment. However, when explaining how to install and set up the VirtualBox VM with Linux Mint, I would add a part that explains with more details how to share the files between host Operting System and VirtualBox VM. You have explained what is needed on VM side. You should just add what needs be done on the host side as well (e.g. [here](https://www.youtube.com/watch?v=XjbxFRUoPDQ)).
 
 * What seems confusing and non-consistent to me is the declaration of IO bundle:
-```scala
-val io = IO(new Bundle {
-...
-})
-```
-Sometimes you have `IO(...)` keyword with the `(` brackets like above, sometimes you are omitting `IO(...)` keyword and `(` brackets like below:
-```scala
-class BasicALU extends Module { 
-  val io = new Bundle { 
-    val a      = Input(UInt(4.W)) 
-    val b      = Input(UInt(4.W)) 
-    val opcode = Input(UInt(4.W)) 
-    val output = Output(UInt(4.W)) 
-  }
-```
-Am I missing something about IO bundle or this is just an inconsistency? 
+* ```scala
+* val io = IO(new Bundle {
+* ...
+* })
+* ```
+* Sometimes you have `IO(...)` keyword with the `(` brackets like above, sometimes you are omitting `IO(...)` keyword and `(` brackets like below:
+* ```scala
+* class BasicALU extends Module { 
+*   val io = new Bundle { 
+*     val a      = Input(UInt(4.W)) 
+*     val b      = Input(UInt(4.W)) 
+*     val opcode = Input(UInt(4.W)) 
+*     val output = Output(UInt(4.W)) 
+*   }
+* ```
+* Am I missing something about IO bundle or this is just an inconsistency? 
 
 Next page pointer. Add also Previous page pointer !!!

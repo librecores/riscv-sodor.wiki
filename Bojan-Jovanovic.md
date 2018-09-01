@@ -7,9 +7,11 @@ It seems that a Learning Journey material is refined after the feedback from man
 * It is quite easy to follow the Setup instructions and install VM with Chisel working environment. However, when explaining how to install and set up the VirtualBox VM with Linux Mint, I would add a part that explains with more details how to share the files between host Operting System and VirtualBox VM. You have explained what is needed on VM side. You should just add what needs be done on the host side as well (e.g. [here](https://www.youtube.com/watch?v=XjbxFRUoPDQ)).
 
 * What seems confusing to me declaration of IO bundle:
-`val io = IO(new Bundle {
+```scala
+val io = IO(new Bundle {
 ...
-})`
+})
+```
 
 
 Next page pointer. Add also Previous page pointer !!!

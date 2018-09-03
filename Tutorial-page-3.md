@@ -1,3 +1,5 @@
+[<<< Previous Page](https://github.com/librecores/riscv-sodor/wiki/Tutorial-page-2) (Tutorial page 2)  [Next Page >> ](https://github.com/librecores/riscv-sodor/wiki/Tutorial-temp-end) (Tutorial temp end)
+
 ## 3. Basic Types and Operations
 
 ### 3.1 Chisel Assignments and Reassignments
@@ -616,9 +618,7 @@ test:run-main problems.Launcher Adder
 
 until your circuit passes the tests.
 
-### Next step
-
-[[Tutorial temp end]]
+[<<< Previous Page](https://github.com/librecores/riscv-sodor/wiki/Tutorial-page-2) (Tutorial page 2)  [Next Page >> ](https://github.com/librecores/riscv-sodor/wiki/Tutorial-temp-end) (Tutorial temp end)
 
 ***
 [[Tutorial Home]]

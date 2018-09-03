@@ -78,8 +78,8 @@ class BasicALU extends Module {
 
 First thing to note, is that we snuck in a quick one on you :-)   The way that the io bundle is defined is different -- this is because this is Chisel 2 code.  Rocket Chip was written in Chisel 2, and much of it remains in Chisel 2.  However, all new development is now in Chisel 3.  The syntax differences are minor, like this.  More about Chisel 2 on [[Chisel-Versions]] page.  Safe to ignore, but just be aware that if syntax looks slightly different, it's probably due to Chisel 2 vs Chisel 3 difference.
 
-In paricular, if you see at the top of the .scala page this import:
-"import Chisel._" then that means that the code on the page can be either Chisel 2 or Chisel 3.  Now, you can mix Chisel 2 syntax with Chisel 3 syntax on the same page.
+In particular, if you see at the top of the `.scala` page this import:
+`import Chisel._` then that means that the code on the page can be either Chisel 2 or Chisel 3.  Now, you can mix Chisel 2 syntax with Chisel 3 syntax on the same page.
 
 You will notice that there are multiple reassignments to `io.output` inside a `when` block which indicates that the value of `io.output` can take many different values depending on the `io.opcode` in this example. Also notice that in order to specify constants to add to our operands, we must also specify them as a `UInt` type as `UInt` operations on different type operands is not allowed. Chisel does not automatically convert data types, so you must do the conversions explicitly.
 

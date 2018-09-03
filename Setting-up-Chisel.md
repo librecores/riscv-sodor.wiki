@@ -75,9 +75,7 @@ What this did was first run the Chisel program "Hello", which generated a circui
 
 Congratulations, you've successfully run your first Chisel program, which generated Verilog code and simulated it with Verilator.
 
-### Next Step
-
-[[Chisel Introductory Examples]].
+[<<< Previous Page](https://github.com/librecores/riscv-sodor/wiki/Big-Picture) (The Chisel Big Picture)  [Next Page >> ](https://github.com/librecores/riscv-sodor/wiki/Chisel-Introductory-Examples) (Chisel Introductory Examples)
 
 ***
 

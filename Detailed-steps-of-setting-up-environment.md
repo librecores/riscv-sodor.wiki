@@ -17,7 +17,7 @@ Install Virtualbox, and create a VM (choose "Ubuntu 64bit" as the type), at leas
 * click "Storage"  -- on the right side of the popup is "Optical Drive" next to that is a little icon of a CD click on that and select the .iso file of the Linux distribution that you downloaded.
 * (double check that the virtual hard disk size is larger than 40GB).
 * click "save" or "ok"
-* at the top, is a settings icon, click on that, then click on tab labelled "shared folders".  In the dialog, on the left you'll see a folder with a "+" on it.. click on that and choose a folder that is outside of the VM.  You will use use this for transferring files between VM and your host.
+* at the top, is a settings icon, click on that, then click on tab labelled "shared folders".  In the dialog, on the left you'll see a folder with a "+" on it.. click on that and choose a folder that is outside of the VM. Check Auto-Mount field. You will use this folder for transferring files between VM and your host. On your host side, that shared folder should have appropriate permission level. If your host OS is Windows, right-click on the folder ->share with -> specific people -> select Everyone from drop-down menu and click on Add. Permission level should be set to **_Read_**. Finally, click Share -> Done. 
 
 Then start the VM.  This will cause it to boot into the Linux install disk.  Go through the linux install procedure.
 

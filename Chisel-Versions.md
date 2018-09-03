@@ -1,7 +1,7 @@
 Since Chisel is relatively a new language, it is constantly evolving and being improved.
 There are 3 main versions of Chisel at the moment:
 * Chisel 1 - not used anymore, only mentioned for historical reasons.
-* Chisel 2 - still used in some parts of our designs.
+* [Chisel 2](Chisel2) - still used in some parts of our designs.
 * Chisel 3 - the newest version.
 
 The latest version of Chisel language can be found here: https://chisel.eecs.berkeley.edu/releases.html

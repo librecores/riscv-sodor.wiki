@@ -1,3 +1,5 @@
+[<<< Previous Page](https://github.com/librecores/riscv-sodor/wiki/Setting-up-Chisel) (Setting up Chisel)  [Next Page >> ](https://github.com/librecores/riscv-sodor/wiki/Tutorial-Page-1) (Tutorial page 1)
+
 In this section first an important practice of maintaining the directory structure is described and, then, the introductory examples of digital circuits implementation using Chisel are presented.
 
 ### Directory Structure

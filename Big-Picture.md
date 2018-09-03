@@ -1,3 +1,5 @@
+  [<<< Previus Page](https://github.com/librecores/riscv-sodor/wiki/Learning-journey)   Next page (Setting up Chisel) >>>
+
 ### Why Chisel?
 
 Chisel was created by UC Berkeley as the language for their Rocket Chip project.  This project provides a complete chip, including processor core, coherent caches, and peripherals, for free.  It is free to make a commercial product with it and keep the changes proprietary.  Rocket Chip is the only sophisticated, well supported example of such a complete chip that is free.  Hence, to get Rocket Chip we have to use Chisel.

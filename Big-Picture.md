@@ -1,4 +1,4 @@
-  [<<< Previous Page](https://github.com/librecores/riscv-sodor/wiki/Learning-journey)[Next page (Setting up Chisel) >>>](https://github.com/librecores/riscv-sodor/wiki/Setting-up-Chisel)
+  [<<< Previous Page](https://github.com/librecores/riscv-sodor/wiki/Learning-journey)    [Next page (Setting up Chisel) >>>](https://github.com/librecores/riscv-sodor/wiki/Setting-up-Chisel)
 
 ### Why Chisel?
 

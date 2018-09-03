@@ -7,11 +7,12 @@ Coding requires practice. First I want to become comfortable with the language s
 
 There are some miscellaneous questions:
 
-Is there some starting point of code in chisel? like main in C++ / top module in verilog. 
-the package is the name of the folder where all your scala files reside?
-All your code files must reside in src/main/scala?
-what is the meaning of test:runMain. Starting from an empty directory, how should I just write a simple OR gate in chisel and compile it?
-What is build.sbt file. Do you have to manually create it or is it automatically created for you? 
+1. Is there some starting point of code in chisel? like main in C++ / top module in verilog. 
+2. The package is the name of the folder where all your scala files reside?
+3. All your code files must reside in src/main/scala?
+4. what is the meaning of test:runMain. Starting from an empty directory, how should I just write a simple OR gate in 
+   chisel and compile it?
+5. What is build.sbt file. Do you have to manually create it or is it automatically created for you? 
 
 
 

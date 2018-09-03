@@ -1,3 +1,4 @@
+[<<< Previous Page](https://github.com/librecores/riscv-sodor/wiki/Tutorial-page-3) (Tutorial page 3)
 
 This is the temporary end of the Tutorial and the Learning Journey, while we work on the rest.
 
@@ -18,3 +19,5 @@ Concrete and more advanced examples may be found at:
 * [LowRISC](http://www.lowrisc.org/)
 
 Please take some time to provide feedback at our [[User Experiences]] page.
+
+[<<< Previous Page](https://github.com/librecores/riscv-sodor/wiki/Tutorial-page-3) (Tutorial page 3)

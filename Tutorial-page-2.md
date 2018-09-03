@@ -1,3 +1,5 @@
+[<<< Previous Page](https://github.com/librecores/riscv-sodor/wiki/Tutorial-page-1) (Tutorial page 1)  [Next Page >> ](https://github.com/librecores/riscv-sodor/wiki/Tutorial-page-3) (Tutorial page 3)
+
 ## 2.2 Combinational Logic
 
 ### Difference between Chisel and Verilog
@@ -352,8 +354,7 @@ test:run-main problems.Launcher Accumulator
  
 until your circuit passes the tests.
 
-### Next step
+[<<< Previous Page](https://github.com/librecores/riscv-sodor/wiki/Tutorial-page-1) (Tutorial page 1)  [Next Page >> ](https://github.com/librecores/riscv-sodor/wiki/Tutorial-page-3) (Tutorial page 3)
 
-[[Tutorial page 3]]
 ***
 [[Tutorial Home]]

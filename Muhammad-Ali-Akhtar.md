@@ -3,7 +3,9 @@ Speaking for my self so these thoughts may not apply for everyone else.
 whenever I am learning new language, I like to practice as much as possible, and by practice, I mean, create my own code files from scratch and start with small coding examples. However, in learning journey, when I tried to create my own file and write some practice code, I had no idea how to compile that code (the new file). took me two days (and help from apaj) to figure out that I also have to write the test harness and add some description to "Launcher.scala" in test/scala sub folders. And when I created my own file, I just wanted to compile for syntax errors. 
 
 ---
+
 `apaj` on 9/5/2018: _This is a good point, I will embed it in the Learning Journey. On the other side, please don't spend two days on anything - post questions after a few trials and making sure no documentation on the topic exists._
+
 ---
 
 Coding requires practice. First I want to become comfortable with the language syntax. This part is where I have a compiler in my head and code on piece of paper (no computer / IDEs involved). For this, learning journey is a good start, however,  to become comfortable with syntax, a working IDE is really helpful, so I would stress more on Intelij / Eclipse.

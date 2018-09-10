@@ -1,4 +1,4 @@
-# Chisel Learning Journey is migrated to the [new location](learningjourney.intensivate.com):
+# Chisel Learning Journey is migrated to the [new location](https://www.learningjourney.intensivate.com):
 
 ```
 https://www.learningjourney.intensivate.com

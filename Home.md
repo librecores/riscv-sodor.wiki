@@ -1,3 +1,15 @@
+# Chisel Learning Journey is migrated to the [new location](learningjourney.intensivate.com):
+
+```
+https://www.learningjourney.intensivate.com
+```
+
+---
+
+**PLEASE NOTE**: The wiki at this location will remain for a while, for legacy reasons, but **kindly consider it deprecated**, as it will **NOT** be updated anymore, as of September 10th, 2018.
+
+---
+
 ### Welcome to the `riscv-sodor` Wiki
 
 This wiki covers both the Sodor repository, and also hosts the **Chisel Learning Journey**.  The Learning journey is a simplified hand-holding step by step way for those new to Chisel to quickly and easily ramp up and become productive.

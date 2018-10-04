@@ -4,7 +4,6 @@
 This wiki covers the Sodor repository
 
 List of pages 
-* Sodor
   * [[Current State of Sodor]]
   * [Directory Structure](directory_structure)
   * [Overview](overview)

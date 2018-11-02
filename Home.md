@@ -2,6 +2,7 @@
 ## Welcome to the `riscv-sodor` Wiki
 
 This wiki covers the Sodor repository
+(for other Sodor documentation see https://www.librecores.org/codelec/riscv-sodor)
 
 List of pages 
   * [[Current State of Sodor]]

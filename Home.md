@@ -3,7 +3,7 @@
 
 This wiki covers the Sodor repository
 
-(for other Sodor documentation see https://www.librecores.org/codelec/riscv-sodor)
+(for other Sodor documentation see README at https://www.librecores.org/codelec/riscv-sodor)
 
 List of pages 
   * [[Current State of Sodor]]

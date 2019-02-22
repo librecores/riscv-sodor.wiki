@@ -26,6 +26,8 @@ In the window where the VM is running:
 * click "Devices"->"shared clipboard" and select "bidirectional" 
 * select "Devices"->"drag and drop"->"bidirectional"
 
+If the machine still seems a bit slow, some extra tweaks can be found [here](https://github.com/librecores/riscv-sodor/wiki/Detailed-steps-of-setting-up-environment).
+
 Install the Guest Additions and git and add permissions for shared folder in the Linux Mint that is installed inside the VM:
 
 * Devices->"Insert Guest Additions CD"   if issues, see  https://www.virtualbox.org/manual/ch04.html

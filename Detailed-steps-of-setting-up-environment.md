@@ -14,7 +14,7 @@ Install Virtualbox, and create a VM (choose "Ubuntu 64bit" as the type), at leas
 * Select the new VM, 
 * click "settings" then "system" then "motherboard" to configure it with a large amount of RAM (at least 2GB), then "Processor" to configure with at least half of the CPUs on your machine, then "Acceleration" to turn on VT-x and nested paging.
 * click "Display"->"screen" and set video memory to 64MB and enable 3D acceleration
-* click "Storage"  -- you should see "Controller IDE" next to that are little icons with + sign.  One of those will allow selecting the .iso file of the Linux distribution that you downloaded.
+* click "Storage"  -- you should see "Controller IDE" and to the right of that are little icons with + sign.  One of those will allow selecting the .iso file of the Linux distribution that you downloaded.
 * (double check that the virtual hard disk size is larger than 40GB).
 * click "save" or "ok"
 * at the top, is a settings icon, click on that, then click on tab labelled "shared folders".  In the dialog, on the left you'll see a folder with a "+" on it.. click on that and choose a folder that is outside of the VM. Check Auto-Mount field. You will use this folder for transferring files between VM and your host. On your host side, that shared folder should have appropriate permission level. If your host OS is Windows, right-click on the folder -> share with -> specific people -> select Everyone from drop-down menu and click on Add. Permission level should be set to **_Read_**. Finally, click Share -> Done. You can find more details in [this](https://www.youtube.com/watch?v=XjbxFRUoPDQ) video. 
